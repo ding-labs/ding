@@ -10,11 +10,11 @@ The installed binary includes AI Activity, local call inspection, managed applic
 ## Install
 
 On Apple Silicon Macs running macOS 14+ or on x86_64 or ARM64 Linux,
-install Tell-Tail and open the MCP demo in your browser. The demo uses synthetic logs.
+install Tell-Tail and open the AI Activity demo in your browser. The demo shows synthetic tool calls.
 
 ```sh
 curl -fsSL https://tell-tail.dev/install.sh | bash
-~/.local/bin/tell-tail mcp --demo --open
+~/.local/bin/tell-tail desktop --demo --open
 ```
 
 To install with Homebrew, run
