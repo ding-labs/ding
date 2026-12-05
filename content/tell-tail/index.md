@@ -4,8 +4,8 @@ Understand a live log stream in your terminal or browser. Tell-Tail follows one
 file or reads stdin, measures throughput and severity, and keeps a small sample
 of recent errors in memory.
 
-These guides cover **Tell-Tail 0.5.0**, the published release.
-The installed binary includes AI Activity, local call inspection, managed application log sources and MCP diagnostics.
+These guides cover **Tell-Tail 0.6.0**, the published release.
+In AI Activity, select a tool or server count to inspect its contributing records. You can enable bounded local history, check collection with `tell-tail doctor`, export an investigation for offline review, and import selected Codex CLI rollouts by workspace. [Reliability guide](desktop-activity.md#investigate-reliability)
 
 ## Install
 
@@ -17,27 +17,25 @@ curl -fsSL https://tell-tail.dev/install.sh | bash
 ~/.local/bin/tell-tail ai --demo --open
 ```
 
-The `ai` command is available on `main`. If you install 0.5.0, use the demo command printed by its installer.
-
 To install with Homebrew, run
 
 ```sh
 brew install ding-labs/tap/tell-tail
 ```
 
-Or with Cargo (Rust 1.88 or later):
+Or with Cargo (Rust 1.89 or later):
 
 ```sh
-cargo install tell-tail --version 0.5.0 --locked
+cargo install tell-tail --version 0.6.0 --locked
 ```
 
-[Download native binaries](https://github.com/zuchka/tell-tail/releases/tag/v0.5.0)
+[Download native binaries](https://github.com/zuchka/tell-tail/releases/tag/v0.6.0)
 for Apple Silicon on macOS 14+ or Linux x86_64/ARM64. The browser dashboard is
 embedded in the binary; it needs no Node, Python, account, or hosted service.
 
 ## Explore AI Activity
 
-On `main`, `tell-tail ai --open` shows your own AI activity, and `tell-tail desktop --open` shows macOS or Linux system logs. On an Apple Silicon Mac, the [desktop plugin guide](plugin-tracing.md) covers installation and persistent tracing. Default tracing keeps diagnostic metadata. Enable [local call inspection](plugin-tracing.md#local-call-inspection) separately to view a selected command, the matching request and excerpts of failure output.
+Run `tell-tail ai --open` to see your own AI activity. Use `tell-tail desktop --open` for macOS or Linux system logs. On an Apple Silicon Mac, the [desktop plugin guide](plugin-tracing.md) covers installation and persistent tracing. Default tracing keeps diagnostic metadata. Enable [local call inspection](plugin-tracing.md#local-call-inspection) separately to view a selected command, the matching request and excerpts of failure output.
 
 See [desktop activity](desktop-activity.md), the [workspace guide](workspaces.md) and [application log sources](log-sources.md).
 

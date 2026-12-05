@@ -118,8 +118,7 @@ silently relabel a legacy archive or publish development-only commands as stable
 The complete docs build also publishes `https://tell-tail.dev/docs/` and `https://tell-tail.dev/docs/next/`.
 `content/tell-tail.json` pins full commit SHAs in `zuchka/tell-tail`; the build
 fetches those public revisions and renders the guides directly from that repository.
-It does not copy a second set of guide sources into Ding. The stable docs pin is
-the 0.4.0 candidate source, including installed MCP diagnostics and demos.
+It does not copy a second set of guide sources into Ding. The stable docs pin identifies the source of the published Tell-Tail version.
 `content/tell-tail/index.md` is the short, website-owned installation entry point.
 
 To update the guides, change the relevant pin in `content/tell-tail.json`, review

@@ -20,7 +20,7 @@
   <div class="wrap">
     <div class="tt-heading">
       <div><p class="label">AI Activity</p><h2 id="activity-title">See the call in context.</h2></div>
-      <p>Filter the timeline by tool, server, or connection. Select a result to hold the timeline steady while new events arrive. Live tool results come from the opt-in Codex exporter.</p>
+      <p>Filter the timeline by tool, server, or connection. Select a result to hold the timeline steady while new events arrive. Live tool results come from the opt-in Codex exporter. <a href="{{tellTailDocsUrl}}desktop-activity/#investigate-reliability">Inspect the records behind a reliability count ↗</a></p>
     </div>
     <figure>
       <a class="shot" href="/assets/tell-tail/activity.png" aria-label="View the full AI Activity workspace screenshot">
@@ -40,7 +40,6 @@
       <div>
         <pre aria-label="Install Tell-Tail and open the AI Activity demo"><code>curl -fsSL {{tellTailHome}}install.sh | bash
 ~/.local/bin/tell-tail ai --demo --open</code></pre>
-        <p class="small">The <code>ai</code> command is available on <code>main</code>. For 0.5.0, use the demo command printed by the installer.</p>
         <p class="small">Supports Apple Silicon Macs running macOS 14+ and x86_64 or ARM64 Linux. <a href="/install.sh">View the installer</a>.</p>
         <a class="link" href="{{tellTailRepositoryUrl}}/releases/tag/v{{tellTailVersion}}">Native downloads ↗</a>
         <a class="link" href="{{tellTailDocsUrl}}plugin-tracing/#install-the-desktop-plugin">Install the Apple Silicon desktop plugin ↗</a>
@@ -50,7 +49,7 @@
         </details>
         <details class="install-options">
           <summary>Install with Cargo</summary>
-          <p>Requires Rust 1.88 or later.</p>
+          <p>Requires Rust 1.89 or later.</p>
           <pre><code>cargo install tell-tail --version {{tellTailVersion}} --locked</code></pre>
         </details>
       </div>
