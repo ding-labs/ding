@@ -15,12 +15,14 @@ test("Tell-Tail has its own install flow, repository, and license", () => {
   assert.ok(html.includes('Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>'));
   assert.doesNotMatch(html, /Ding Labs|href="https:\/\/ding\.ing/);
   assert.ok(html.includes(`href="${build.tellTail.repositoryUrl}/blob/${build.tellTail.releaseRef}/LICENSE"`));
+  assert.ok(html.includes(`<code>curl -fsSL ${homeUrl}install.sh | bash</code>`));
+  assert.ok(html.includes('href="/install.sh"'));
   assert.match(html, /brew install ding-labs\/tap\/tell-tail/);
   assert.ok(html.includes(`cargo install tell-tail --version ${build.tellTail.version} --locked`));
   assert.match(html, /AI Activity · Synthetic tool result/);
   assert.doesNotMatch(html, /\{\{\w+\}\}/);
 });
-test("the optional Codex catalog follows both standalone install options", () => {
+test("the optional Codex catalog follows the standalone install options", () => {
   const sectionStart = html.indexOf('<section id="use-in-codex"');
   const cargo = html.indexOf("cargo install tell-tail");
   assert.ok(html.indexOf("brew install ding-labs/tap/tell-tail") < cargo && cargo < sectionStart);

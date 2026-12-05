@@ -44,13 +44,17 @@
     <p>In this demo, the calendar server needed a fresh sign-in. Later, the same execution reported ready. Tell-Tail shows both observations together.</p>
     <p>Watch existing Codex Desktop and Claude Desktop MCP logs on macOS, or try the synthetic demo on macOS or Linux.</p>
     <div id="install">
-      <h3>Install and run the MCP demo</h3>
-      <pre aria-label="Install Tell-Tail and run the MCP demo"><code>brew install ding-labs/tap/tell-tail
-tell-tail mcp --demo --open</code></pre>
-      <p class="small">For your own desktop logs, run <code>tell-tail mcp --open</code>.</p>
+      <h3>Install Tell-Tail</h3>
+      <pre aria-label="Install Tell-Tail"><code>curl -fsSL {{tellTailHome}}install.sh | bash</code></pre>
+      <p class="small">Installs to <code>~/.local/bin</code> on Apple Silicon Macs running macOS 14+ and on x86_64 or ARM64 Linux. <a href="/install.sh">View the installer</a>.</p>
+      <p>Run the demo with <code>tell-tail mcp --demo --open</code>. For your own desktop logs, run <code>tell-tail mcp --open</code>.</p>
       <a class="link" href="{{tellTailDocsUrl}}mcp/">MCP guide ↗</a>
       <a class="link" href="{{tellTailRepositoryUrl}}/releases/tag/v{{tellTailVersion}}">Native downloads ↗</a>
       <a class="link" href="{{tellTailDocsUrl}}plugin-tracing/#install-the-desktop-plugin">Install the Apple Silicon desktop plugin ↗</a>
+      <details class="install-options">
+        <summary>Install with Homebrew</summary>
+        <pre><code>brew install ding-labs/tap/tell-tail</code></pre>
+      </details>
       <details class="install-options">
         <summary>Install with Cargo</summary>
         <p>Requires Rust 1.88 or later.</p>
