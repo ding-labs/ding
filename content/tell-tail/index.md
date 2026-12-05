@@ -10,12 +10,14 @@ The installed binary includes AI Activity, local call inspection, managed applic
 ## Install
 
 On Apple Silicon Macs running macOS 14+ or on x86_64 or ARM64 Linux,
-install Tell-Tail and open the MCP demo in your browser. The demo uses synthetic logs.
+install Tell-Tail and open the AI Activity demo in your browser. The demo shows synthetic tool calls.
 
 ```sh
 curl -fsSL https://tell-tail.dev/install.sh | bash
-~/.local/bin/tell-tail mcp --demo --open
+~/.local/bin/tell-tail ai --demo --open
 ```
+
+The `ai` command is available on `main`. If you install 0.5.0, use the demo command printed by its installer.
 
 To install with Homebrew, run
 
@@ -35,7 +37,7 @@ embedded in the binary; it needs no Node, Python, account, or hosted service.
 
 ## Explore AI Activity
 
-Run `tell-tail desktop --demo --open` for a synthetic example. On an Apple Silicon Mac, the [desktop plugin guide](plugin-tracing.md) covers installation and persistent tracing. Default tracing keeps diagnostic metadata. Enable [local call inspection](plugin-tracing.md#local-call-inspection) separately to view a selected command, the matching request and excerpts of failure output.
+On `main`, `tell-tail ai --open` shows your own AI activity, and `tell-tail desktop --open` shows macOS or Linux system logs. On an Apple Silicon Mac, the [desktop plugin guide](plugin-tracing.md) covers installation and persistent tracing. Default tracing keeps diagnostic metadata. Enable [local call inspection](plugin-tracing.md#local-call-inspection) separately to view a selected command, the matching request and excerpts of failure output.
 
 See [desktop activity](desktop-activity.md), the [workspace guide](workspaces.md) and [application log sources](log-sources.md).
 

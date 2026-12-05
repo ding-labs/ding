@@ -15,7 +15,7 @@ test("Tell-Tail has its own install flow, repository, and license", () => {
   assert.ok(html.includes('Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>'));
   assert.doesNotMatch(html, /Ding Labs|href="https:\/\/ding\.ing/);
   assert.ok(html.includes(`href="${build.tellTail.repositoryUrl}/blob/${build.tellTail.releaseRef}/LICENSE"`));
-  assert.ok(html.includes(`<code>curl -fsSL ${homeUrl}install.sh | bash</code>`));
+  assert.ok(html.includes(`<code>curl -fsSL ${homeUrl}install.sh | bash\n~/.local/bin/tell-tail ai --demo --open</code>`));
   assert.ok(html.includes('href="/install.sh"'));
   assert.match(html, /brew install ding-labs\/tap\/tell-tail/);
   assert.ok(html.includes(`cargo install tell-tail --version ${build.tellTail.version} --locked`));
@@ -48,10 +48,10 @@ test("Tell-Tail is discoverable and has product-specific share metadata", () => 
 });
 
 test("the installed AI Activity and MCP demos have distinct entry points", () => {
-  assert.match(html, /id="hero-title".*id="activity".*id="mcp".*id="install".*id="logs-title"/s);
+  assert.match(html, /id="hero-title".*id="activity".*id="install".*id="mcp".*id="logs-title"/s);
   assert.match(html, /href="#activity">Explore AI Activity/);
-  assert.match(html, /href="#mcp">Try the MCP demo/);
-  assert.match(html, /tell-tail desktop --demo --open/);
+  assert.match(html, /href="#install">Try the AI Activity demo/);
+  assert.match(html, /tell-tail ai --demo --open/);
   assert.match(html, /tell-tail mcp --demo --open/);
   assert.ok(html.includes('href="/docs/plugin-tracing/#local-call-inspection"'));
 });
