@@ -37,7 +37,7 @@ test("the optional Codex catalog follows the standalone install options", () => 
   assert.ok(section.includes('href="https://github.com/zuchka/tell-tail-plugins"'));
 });
 test("Tell-Tail is discoverable and has product-specific share metadata", () => {
-  assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes("https://tell-tail.dev/"));
+  assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes(`<loc>${homeUrl}</loc>`));
   assert.match(html, /rel="canonical" href="https:\/\/tell-tail\.dev\/"/);
   assert.match(html, /<title>Tell-Tail — Local AI observability/);
   const image = readFileSync(new URL("assets/tell-tail/ai-activity-social.png", tellTailDist));
