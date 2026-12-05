@@ -68,7 +68,11 @@ install_tell_tail() (
   if [[ "$(command -v tell-tail || true)" != "$destination" ]]; then
     printf 'To use this binary in your shell, run:\n  export PATH="$HOME/.local/bin:$PATH"\n'
   fi
-  printf 'Try the demo: tell-tail desktop --demo --open\n'
+  local demo_command=ai
+  if [[ "$version" == 0.5.0 ]]; then
+    demo_command=desktop
+  fi
+  printf 'Try the demo: ~/.local/bin/tell-tail %s --demo --open\n' "$demo_command"
 )
 
 # A piped download must reach this line before the install starts.
