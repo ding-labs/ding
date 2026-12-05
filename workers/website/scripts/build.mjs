@@ -118,6 +118,10 @@ for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail
   cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
 cpSync(tellTailStyle, new URL("tell-tail/home.css", tellTailAssets));
 cpSync(new URL("site/tell-tail/privacy.html", base), new URL("privacy.html", tellTailOut));
+const installer = readFileSync(new URL("workers/tell-tail/install.sh", root), "utf8")
+  .replace("{{tellTailVersion}}", tellTail.version)
+  .replace("{{tellTailReleaseUrl}}", `${tellTail.repositoryUrl}/releases/download/${tellTail.releaseRef}`);
+writeFileSync(new URL("install.sh", tellTailOut), installer);
 const scriptBytes = gzipSync(
   readFileSync(new URL("assets/site.js", out)),
 ).length;
@@ -205,7 +209,7 @@ writeFileSync(new URL("sitemap.xml", tellTailOut),
 writeFileSync(new URL("robots.txt", tellTailOut),
   `User-agent: *\nAllow: /\nDisallow: /docs/next/\nSitemap: ${tellTailHome}sitemap.xml\nSitemap: ${tellTailHome}docs/sitemap.xml\n`);
 writeFileSync(new URL("_headers", tellTailOut),
-  `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/\n  Content-Security-Policy: ${landingCsp}\n/assets/*\n  Cache-Control: public, max-age=3600\n/docs/next/*\n  X-Robots-Tag: noindex, follow\n`);
+  `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/\n  Content-Security-Policy: ${landingCsp}\n/assets/*\n  Cache-Control: public, max-age=3600\n/install.sh\n  Content-Type: text/plain; charset=utf-8\n/docs/next/*\n  X-Robots-Tag: noindex, follow\n`);
 writeFileSync(new URL("404.html", tellTailOut),
   '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found · Tell-Tail</title><h1>Page not found</h1><p><a href="/">Tell-Tail home</a> · <a href="/docs/">Documentation</a></p></html>');
 console.log(`Built website → ${fileURLToPath(out)}`);
