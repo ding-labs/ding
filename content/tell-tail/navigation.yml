@@ -14,3 +14,5 @@
   - Understand metrics and errors: metrics.md
   - Configure log parsing: parsing.md
   - Create alerts: alerts.md
+- Privacy and data storage: privacy.md
+- Troubleshooting: troubleshooting.md

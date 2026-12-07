@@ -26,7 +26,7 @@ The error ratio divides error and fatal lines by **all** lines, including those 
 
 ## Use the numbers elsewhere
 
-For a script, use `tell-tail app.log --output json` for newline-delimited snapshots or `--output text` for summaries. To update a Node Exporter textfile, use `tell-tail app.log --output prometheus --metrics-file tell-tail.prom`. [Local HTTP and event stream APIs](web-server.md)
+For a script, use `tell-tail app.log --output json` for newline-delimited snapshots or `--output text` for summaries. To update a Node Exporter textfile, use `tell-tail app.log --output prometheus --metrics-file tell-tail.prom`. Slow displays can skip intermediate updates. [Local HTTP and event stream APIs](web-server.md)
 
 [Check parsing coverage →](parsing.md) [Create an alert →](alerts.md)
 { .next }

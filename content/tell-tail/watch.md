@@ -24,7 +24,7 @@ On macOS, start with `tell-tail ai --open`. It reads supported Codex Desktop eve
 
 ## See live Codex tool results { #tracing }
 
-On an Apple Silicon Mac, the following opt-in setup adds an exporter to your Codex configuration and starts a local collector at login. It keeps tool metadata in memory by default.
+On an Apple Silicon Mac, the following opt-in setup adds an exporter to your Codex configuration and starts a local collector at login. It keeps tool metadata in memory by default. [What stays local?](privacy.md)
 
 ```sh
 tell-tail tracing enable

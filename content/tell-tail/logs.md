@@ -14,7 +14,9 @@ tell-tail --demo --window 5 --output web --open
 
 ![Logs source card with a synthetic 40-second cycle, elapsed time, session entries and last record age](screens/log-source.png "A recent Last record and a rising entry count tell you the monitor is receiving lines.")
 
-Stop the demo with **Ctrl+C** in the terminal. Closing the tab leaves the monitor running.
+For the terminal dashboard, press **Space** to freeze the display, **?** for controls and **q** to quit.
+
+Stop the browser demo with **Ctrl+C** in the terminal. Closing the tab leaves the monitor running.
 
 ## Use your own file
 

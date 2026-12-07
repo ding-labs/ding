@@ -38,6 +38,8 @@ cargo install tell-tail --version {{version}} --locked
 
 Or [download a native binary for v{{version}}](https://github.com/zuchka/tell-tail/releases/tag/v{{version}}). Run `command -v tell-tail` to see which copy your shell uses.
 
+[Troubleshoot installation](troubleshooting.md)
+
 ## Connect your own tools
 
 The demo works on both platforms. Automatic desktop log discovery and the managed Codex collector require macOS. On Linux, specify a [supported log directory](mcp.md#supported-sources).

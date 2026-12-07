@@ -31,7 +31,7 @@ Try `tell-tail --demo --profile pino --output web --open` to see the matching pr
 
 ## Check the input itself
 
-Expand **Ingestion diagnostics**. Parse failures, oversized records and pending bytes each point to a different cause. A partial line can be waiting for its newline. A growing file backlog means the reader is behind.
+Expand **Ingestion diagnostics**. Parse failures, oversized records and pending bytes each point to a different cause. A partial line can be waiting for its newline. A growing file backlog means the reader is behind. Set the record limit with `--max-record-bytes`. An oversized line counts once as unknown.
 
 ![Ingestion diagnostics showing parse failures, skipped bytes, partial records and file backlog](screens/diagnostics.png "Here the parse failure count is zero. Unknown severity can occur even when the record is valid.")
 

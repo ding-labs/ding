@@ -22,7 +22,7 @@ curl -fsSL https://tell-tail.dev/install.sh | bash
 ~/.local/bin/tell-tail ai --demo --open
 ```
 
-Apple Silicon on macOS 14+ or Linux x86-64/ARM64. [More install options](install.md)
+Apple Silicon on macOS 14+ or Linux x86-64/ARM64. [More install options](install.md) · [Privacy](privacy.md)
 
 In **AI Activity**, select **demo-deploy · status**. The tool failed after **194 ms**. Select **Show calls in this execution** to see what else ran. This demo reads no client logs. Stop it with **Ctrl+C**.
 

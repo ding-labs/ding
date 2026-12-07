@@ -57,9 +57,11 @@ def section(text, start, end):
 def reference_text(source, text, ref):
     if source == 'README.md':
         # Publish the CLI tables and payload examples without embedding the entire project README.
+        alerts = (section(text, '## Webhook alerts', 'For a quick demo from a source checkout') + '\n\n'
+                  + section(text, 'The rule uses `(error + fatal)', '## What is counted'))
         text = ((CONTENT / 'cli.md').read_text()
                 .replace('{{inputs}}', section(text, '## Inputs and output', '## Local web dashboard'))
-                .replace('{{alerts}}', section(text, '## Webhook alerts', '## What is counted'))
+                .replace('{{alerts}}', alerts)
                 .replace('{{ref}}', ref))
     elif source == 'docs/MCP.md':
         text = '# Passive MCP diagnostics\n\n[Install Tell-Tail](install.md) and run `tell-tail mcp --open`.\n\n' + text[text.index('Automatic client discovery'):]
@@ -67,7 +69,6 @@ def reference_text(source, text, ref):
         text = text.replace(section(text, 'For the older skill-based installation', '## Build a standalone plugin ZIP'), '')
         text = text.replace('Available in Tell-Tail 0.5.0 with the default `web` feature. ', '')
     return text
-
 
 
 def rewrite_links(markdown, source_path, pages, ref):
@@ -138,6 +139,7 @@ def build_tell_tail(output, workspace):
         shutil.copy2(CONTENT / 'guides.css', docs / 'stylesheets/guides.css')
         config['extra_css'].append('stylesheets/guides.css')
         config['markdown_extensions'].append('md_in_html')
+        config['extra']['task_guides'] = [guide.name for guide in CONTENT.glob('*.md') if guide.name != 'cli.md']
         config['theme']['features'].remove('navigation.sections')
         config['theme']['logo'] = config['theme']['favicon'] = 'assets/tell-tail/logo.svg'
         config['theme']['custom_dir'] = str(ROOT / 'docs/overrides')

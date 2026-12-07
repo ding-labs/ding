@@ -14,6 +14,10 @@ def on_config(config):
 
 
 def on_page_markdown(markdown, page, config, files):
+    if page.file.src_uri in config.extra['task_guides']:
+        page.meta['search'] = {'boost': 4}
+    elif page.file.src_uri.startswith('assets/'):
+        page.meta['search'] = {'exclude': True}
     # A captioned product screenshot opens the original at full resolution.
     markdown = re.sub(r'^!\[([^\]]+)\]\((screens/[a-z-]+\.png) "([^"]+)"\)$',
                       r'<figure class="shot" markdown="span">[![\1](\2){ loading=lazy }](\2)'

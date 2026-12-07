@@ -44,5 +44,5 @@ A verified match with a live exporter result counts once under **All sources**. 
 
 Use `tell-tail history disable` to stop saving new records. Existing history remains subject to retention.
 
-[Save an offline investigation →](incidents.md) [Review storage limits →](desktop-activity.md#saved-reliability-history)
+[Save an offline investigation →](incidents.md) [Review storage and privacy →](privacy.md)
 { .next }

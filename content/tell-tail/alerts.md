@@ -31,7 +31,7 @@ For **Slack** or **Discord**, add `--slack` or `--discord` and use that channelâ
 ## Know when to expect a message
 
 - **Breach** happens at 25% or higher once the last minute contains at least 100 records.
-- **Recovery** requires at least 100 records below the 25% error ratio. It can arrive during cooldown.
+- **Recovery** requires at least 100 records in the window and an error ratio below 25%. It can arrive during cooldown.
 - **Cooldown** allows another breach after 300 seconds. A sustained breach sends no reminders.
 
 Delivery is best effort. To test with sample data, replace `app.log --window 60` with `--demo --window 5` and use a test destination.
