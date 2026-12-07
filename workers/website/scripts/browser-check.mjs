@@ -395,6 +395,9 @@ async function checkTellTail(browser, origin) {
   assert.equal(await value.innerText(), "38%");
   await button("Chat turn").click();
   assert.ok(await page.locator("#script-result").isVisible());
+  const topicRows = await page.locator(".topics button").evaluateAll(buttons =>
+    buttons.map(button => button.getBoundingClientRect().top));
+  assert.equal(new Set(topicRows).size, 1, "desktop feature links align below their lists");
   await page.setViewportSize({ width: 375, height: 812 });
   const topics = page.locator(".topics button");
   for (const [index, count] of [14, 28, 21].entries()) {

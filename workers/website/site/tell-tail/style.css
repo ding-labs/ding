@@ -77,8 +77,8 @@ h1 em {
 #features { padding-block: 80px; }
 #features h2 { font-size: clamp(32px, 4vw, 52px); }
 .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: topic; margin-top: 32px; }
-.topics :is(a, button)rticle { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--ding-border); counter-increment: topic; }
-.topics :is(a, button)rticle::before { content: '0' counter(topic); font: 14px var(--ding-mono); color: var(--ding-violet); }
+.topics article { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--ding-border); counter-increment: topic; }
+.topics article::before { content: '0' counter(topic); font: 14px var(--ding-mono); color: var(--ding-violet); }
 .topics h3 { margin-top: 16px; font-size: 25px; letter-spacing: -.025em; line-height: 1.16; }
 .topics ul { margin-block: 16px; padding-left: 18px; font-size: 16px; line-height: 1.5; color: var(--ding-muted); }
 .topics li + li { margin-top: 8px; }
