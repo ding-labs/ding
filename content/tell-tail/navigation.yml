@@ -1,2 +1,6 @@
 - Quickstart: index.md
 - Installation: install.md
+- 01 Understand your AI assistant:
+  - Watch your assistant work: watch.md
+  - Inspect commands and failures: commands.md
+  - Explore past sessions: history.md

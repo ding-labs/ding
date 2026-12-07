@@ -28,7 +28,7 @@ In **AI Activity**, select **demo-deploy · status**. The tool failed after **19
 
 <div class="paths" id="go-further" markdown="1">
 
-[**01** Understand what your AI assistant is doing](desktop-activity.md){ #explore-ai-activity }
+[**01** Understand what your AI assistant is doing](watch.md){ #explore-ai-activity }
 
 [**02** Debug your AI infrastructure](mcp.md){ #inspect-desktop-mcp-logs }
 

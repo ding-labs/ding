@@ -42,4 +42,4 @@ Or [download a native binary for v{{version}}](https://github.com/zuchka/tell-ta
 
 The demo works on both platforms. Automatic desktop log discovery and the managed Codex collector require macOS. On Linux, specify a [supported log directory](mcp.md#supported-sources).
 
-[Try the quickstart](index.md) · [Set up Codex tracing](plugin-tracing.md#persistent-macos-setup)
+[Try the quickstart](index.md) · [Set up Codex tracing](watch.md#tracing)
