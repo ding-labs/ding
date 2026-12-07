@@ -1,5 +1,8 @@
 """Tell-Tail channel labels and accessible Material search."""
 
+import re
+
+
 def on_config(config):
     preview = config.extra['tell_tail_preview']
     config.extra.update(
@@ -11,6 +14,10 @@ def on_config(config):
 
 
 def on_page_markdown(markdown, page, config, files):
+    # A captioned product screenshot opens the original at full resolution.
+    markdown = re.sub(r'^!\[([^\]]+)\]\((screens/[a-z-]+\.png) "([^"]+)"\)$',
+                      r'<figure class="shot" markdown="span">[![\1](\2){ loading=lazy }](\2)'
+                      r'<figcaption>\3</figcaption></figure>', markdown, flags=re.M)
     if config.extra['tell_tail_preview']:
         if page.is_homepage:
             markdown += ('\n\n<a id="tell-tail-documentation"></a><a id="using-tell-tail"></a>\n'

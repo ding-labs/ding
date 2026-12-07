@@ -116,6 +116,7 @@ def build_tell_tail(output, workspace):
         for guide in CONTENT.glob('*.md'):
             if guide.name != 'cli.md':
                 (docs / guide.name).write_text(guide.read_text().replace('{{version}}', PRODUCT['version']))
+        shutil.copytree(CONTENT / 'screens', docs / 'screens')
         shutil.copytree(ROOT / 'design/assets', docs / 'assets')
         for source, target in MEDIA.items():
             shutil.copy2(checkout / source, docs / target)
@@ -132,6 +133,9 @@ def build_tell_tail(output, workspace):
                       hooks=[str(ROOT / 'scripts/web/tell_tail_docs_hooks.py')],
                       nav=navigation(),
                       extra={'repository_url': PRODUCT['repositoryUrl'], 'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
+        shutil.copy2(CONTENT / 'guides.css', docs / 'stylesheets/guides.css')
+        config['extra_css'].append('stylesheets/guides.css')
+        config['markdown_extensions'].append('md_in_html')
         config['theme']['features'].remove('navigation.sections')
         config['theme']['logo'] = config['theme']['favicon'] = 'assets/tell-tail/logo.svg'
         config['theme']['custom_dir'] = str(ROOT / 'docs/overrides')
