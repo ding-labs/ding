@@ -10,7 +10,7 @@ tell-tail ai --trace-replay reliability.ndjson --open
 
 ## Read the failure rate
 
-1. Open **Tools & MCP → Reliability**. Set **Time range** to **All retained** and select **Apply filters**.
+1. Open **Tools & MCP → Reliability**. Set **Time range** to **All retained** and select **Apply filters**. The sample uses timestamps near the start of 1970, outside the default last hour.
 2. Find **docs.search**. Open **Calls** to see all four, then use Back. Open **Reported failure** to see the two distinct calls with problems.
 3. Under **Execution failed / known**, select **1** to see the failed execution. Select **3** to see every call with a known execution outcome.
 

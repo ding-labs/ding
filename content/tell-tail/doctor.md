@@ -1,4 +1,4 @@
-# Troubleshoot missing telemetry
+# Troubleshoot missing telemetry with doctor
 
 If the dashboard is empty, check whether the collector received anything. This command reads configuration and status without sending a test call, changing settings or creating an archive.
 
@@ -19,7 +19,7 @@ Open **AI Activity → Sources**. Check followed files, rejected input and unrea
 
 ![Desktop logs and MCP diagnostics with four files followed and no rejected files](screens/sources.png "Four files are being followed. An open failure here would point to a file access problem.")
 
-![Tool telemetry showing the synthetic replay label, last receipt and rejected batches](screens/telemetry.png "The demo says Synthetic replay. Only a live collector can confirm receipt from your own Codex session.")
+![Tool telemetry showing Receiving telemetry and a recent receipt with no rejected batches](screens/receiving.png "This local receiver accepted sample results. Look for Receiving telemetry and a recent Last received time after you run a tool.")
 
 ## Check a script
 

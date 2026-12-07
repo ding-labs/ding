@@ -13,6 +13,8 @@ curl -fsSL https://tell-tail.dev/install.sh | bash
 
 Look for **demo-deploy · status** in AI Activity. Press **Ctrl+C** in the terminal when you’re done.
 
+![The demo’s Tool telemetry panel marked Synthetic replay](screens/telemetry.png "Open Sources and find Tool telemetry. Synthetic replay confirms that you’re looking at the demo.")
+
 If your shell can’t find `tell-tail`, add its directory to your current session. Put the first line in your shell profile to keep it there.
 
 ```sh

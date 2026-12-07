@@ -36,4 +36,4 @@ In **AI Activity**, select **demo-deploy · status**. The tool failed after **19
 
 </div>
 
-![AI Activity with four tool calls and a failed demo-deploy status check](screens/activity.png "The red row is the failed check. The calendar call above it was denied before it could run.")
+![AI Activity with four tool calls and a failed demo-deploy status check](screens/activity.png "The deployment check failed. The calendar request above it was denied.")

@@ -1,0 +1,21 @@
+These are unmodified Chromium screenshots of Tell-Tail 0.6.0, captured at 2×
+resolution. Inputs are synthetic. No personal chats, production traffic or
+desktop configuration are needed.
+
+To refresh them, run the following in a Tell-Tail checkout with the capture
+script. The output directory is optional and defaults to work/docs.
+
+  cargo build --locked
+  npm ci --prefix browser-tests
+  node browser-tests/capture-docs.mjs
+
+TELL_TAIL_BIN can point to the installed release instead. CAPTURE can select
+a comma-separated subset of activity, inspection, investigations, history,
+mcp and stream. The capture exits on missing UI or failed collection. Review
+the images, captions and display limits before copying PNGs into screens/.
+Timestamps, source identifiers and demo throughput vary across runs.
+
+Use ![Description](screens/name.png "What the reader should notice.") on a
+line by itself. The Tell-Tail build adds the full-size link and caption.
+The downloadable replay in the guide is the pinned release's
+tests/fixtures/tool-trace/reliability.ndjson.
