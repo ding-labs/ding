@@ -6,12 +6,17 @@ def on_config(config):
         channel_label=('Tell-Tail · Unreleased preview · build from source' if preview
                        else f"Tell-Tail docs · v{config.extra['tell_tail_version']}"),
         docs_channel='tell-tail', noindex=preview,
-        public_docs_url='https://tell-tail.dev/docs/', repository_url=config.repo_url)
+        public_docs_url='https://tell-tail.dev/docs/')
     return config
 
 
 def on_page_markdown(markdown, page, config, files):
     if config.extra['tell_tail_preview']:
+        if page.is_homepage:
+            markdown += ('\n\n<a id="tell-tail-documentation"></a><a id="using-tell-tail"></a>\n'
+                         '<a id="integrating-and-developing"></a><a id="plans-and-historical-evidence"></a>\n\n'
+                         '[Development and historical notes](' + config.extra['repository_url'] +
+                         '/blob/' + config.extra['tell_tail_ref'] + '/docs/README.md)\n')
         markdown = ('!!! warning "Unreleased preview"\n'
                     '    These guides describe a pinned source checkout and may include changes beyond the current release. '
                     '[Read the released documentation](https://tell-tail.dev/docs/).\n\n' + markdown)

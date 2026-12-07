@@ -10,20 +10,21 @@ from urllib.parse import urlsplit
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+CONTENT = ROOT / 'content/tell-tail'
 PRODUCT = json.loads((ROOT / 'content/tell-tail.json').read_text())
 PAGES = {
-    'README.md': ('usage.md', 'Commands and alerts'),
+    'README.md': ('usage.md', 'CLI and webhooks'),
     'docs/WEB-DASHBOARD.md': ('dashboard.md', 'Browser dashboard'),
     'docs/APPLE-UNIFIED.md': ('apple-unified.md', 'Apple unified logs'),
-    'docs/OPERATIONS.md': ('operations.md', 'Operations and troubleshooting'),
+    'docs/OPERATIONS.md': ('operations.md', 'Operating limits'),
     'docs/WEB-SERVER.md': ('web-server.md', 'HTTP and SSE API'),
     'docs/WEB-FRAMES.md': ('web-frames.md', 'Frame reference'),
     'docs/SNAPSHOTS.md': ('snapshots.md', 'Snapshot API'),
     'docs/OUTPUT.md': ('output.md', 'Output and backpressure'),
     'docs/DESKTOP-ACTIVITY.md': ('desktop-activity.md', 'AI Activity'),
-    'docs/PLUGIN-TRACING.md': ('plugin-tracing.md', 'Desktop plugin and call inspection'),
+    'docs/PLUGIN-TRACING.md': ('plugin-tracing.md', 'Plugin and collector'),
     'docs/LOG-SOURCES.md': ('log-sources.md', 'Application log sources'),
-    'docs/WORKSPACES.md': ('workspaces.md', 'Logs and AI Activity workspaces'),
+    'docs/WORKSPACES.md': ('workspaces.md', 'Workspaces'),
     'docs/MCP.md': ('mcp.md', 'MCP diagnostics'),
     'docs/DEMO.md': ('demo.md', 'Built-in demo'),
     'docs/LOG-FORMATS.md': ('log-formats.md', 'Log format recognition'),
@@ -32,9 +33,41 @@ PAGES = {
 MEDIA = {
     'docs/design/desktop-activity-implemented.png': 'assets/tell-tail/desktop-activity-implemented.png',
 }
-PREVIEW_PAGES = {
-    'docs/README.md': ('index.md', 'Preview overview'),
-}
+REFERENCE = [
+    ('AI and MCP', ['desktop-activity', 'plugin-tracing', 'mcp', 'workspaces']),
+    ('Application logs', ['dashboard', 'log-sources', 'demo', 'log-formats', 'monitoring', 'apple-unified', 'operations']),
+    ('APIs and output', ['web-server', 'web-frames', 'snapshots', 'output']),
+]
+
+
+def navigation():
+    titles = {Path(file).stem: title for file, title in PAGES.values()}
+    reference = [{titles['usage']: 'usage.md'}]
+    for group, pages in REFERENCE:
+        reference.append({group: [{titles[name]: name + '.md'} for name in pages]})
+    return yaml.safe_load((CONTENT / 'navigation.yml').read_text()) + [{'Reference': reference}]
+
+
+def section(text, start, end):
+    """Require known boundaries so a changed release can't silently lose a section."""
+    i = text.index(start)
+    return text[i:text.index(end, i)].strip()
+
+
+def reference_text(source, text, ref):
+    if source == 'README.md':
+        # Publish the CLI tables and payload examples without embedding the entire project README.
+        text = ((CONTENT / 'cli.md').read_text()
+                .replace('{{inputs}}', section(text, '## Inputs and output', '## Local web dashboard'))
+                .replace('{{alerts}}', section(text, '## Webhook alerts', '## What is counted'))
+                .replace('{{ref}}', ref))
+    elif source == 'docs/MCP.md':
+        text = '# Passive MCP diagnostics\n\n[Install Tell-Tail](install.md) and run `tell-tail mcp --open`.\n\n' + text[text.index('Automatic client discovery'):]
+    elif source == 'docs/PLUGIN-TRACING.md':
+        text = text.replace(section(text, 'For the older skill-based installation', '## Build a standalone plugin ZIP'), '')
+        text = text.replace('Available in Tell-Tail 0.5.0 with the default `web` feature. ', '')
+    return text
+
 
 
 def rewrite_links(markdown, source_path, pages, ref):
@@ -66,8 +99,8 @@ def build_tell_tail(output, workspace):
         stage = workspace / ('tell-tail-preview' if preview else 'tell-tail-stable')
         docs = stage / 'docs'
         docs.mkdir(parents=True)
-        pages = {**PAGES, **(PREVIEW_PAGES if preview else {})}
-        for source, (target, _) in pages.items():
+        pages = {**PAGES, 'docs/README.md': ('index.md', 'Quickstart')}
+        for source, (target, _) in PAGES.items():
             markdown = (checkout / source).read_text()
             # Release snapshots still contain links to the former publishing origin.
             markdown = markdown.replace('[Ding docs](https://docs.ding.ing/tell-tail/', '[Tell-Tail docs](https://docs.ding.ing/tell-tail/')
@@ -78,9 +111,11 @@ def build_tell_tail(output, workspace):
             if not preview:
                 markdown = markdown.replace(f'git clone {repository}.git',
                                             f'git clone --branch {PRODUCT["releaseRef"]} {repository}.git')
-            (docs / target).write_text(rewrite_links(markdown, source, pages, ref))
-        if not preview:
-            shutil.copy2(ROOT / 'content/tell-tail/index.md', docs / 'index.md')
+            markdown = rewrite_links(markdown, source, pages, ref)
+            (docs / target).write_text(reference_text(source, markdown, ref))
+        for guide in CONTENT.glob('*.md'):
+            if guide.name != 'cli.md':
+                (docs / guide.name).write_text(guide.read_text().replace('{{version}}', PRODUCT['version']))
         shutil.copytree(ROOT / 'design/assets', docs / 'assets')
         for source, target in MEDIA.items():
             shutil.copy2(checkout / source, docs / target)
@@ -90,15 +125,14 @@ def build_tell_tail(output, workspace):
         config = yaml.safe_load((ROOT / 'mkdocs.yml').read_text())
         path = 'docs/next/' if preview else 'docs/'
         destination = output / path
-        config.update(site_name='Tell-Tail', site_description='Live log throughput and severity in your terminal or browser',
-                      site_url=PRODUCT['websiteUrl'] + '/' + path, repo_url=PRODUCT['repositoryUrl'],
-                      repo_name=urlsplit(PRODUCT['repositoryUrl']).path.strip('/'),
+        config.update(site_name='Tell-Tail', site_description='Inspect AI tools, diagnose MCP failures and monitor application logs locally.',
+                      site_url=PRODUCT['websiteUrl'] + '/' + path,
                       copyright='Tell-Tail · MIT · Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>',
                       docs_dir=str(docs), site_dir=str(destination),
                       hooks=[str(ROOT / 'scripts/web/tell_tail_docs_hooks.py')],
-                      nav=[{'Start': [{'Overview and install': 'index.md'}, {'Commands and alerts': 'usage.md'}]},
-                           {'Guides and reference': [{title: file} for file, title in pages.values() if file not in ('index.md', 'usage.md')]}],
-                      extra={'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
+                      nav=navigation(),
+                      extra={'repository_url': PRODUCT['repositoryUrl'], 'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
+        config['theme']['features'].remove('navigation.sections')
         config['theme']['logo'] = config['theme']['favicon'] = 'assets/tell-tail/logo.svg'
         config['theme']['custom_dir'] = str(ROOT / 'docs/overrides')
         config_file = stage / 'mkdocs.yml'
