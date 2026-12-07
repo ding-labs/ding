@@ -410,7 +410,7 @@ async function checkTellTail(browser, origin) {
   await topics.first().click();
   await page.getByLabel("Feature category").selectOption("1");
   assert.equal(await page.locator("dialog[open] dt").count(), 28);
-  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/desktop-activity/#investigate-reliability");
+  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/servers/");
   await button("Close features").click();
   await page.close();
 }

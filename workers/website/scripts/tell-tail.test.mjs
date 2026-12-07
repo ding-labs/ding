@@ -58,7 +58,9 @@ test("install and the three use cases are in the initial HTML", () => {
   assert.match(html, /Monitor virtually any application log locally/);
   assert.match(html, /tell-tail ai --demo --open/);
   assert.match(html, /tell-tail mcp --demo --open/);
-  assert.ok(html.includes('href="/docs/plugin-tracing/#local-call-inspection"'));
+  for (const path of ["commands/", "watch/", "watch/#tracing", "servers/", "logs/", "privacy/"]) {
+    assert.ok(html.includes(`href="/docs/${path}"`), path);
+  }
 });
 
 test("the light homepage pairs the agent headline with the lilac fox", () => {
