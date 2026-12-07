@@ -5,7 +5,7 @@
 }
 .product:has(.turn:not([hidden])) { padding-bottom: 12px; }
 .product:has(.turn[hidden]) .note { display: none; }
-.toolbar, .views, .views button, aside div { display: flex; align-items: center; }
+.toolbar, .views, .views button, .sample-detail div { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; border-bottom: 1px solid var(--ding-border); }
 .views { gap: 32px; }
 .views button { position: relative; font-size: 15px; font-weight: 600; height: 60px; gap: 8px; color: var(--ding-muted); }
@@ -63,18 +63,18 @@
 .events .graph i { width: 13px; height: 13px; border-radius: 50%; background: currentColor; }
 .events small { color: var(--ding-muted); font: 13px/1.5 var(--ding-mono); }
 .events button[aria-pressed=true] i { outline: 1px solid; outline-offset: 4px; }
-aside { border-left: 1px solid var(--ding-border); padding-left: 32px; }
-aside div { gap: 8px; justify-content: space-between; flex-wrap: wrap; }
-aside strong { font: 600 15px var(--ding-mono); }
-aside span {
+.sample-detail { border-left: 1px solid var(--ding-border); padding-left: 32px; }
+.sample-detail div { gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.sample-detail strong { font: 600 15px var(--ding-mono); }
+.sample-detail span {
   background: var(--ding-success-soft); color: var(--ding-success);
   border-radius: var(--ding-radius-control); padding: 4px 10px; font-size: 13px; font-weight: 600;
 }
-aside span::before { content: '●'; font-size: 10px; margin-right: 6px; }
-aside span.issue { color: var(--ding-incident); background: var(--ding-incident-soft); }
-.events:has(button:not(:last-child)[aria-pressed=true]) ~ aside span:not(.issue) { color: var(--ding-violet); background: var(--ding-violet-soft); }
+.sample-detail span::before { content: '●'; font-size: 10px; margin-right: 6px; }
+.sample-detail span.issue { color: var(--ding-incident); background: var(--ding-incident-soft); }
+.events:has(button:not(:last-child)[aria-pressed=true]) ~ .sample-detail span:not(.issue) { color: var(--ding-violet); background: var(--ding-violet-soft); }
 .number { font-size: clamp(34px, 3.45vw, 54px); font-weight: 600; letter-spacing: -.04em; margin-block: 8px; line-height: 1.2; }
-aside p:last-child { color: var(--ding-muted); font-size: 16px; min-height: 3em; }
+.sample-detail p:last-child { color: var(--ding-muted); font-size: 16px; min-height: 3em; }
 
 @media (max-width: 1020px) {
   .instrument { padding-inline: 24px; }
@@ -89,11 +89,11 @@ aside p:last-child { color: var(--ding-muted); font-size: 16px; min-height: 3em;
 @media (max-width: 850px) {
   .product { padding: 16px; margin-top: 8px; }
   .turn, .example { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; }
-  .turn-result, aside { border: none; border-top: 1px solid var(--ding-border); padding: 16px 0 0; }
+  .turn-result, .sample-detail { border: none; border-top: 1px solid var(--ding-border); padding: 16px 0 0; }
   .turn-result code { font-size: 16px; margin-block: 10px 6px; }
   .views button .icon { display: none; }
   .number { font-size: 36px; }
-  aside p:last-child { min-height: 0; }
+  .sample-detail p:last-child { min-height: 0; }
 }
 @media (max-width: 720px) {
   .product { padding: 12px; }

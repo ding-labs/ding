@@ -31,7 +31,7 @@ const events = [
 const graph = document.querySelector('.graph');
 const axis = document.querySelector('.axis');
 const title = document.querySelector('.plots h2');
-const detail = instrument.querySelector('aside');
+const detail = instrument.querySelector('.sample-detail');
 const chart = document.querySelector('.plots');
 
 function select(index, view) {

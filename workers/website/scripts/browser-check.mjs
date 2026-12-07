@@ -383,7 +383,7 @@ async function checkTellTail(browser, origin) {
   await page.locator(".steps button").first().click();
   assert.ok(await page.locator("#script-result").isVisible());
   await button("Tool calls").click();
-  const value = page.locator(".number");
+  const value = page.locator('.sample-detail[aria-live="polite"] .number');
   assert.equal(await value.innerText(), "240 ms");
   await page.locator(".graph [aria-pressed=true]").press("ArrowLeft");
   assert.equal(await value.innerText(), "212 ms");
