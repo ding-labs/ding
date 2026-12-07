@@ -101,6 +101,12 @@ try {
         );
         const response = await page.goto(url, { waitUntil: "networkidle" });
         assert.equal(response.status(), 200);
+        if (name === "tell-tail") {
+          const heading = page.locator("h1");
+          assert.equal(await heading.textContent(), "Your agent finished. Did it work?");
+          assert.equal(await page.locator(".story img").evaluate(img => img.naturalWidth), 1536);
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
+        }
         if (url.startsWith(website)) {
           const account = page.locator(".account-actions").getByRole("link", { name: "Create account", exact: true });
           assert.ok(await account.isVisible(), `${name}/${theme}/${width}: account entry is visible`);
@@ -143,6 +149,7 @@ try {
       }
       await context.close();
     }
+  await checkTellTail(browser, tellTail);
   // A repeatable cold mobile profile; record the origin to distinguish local and hosted runs.
   for (const [name, url] of routes.filter(([name]) =>
     ["home", "quickstart"].includes(name),
@@ -353,4 +360,57 @@ try {
         : process.kill(-child.pid, "SIGTERM");
     } catch {}
   }
+}
+
+async function checkTellTail(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(origin + "/#use-in-codex");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async text => { window.copied = text; } },
+    });
+  });
+  await page.locator("#copy-catalog").click();
+  assert.equal(await page.evaluate(() => window.copied), "zuchka/tell-tail-plugins");
+  await page.locator(".copy").click();
+  assert.equal(await page.evaluate(() => window.copied), await page.locator("#install code").textContent());
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await page.locator(".copy").click();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
+  const button = name => page.getByRole("button", { name, exact: true });
+  assert.equal(await page.locator("#command-result code").innerText(), "test parse_request failed");
+  await page.locator(".steps button").first().click();
+  assert.ok(await page.locator("#script-result").isVisible());
+  await button("Tool calls").click();
+  const value = page.locator('.sample-detail[aria-live="polite"] .number');
+  assert.equal(await value.innerText(), "240 ms");
+  await page.locator(".graph [aria-pressed=true]").press("ArrowLeft");
+  assert.equal(await value.innerText(), "212 ms");
+  await button("MCP servers").click();
+  assert.equal(await value.innerText(), "10:41:08");
+  await page.locator(".events button").nth(1).click();
+  assert.equal(await value.innerText(), "10:41:03");
+  await button("App logs").click();
+  assert.equal(await value.innerText(), "38%");
+  await button("Chat turn").click();
+  assert.ok(await page.locator("#script-result").isVisible());
+  const topicRows = await page.locator(".topics button").evaluateAll(buttons =>
+    buttons.map(button => button.getBoundingClientRect().top));
+  assert.equal(new Set(topicRows).size, 1, "desktop feature links align below their lists");
+  await page.setViewportSize({ width: 375, height: 812 });
+  const topics = page.locator(".topics button");
+  for (const [index, count] of [14, 28, 21].entries()) {
+    await topics.nth(index).click();
+    assert.equal(await page.locator("dialog[open] dt").count(), count);
+    assert.ok(await page.locator("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
+    await page.keyboard.press("Escape");
+    assert.ok(await topics.nth(index).evaluate(el => el === document.activeElement));
+  }
+  await topics.first().click();
+  await page.getByLabel("Feature category").selectOption("1");
+  assert.equal(await page.locator("dialog[open] dt").count(), 28);
+  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/desktop-activity/#investigate-reliability");
+  await button("Close features").click();
+  await page.close();
 }

@@ -1,96 +1,171 @@
-<section class="tt-hero wrap" aria-labelledby="hero-title">
-  <div>
-    <p class="label">Local AI observability</p>
-    <h1 id="hero-title">Which tool<br>call <em>failed?</em></h1>
-    <p class="lede">Follow Codex tool results alongside desktop events and MCP logs. Open a call to see which tool ran, what it reported, and how long it took.</p>
-    <div class="actions">
-      <a class="button primary" href="#activity">Explore AI Activity <span aria-hidden="true">↓</span></a>
-      <a class="link" href="#install">Try the AI Activity demo <span aria-hidden="true">↓</span></a>
-    </div>
-    <p class="qualifier">AI Activity and MCP diagnostics ship in Tell-Tail {{tellTailVersion}}.</p>
-  </div>
-  <figure class="hero-figure">
-    <a href="/assets/tell-tail/tool-result.png" class="inspector-frame" aria-label="Enlarge the synthetic failed tool result">
-      <img src="/assets/tell-tail/tool-result.png" width="585" height="579" fetchpriority="high" alt="The inspector identifies demo-deploy’s status tool, an execution failure reported by the Codex exporter, and a duration of 194 ms.">
-    </a>
-    <figcaption>AI Activity · Synthetic tool result</figcaption>
-  </figure>
-</section>
-<section class="tt-activity" id="activity" aria-labelledby="activity-title">
-  <div class="wrap">
-    <div class="tt-heading">
-      <div><p class="label">AI Activity</p><h2 id="activity-title">See the call in context.</h2></div>
-      <p>Filter the timeline by tool, server, or connection. Select a result to hold the timeline steady while new events arrive. Live tool results come from the opt-in Codex exporter. <a href="{{tellTailDocsUrl}}desktop-activity/#investigate-reliability">Inspect the records behind a reliability count ↗</a></p>
-    </div>
-    <figure>
-      <a class="shot" href="/assets/tell-tail/activity.png" aria-label="View the full AI Activity workspace screenshot">
-        <picture>
-          <source media="(max-width: 700px)" srcset="/assets/tell-tail/activity-mobile.png" width="585" height="353">
-          <img src="/assets/tell-tail/activity.png" width="1860" height="1185" loading="lazy" alt="Activity feed showing a denied calendar operation, a completed file operation, and the selected failed deployment status call.">
-        </picture>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="wordmark tell-tail-wordmark" href="/" aria-label="Tell-Tail home">
+    <img src="/assets/tell-tail/logo.svg" width="40" height="32" alt="">tell-tail
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="#features">Features</a>
+    <a href="/docs/">Docs</a>
+    <a href="{{tellTailRepositoryUrl}}">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+  <a class="button primary" href="#install" aria-label="Install Tell-Tail">Install <span aria-hidden="true">↓</span></a>
+</header>
+<main id="main">
+  <section class="story wrap" aria-labelledby="hero-title">
+    <div class="headline">
+      <a class="assurance" href="#privacy">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        Free &amp; open source <span></span> Runs locally <span></span> No account
       </a>
-      <figcaption>Synthetic Codex tool results in the AI Activity feed. <a href="/assets/tell-tail/activity.png">View full workspace ↗</a></figcaption>
-    </figure>
-    <div class="preview-run" id="install">
-      <div>
-        <h3>Try the AI Activity demo</h3>
-        <p>Install Tell-Tail and open a timeline of synthetic tool calls in your browser.</p>
-        <p>To inspect your own commands and failure output, enable local call inspection. <a href="{{tellTailDocsUrl}}plugin-tracing/#local-call-inspection">Call inspection guide ↗</a></p>
-      </div>
-      <div>
+      <h1 id="hero-title">Your agent finished. <br><em>Did it work?</em></h1>
+      <p>See what your AI assistant ran, which command failed and the error it returned. All on your machine.</p>
+      <div id="install">
+        <div class="install-heading">
+          <h2>Install &amp; try the demo</h2>
+          <button type="button" class="button primary copy" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4H5a2 2 0 0 0-2 2v9h2"/></svg>
+            <span>Copy commands</span>
+          </button>
+        </div>
         <pre aria-label="Install Tell-Tail and open the AI Activity demo"><code>curl -fsSL {{tellTailHome}}install.sh | bash
 ~/.local/bin/tell-tail ai --demo --open</code></pre>
-        <p class="small">Supports Apple Silicon Macs running macOS 14+ and x86_64 or ARM64 Linux. <a href="/install.sh">View the installer</a>.</p>
-        <a class="link" href="{{tellTailRepositoryUrl}}/releases/tag/v{{tellTailVersion}}">Native downloads ↗</a>
-        <a class="link" href="{{tellTailDocsUrl}}plugin-tracing/#install-the-desktop-plugin">Install the Apple Silicon desktop plugin ↗</a>
-        <details class="install-options">
-          <summary>Install with Homebrew</summary>
-          <pre><code>brew install ding-labs/tap/tell-tail</code></pre>
-        </details>
-        <details class="install-options">
-          <summary>Install with Cargo</summary>
-          <p>Requires Rust 1.89 or later.</p>
-          <pre><code>cargo install tell-tail --version {{tellTailVersion}} --locked</code></pre>
-        </details>
+        <p class="instruction" role="status">Paste both lines in your terminal to install and open a sample dashboard.</p>
+        <div class="systems">macOS 14+ (Apple Silicon) · Linux (x64 / ARM64) <a href="/install.sh">View installer ↗</a></div>
       </div>
     </div>
-  </div>
-</section>
-<section class="wrap pair mcp" id="mcp" aria-labelledby="mcp-title">
-  <div>
-    <p class="label">MCP diagnostics · Released in v0.4.0</p>
-    <h2 id="mcp-title">Did the server recover?</h2>
-    <p>In this demo, the calendar server needed a fresh sign-in. Later, the same execution reported ready. Tell-Tail shows both observations together.</p>
-    <p>Watch existing Codex Desktop and Claude Desktop MCP logs on macOS, or try the synthetic demo on macOS or Linux.</p>
-    <p>Run the MCP demo with <code>tell-tail mcp --demo --open</code>. For your own MCP logs, run <code>tell-tail mcp --open</code>.</p>
-    <a class="link" href="{{tellTailDocsUrl}}mcp/">MCP guide ↗</a>
-    <section id="use-in-codex" aria-labelledby="codex-install-title">
-      <h3 id="codex-install-title">Codex desktop plugin</h3>
-      <p>On an Apple Silicon Mac, open the Tell-Tail listing in Codex. On your first visit, copy the catalog name before opening the app.</p>
-      <p class="catalog-source"><code id="catalog-source">zuchka/tell-tail-plugins</code> <button type="button" id="copy-catalog" hidden>Copy catalog</button> <span role="status" class="small" id="catalog-copy-status"></span></p>
-      <a class="button primary" href="codex://plugins/install/tell-tail?marketplace=tell-tail-plugins">Use in Codex</a>
-      <p>In Plugins, choose <strong>Add → Add a marketplace</strong>, paste the name, and click <strong>Add marketplace</strong>. Codex opens the catalog. Choose <strong>Tell-Tail → Install</strong>. If you’ve already added the catalog, the button opens the listing directly.</p>
-      <p>Open a new local Codex chat and ask <strong>“Open my Codex logs.”</strong> The dashboard follows supported desktop logs immediately.</p>
-      <p class="small">For ongoing tool-call tracing, ask “Set up persistent tool-call tracing,” approve setup, and restart Codex once.</p>
-      <a class="link" href="https://github.com/zuchka/tell-tail-plugins">Plugin catalog on GitHub ↗</a>
+    <img src="/assets/tell-tail/fox-lilac.webp" width="1536" height="1024" fetchpriority="high" alt="">
+  </section>
+  <div class="product wrap">
+    <section class="instrument" aria-label="Sample AI activity and application logs">
+      <div class="toolbar">
+        <div class="views" role="group" aria-label="Example view" hidden>
+          <button aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Chat turn</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Tool calls</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>MCP servers</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>App logs</button>
+        </div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="example" hidden>
+        <div class="plots">
+          <h2 id="plot-title"></h2>
+          <div class="graph" role="group" aria-labelledby="plot-title"></div>
+          <div class="axis"></div>
+        </div>
+        <div class="sample-detail" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <div class="turn">
+        <div>
+          <h2>Your request</h2>
+          <p>Why did cargo test exit early?</p>
+          <div class="steps" role="group" aria-label="Calls in this turn">
+            <button disabled aria-pressed="false" aria-controls="script-result">
+              <code>functions.exec</code><span>Completed</span>
+            </button>
+            <button disabled aria-pressed="true" aria-controls="command-result">
+              <code>cargo test --lib</code><span class="issue">Exit 101</span>
+            </button>
+          </div>
+        </div>
+        <div class="turn-result" aria-live="polite">
+          <section id="script-result" hidden>
+            <h2>Tool inside the script</h2>
+            <code>functions.exec_command</code>
+            <p>Codex marked the script complete. Select the test command to check its exit code.</p>
+          </section>
+          <section id="command-result">
+            <h2>Failure output</h2>
+            <code>test parse_request failed</code>
+            <p>The script completed, but the test failed. Tell-Tail shows both results in the same chat turn.</p>
+          </section>
+        </div>
+      </div>
     </section>
+    <p class="note">Commands and failure output appear when you enable <a href="/docs/plugin-tracing/#local-call-inspection">local call inspection</a>.</p>
   </div>
-  <figure>
-    <a class="shot" href="/assets/tell-tail/mcp-recovery.png" aria-label="Enlarge the calendar server recovery group"><img src="/assets/tell-tail/mcp-recovery.png" width="717" height="386" loading="lazy" alt="Codex Desktop calendar server needs OAuth reauthentication at startup and records recovery five seconds later in the same execution."></a>
-    <figcaption>v0.4.0 · Synthetic MCP logs · Reported failure and recovery</figcaption>
-  </figure>
-</section>
-<section class="tt-logs" aria-labelledby="logs-title">
-  <div class="wrap pair">
-    <div>
-      <p class="label">Application logs</p><h2 id="logs-title">Tail the rest of your stack.</h2>
-      <p>Tell-Tail is an open-source Rust binary. Follow a service log or pipe in a worker’s output to see throughput, warnings, and recent errors in your terminal or browser.</p>
-      <pre aria-label="Follow a service log in the terminal"><code>tell-tail service.log</code></pre>
-      <a class="link" href="{{tellTailDocsUrl}}dashboard/">Explore the log dashboard ↗</a>
+  <section class="wrap" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">Follow the trail.</h2>
+    <div class="topics">
+      <article id="activity">
+        <h3>Understand what your AI assistant is doing</h3>
+        <ul>
+          <li>Watch tools and plugins in your Codex chat.</li>
+          <li>Trace a command back to your request.</li>
+          <li>See what failed inside a script.</li>
+        </ul>
+        <a href="/docs/plugin-tracing/#local-call-inspection">Explore AI activity ↗</a>
+      </article>
+      <article id="mcp">
+        <h3>Debug your AI infrastructure</h3>
+        <ul>
+          <li>Find slow calls and unreliable tools.</li>
+          <li>See why an MCP server stopped responding.</li>
+          <li>Check whether telemetry is arriving.</li>
+        </ul>
+        <a href="/docs/desktop-activity/#investigate-reliability">Explore AI infrastructure ↗</a>
+      </article>
+      <article>
+        <h3 id="logs-title">Monitor virtually any application log locally</h3>
+        <ul>
+          <li>Follow a file, a process or system logs.</li>
+          <li>Track live errors and check parsing gaps.</li>
+          <li>Get an alert when errors spike and recover.</li>
+        </ul>
+        <a href="/docs/dashboard/">Explore application logs ↗</a>
+      </article>
     </div>
-    <figure>
-      <a class="shot" href="/assets/tell-tail/log-throughput.png" aria-label="Enlarge the log throughput and severity charts"><img src="/assets/tell-tail/log-throughput.png" width="977" height="909" loading="lazy" alt="Log throughput drops to zero during a quiet interval, then resumes. Separate lines show warning and error counts."></a>
-      <figcaption>v0.4.0 · Synthetic application logs</figcaption>
-    </figure>
+  </section>
+  <dialog class="catalog" aria-labelledby="topic-title">
+    <div class="catalog-nav">
+      <label>Features <select aria-label="Feature category"></select></label>
+      <form method="dialog"><button aria-label="Close features" autofocus>×</button></form>
+    </div>
+    <div class="catalog-body"></div>
+  </dialog>
+  <div class="end">
+    <div class="setup wrap" id="privacy">
+      <section>
+        <h2>Private by default</h2>
+        <p>Tell-Tail runs on your computer. No account, no cloud dashboard. Your data stays local unless you share an export or configure an alert webhook.</p>
+        <a class="guide" href="/privacy">Plugin privacy ↗</a>
+      </section>
+      <section>
+        <h2>Try your own tools</h2>
+        <p>On macOS, run <code>~/.local/bin/tell-tail ai --open</code> to read supported desktop logs. To see live Codex results, enable tracing and restart Codex once. Command inspection is a separate opt-in.</p>
+        <a class="guide" href="/docs/plugin-tracing/#persistent-macos-setup">Set up Codex tracing ↗</a>
+      </section>
+    </div>
+    <div class="options wrap">
+      <details>
+        <summary>More ways to install and try Tell-Tail</summary>
+        <p>Install with Homebrew</p>
+        <pre><code>brew install ding-labs/tap/tell-tail</code></pre>
+        <p>Install with Cargo and Rust 1.89 or later</p>
+        <pre><code>cargo install tell-tail --version {{tellTailVersion}} --locked</code></pre>
+        <p>Try the <a href="/docs/mcp/">MCP demo</a> or follow a local log file.</p>
+        <pre><code>tell-tail mcp --demo --open
+tell-tail service.log</code></pre>
+      </details>
+      <section id="use-in-codex" aria-labelledby="codex-install-title">
+        <details>
+          <summary id="codex-install-title">Install the Codex desktop plugin</summary>
+          <p>On an Apple Silicon Mac, open the Tell-Tail listing in Codex. On your first visit, copy the catalog name before opening the app.</p>
+          <p class="catalog-source"><code id="catalog-source">zuchka/tell-tail-plugins</code> <button type="button" id="copy-catalog" hidden>Copy catalog</button> <span role="status" class="small" id="catalog-copy-status"></span></p>
+          <a class="button primary" href="codex://plugins/install/tell-tail?marketplace=tell-tail-plugins">Use in Codex</a>
+          <p>In Plugins, choose <strong>Add → Add a marketplace</strong>, paste the name, and click <strong>Add marketplace</strong>. Codex opens the catalog. Choose <strong>Tell-Tail → Install</strong>. If you’ve already added the catalog, the button opens the listing directly.</p>
+          <p>Open a new local Codex chat and ask <strong>“Open my Codex logs.”</strong> The dashboard follows supported desktop logs immediately.</p>
+          <p class="small">For ongoing tool-call tracing, ask “Set up persistent tool-call tracing,” approve setup, and restart Codex once.</p>
+          <a class="guide" href="https://github.com/zuchka/tell-tail-plugins">Plugin catalog on GitHub ↗</a>
+        </details>
+      </section>
+    </div>
   </div>
-</section>
+</main>
+<footer class="wrap">
+  <a class="wordmark tell-tail-wordmark" href="/" aria-label="Tell-Tail home">
+    <img src="/assets/tell-tail/logo.svg" width="40" height="32" alt="">tell-tail
+  </a>
+  <p>Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>.</p>
+  <a href="{{tellTailRepositoryUrl}}/blob/{{tellTailRelease}}/LICENSE">Free and open source · MIT</a>
+  <a href="{{tellTailRepositoryUrl}}/releases/tag/{{tellTailRelease}}">Downloads ↗</a>
+</footer>
