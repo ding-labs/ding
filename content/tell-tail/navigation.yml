@@ -4,3 +4,8 @@
   - Watch your assistant work: watch.md
   - Inspect commands and failures: commands.md
   - Explore past sessions: history.md
+- 02 Debug your AI infrastructure:
+  - Diagnose MCP servers: servers.md
+  - Find slow and unreliable tools: reliability.md
+  - Troubleshoot missing telemetry: doctor.md
+  - Save and share investigations: incidents.md

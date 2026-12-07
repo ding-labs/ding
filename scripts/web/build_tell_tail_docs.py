@@ -116,6 +116,8 @@ def build_tell_tail(output, workspace):
         for guide in CONTENT.glob('*.md'):
             if guide.name != 'cli.md':
                 (docs / guide.name).write_text(guide.read_text().replace('{{version}}', PRODUCT['version']))
+        # Keep the worked example on the same pinned adapter and calls as the reference.
+        shutil.copy2(checkout / 'tests/fixtures/tool-trace/reliability.ndjson', docs / 'reliability.ndjson')
         shutil.copytree(CONTENT / 'screens', docs / 'screens')
         shutil.copytree(ROOT / 'design/assets', docs / 'assets')
         for source, target in MEDIA.items():

@@ -35,5 +35,5 @@ Restart Codex once. Open the dashboard address shown by **tracing status**, run 
 
 Prefer staying in your chat? [Install the Tell-Tail panel](plugin-tracing.md#install-the-desktop-plugin) and choose **Tell-Tail** in the side panel. Switch **All desktop activity** on to look across chats. [Manage or remove the collector](plugin-tracing.md#upgrade-roll-back-or-uninstall-the-collector).
 
-[Inspect a failed command →](commands.md) [Missing tool results →](desktop-activity.md#diagnose-collection-with-doctor)
+[Inspect a failed command →](commands.md) [Missing tool results →](doctor.md)
 { .next }

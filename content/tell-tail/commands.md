@@ -28,5 +28,5 @@ Tell-Tail reads matching local history on demand. Missing IDs or incomplete reco
 
 To switch back to metadata only, use `tell-tail tracing upgrade --inspect-calls=false` and restart Codex. [Read the inspection limits](plugin-tracing.md#local-call-inspection).
 
-[Explore past sessions →](history.md) [Check tool reliability →](desktop-activity.md#investigate-reliability)
+[Explore past sessions →](history.md) [Check tool reliability →](reliability.md)
 { .next }
