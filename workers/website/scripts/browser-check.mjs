@@ -101,6 +101,12 @@ try {
         );
         const response = await page.goto(url, { waitUntil: "networkidle" });
         assert.equal(response.status(), 200);
+        if (name === "tell-tail") {
+          const heading = page.locator("h1");
+          assert.equal(await heading.textContent(), "Your agent finished. Did it work?");
+          assert.equal(await page.locator(".story img").evaluate(img => img.naturalWidth), 1536);
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
+        }
         if (url.startsWith(website)) {
           const account = page.locator(".account-actions").getByRole("link", { name: "Create account", exact: true });
           assert.ok(await account.isVisible(), `${name}/${theme}/${width}: account entry is visible`);
@@ -143,6 +149,7 @@ try {
       }
       await context.close();
     }
+  await checkTellTail(browser, tellTail);
   // A repeatable cold mobile profile; record the origin to distinguish local and hosted runs.
   for (const [name, url] of routes.filter(([name]) =>
     ["home", "quickstart"].includes(name),
@@ -353,4 +360,23 @@ try {
         : process.kill(-child.pid, "SIGTERM");
     } catch {}
   }
+}
+
+async function checkTellTail(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(origin + "/#use-in-codex");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async text => { window.copied = text; } },
+    });
+  });
+  await page.locator("#copy-catalog").click();
+  assert.equal(await page.evaluate(() => window.copied), "zuchka/tell-tail-plugins");
+  await page.locator(".copy").click();
+  assert.equal(await page.evaluate(() => window.copied), await page.locator("#install code").textContent());
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await page.locator(".copy").click();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
+  await page.close();
 }

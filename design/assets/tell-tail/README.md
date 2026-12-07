@@ -3,9 +3,12 @@
 ## Logo and log dashboard
 
 `logo.svg` is the current upright-hook mark copied unchanged from the published
-Tell-Tail 0.4.0 source (`web/logo.svg`). The website header pairs it with the
-same system-font family, 650 weight, 26px size and -.8px letter spacing as the
-released dashboard wordmark.
+Tell-Tail 0.4.0 source (`web/logo.svg`). The light homepage uses the green mark on Ding’s ivory background.
+
+`fox-lilac.webp` is the transparent 1536 × 1024 homepage illustration from
+Tell-Tail’s lilac design. It uses Ding’s violet and soft violet alongside
+cream and charcoal. The dashboard captures below remain available at their
+original URLs.
 
 `dashboard.png` is an unmodified full-page screenshot of the published 0.4.0
 Apple Silicon binary. Run `tell-tail --demo --window 5 --output web --open`,
