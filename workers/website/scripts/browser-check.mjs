@@ -378,5 +378,22 @@ async function checkTellTail(browser, origin) {
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
+  const button = name => page.getByRole("button", { name, exact: true });
+  assert.equal(await page.locator("#command-result code").innerText(), "test parse_request failed");
+  await page.locator(".steps button").first().click();
+  assert.ok(await page.locator("#script-result").isVisible());
+  await button("Tool calls").click();
+  const value = page.locator(".number");
+  assert.equal(await value.innerText(), "240 ms");
+  await page.locator(".graph [aria-pressed=true]").press("ArrowLeft");
+  assert.equal(await value.innerText(), "212 ms");
+  await button("MCP servers").click();
+  assert.equal(await value.innerText(), "10:41:08");
+  await page.locator(".events button").nth(1).click();
+  assert.equal(await value.innerText(), "10:41:03");
+  await button("App logs").click();
+  assert.equal(await value.innerText(), "38%");
+  await button("Chat turn").click();
+  assert.ok(await page.locator("#script-result").isVisible());
   await page.close();
 }

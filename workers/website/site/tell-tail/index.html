@@ -35,6 +35,54 @@
     </div>
     <img src="/assets/tell-tail/fox-lilac.webp" width="1536" height="1024" fetchpriority="high" alt="">
   </section>
+  <div class="product wrap">
+    <section class="instrument" aria-label="Sample AI activity and application logs">
+      <div class="toolbar">
+        <div class="views" role="group" aria-label="Example view" hidden>
+          <button aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Chat turn</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Tool calls</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>MCP servers</button>
+          <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>App logs</button>
+        </div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="example" hidden>
+        <div class="plots">
+          <h2 id="plot-title"></h2>
+          <div class="graph" role="group" aria-labelledby="plot-title"></div>
+          <div class="axis"></div>
+        </div>
+        <aside aria-live="polite"></aside>
+      </div>
+      <div class="turn">
+        <div>
+          <h2>Your request</h2>
+          <p>Why did cargo test exit early?</p>
+          <div class="steps" role="group" aria-label="Calls in this turn">
+            <button disabled aria-pressed="false" aria-controls="script-result">
+              <code>functions.exec</code><span>Completed</span>
+            </button>
+            <button disabled aria-pressed="true" aria-controls="command-result">
+              <code>cargo test --lib</code><span class="issue">Exit 101</span>
+            </button>
+          </div>
+        </div>
+        <div class="turn-result" aria-live="polite">
+          <section id="script-result" hidden>
+            <h2>Tool inside the script</h2>
+            <code>functions.exec_command</code>
+            <p>Codex marked the script complete. Select the test command to check its exit code.</p>
+          </section>
+          <section id="command-result">
+            <h2>Failure output</h2>
+            <code>test parse_request failed</code>
+            <p>The script completed, but the test failed. Tell-Tail shows both results in the same chat turn.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <p class="note">Commands and failure output appear when you enable <a href="/docs/plugin-tracing/#local-call-inspection">local call inspection</a>.</p>
+  </div>
   <section class="wrap" id="features" aria-labelledby="features-title">
     <h2 id="features-title">Follow the trail.</h2>
     <div class="topics">

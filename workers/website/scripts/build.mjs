@@ -77,10 +77,6 @@ const manifest = readFileSync(
 const assetVersion = path => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12);
 const tellTailSocialUrl = "/assets/tell-tail/ai-activity-social.png?v=" + assetVersion(new URL("design/assets/tell-tail/ai-activity-social.png", root));
 const styleVersion = assetVersion(new URL("site/style.css", base));
-const tellTailStyle = new URL("site/tell-tail/style.css", base);
-const tellTailScript = new URL("site/tell-tail/home.js", base);
-const tellTailStyleUrl = "/assets/tell-tail/home.css?v=" + assetVersion(tellTailStyle);
-const tellTailScriptUrl = "/assets/tell-tail/home.js?v=" + assetVersion(tellTailScript);
 const values = {
   tellTailHome,
   tellTailDocsUrl: tellTailHome + "docs/",
@@ -119,8 +115,16 @@ rmSync(tellTailAssets, { recursive: true, force: true });
 mkdirSync(tellTailAssets, { recursive: true });
 for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail"])
   cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
-cpSync(tellTailStyle, new URL("tell-tail/home.css", tellTailAssets));
-cpSync(tellTailScript, new URL("tell-tail/home.js", tellTailAssets));
+function tellTailAsset(name, sources) {
+  const dest = new URL("tell-tail/" + name, tellTailAssets);
+  const content = sources.map(file => readFileSync(new URL("site/tell-tail/" + file, base), "utf8")).join("\n");
+  if (name.endsWith(".js") && gzipSync(content).length > 50 * 1024)
+    throw new Error("Tell-Tail JavaScript exceeds the 50 KiB gzip budget");
+  writeFileSync(dest, content);
+  return "/assets/tell-tail/" + name + "?v=" + assetVersion(dest);
+}
+const tellTailStyleUrl = tellTailAsset("home.css", ["style.css", "sample.css"]);
+const tellTailScriptUrl = tellTailAsset("home.js", ["home.js", "sample.js"]);
 cpSync(new URL("site/tell-tail/privacy.html", base), new URL("privacy.html", tellTailOut));
 const installer = readFileSync(new URL("workers/tell-tail/install.sh", root), "utf8")
   .replace("{{tellTailVersion}}", tellTail.version)
