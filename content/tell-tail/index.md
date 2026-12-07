@@ -32,7 +32,7 @@ In **AI Activity**, select **demo-deploy · status**. The tool failed after **19
 
 [**02** Debug your AI infrastructure](servers.md){ #inspect-desktop-mcp-logs }
 
-[**03** Monitor virtually any application log locally](dashboard.md){ #your-first-log-stream }
+[**03** Monitor virtually any application log locally](logs.md){ #your-first-log-stream }
 
 </div>
 

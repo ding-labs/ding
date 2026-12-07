@@ -9,3 +9,8 @@
   - Find slow and unreliable tools: reliability.md
   - Troubleshoot missing telemetry: doctor.md
   - Save and share investigations: incidents.md
+- 03 Monitor application logs:
+  - Monitor your first log: logs.md
+  - Understand metrics and errors: metrics.md
+  - Configure log parsing: parsing.md
+  - Create alerts: alerts.md
