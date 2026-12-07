@@ -123,8 +123,8 @@ function tellTailAsset(name, sources) {
   writeFileSync(dest, content);
   return "/assets/tell-tail/" + name + "?v=" + assetVersion(dest);
 }
-const tellTailStyleUrl = tellTailAsset("home.css", ["style.css", "sample.css"]);
-const tellTailScriptUrl = tellTailAsset("home.js", ["home.js", "sample.js"]);
+const tellTailStyleUrl = tellTailAsset("home.css", ["style.css", "sample.css", "catalog.css"]);
+const tellTailScriptUrl = tellTailAsset("home.js", ["home.js", "sample.js", "catalog.js"]);
 cpSync(new URL("site/tell-tail/privacy.html", base), new URL("privacy.html", tellTailOut));
 const installer = readFileSync(new URL("workers/tell-tail/install.sh", root), "utf8")
   .replace("{{tellTailVersion}}", tellTail.version)

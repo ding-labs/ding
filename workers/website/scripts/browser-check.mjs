@@ -395,5 +395,19 @@ async function checkTellTail(browser, origin) {
   assert.equal(await value.innerText(), "38%");
   await button("Chat turn").click();
   assert.ok(await page.locator("#script-result").isVisible());
+  await page.setViewportSize({ width: 375, height: 812 });
+  const topics = page.locator(".topics button");
+  for (const [index, count] of [14, 28, 21].entries()) {
+    await topics.nth(index).click();
+    assert.equal(await page.locator("dialog[open] dt").count(), count);
+    assert.ok(await page.locator("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
+    await page.keyboard.press("Escape");
+    assert.ok(await topics.nth(index).evaluate(el => el === document.activeElement));
+  }
+  await topics.first().click();
+  await page.getByLabel("Feature category").selectOption("1");
+  assert.equal(await page.locator("dialog[open] dt").count(), 28);
+  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/desktop-activity/#investigate-reliability");
+  await button("Close features").click();
   await page.close();
 }
