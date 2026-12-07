@@ -5,6 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createServer } from "node:net";
 import assert from "node:assert/strict";
+import { checkTellTailGuides } from "./tell-tail-guides.mjs";
 import { assertSharedDesign } from "../../../design/check-browser.mjs";
 import { loadProduct } from "../../../scripts/web/product.mjs";
 const root = new URL("../../../", import.meta.url);
@@ -150,6 +151,7 @@ try {
       await context.close();
     }
   await checkTellTail(browser, tellTail);
+  await checkTellTailGuides(browser, tellTail);
   // A repeatable cold mobile profile; record the origin to distinguish local and hosted runs.
   for (const [name, url] of routes.filter(([name]) =>
     ["home", "quickstart"].includes(name),
@@ -337,6 +339,7 @@ try {
     "trailing slash",
     "legacy redirect",
     "docs search",
+    "Tell-Tail quickstart, guide navigation, screenshot, sample download and search",
     "docs manual theme overrides system preference and persists",
   ];
   await writeFile(
@@ -410,7 +413,7 @@ async function checkTellTail(browser, origin) {
   await topics.first().click();
   await page.getByLabel("Feature category").selectOption("1");
   assert.equal(await page.locator("dialog[open] dt").count(), 28);
-  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/desktop-activity/#investigate-reliability");
+  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/servers/");
   await button("Close features").click();
   await page.close();
 }

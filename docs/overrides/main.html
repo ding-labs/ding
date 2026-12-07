@@ -4,8 +4,8 @@
   <strong class="ding-channels__label">{{ config.extra.channel_label }}</strong>
   <nav class="ding-channels__links" aria-label="Documentation channels and related sites">
     {% if config.extra.docs_channel == 'tell-tail' %}
-    <a href="/docs/">Released v{{ config.extra.tell_tail_version }}</a>
-    <a href="/docs/next/">Unreleased preview</a>
+    {% if config.extra.tell_tail_preview %}<a href="/docs/">Released v{{ config.extra.tell_tail_version }}</a>
+    {% else %}<a href="/docs/next/">Unreleased preview</a>{% endif %}
     <a href="/">Tell-Tail home ↗</a>
     {% else %}
     <a href="https://tell-tail.dev/docs/">Tell-Tail docs</a>

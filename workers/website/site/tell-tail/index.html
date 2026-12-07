@@ -81,7 +81,7 @@
         </div>
       </div>
     </section>
-    <p class="note">Commands and failure output appear when you enable <a href="/docs/plugin-tracing/#local-call-inspection">local call inspection</a>.</p>
+    <p class="note">Commands and failure output appear when you enable <a href="/docs/commands/">local call inspection</a>.</p>
   </div>
   <section class="wrap" id="features" aria-labelledby="features-title">
     <h2 id="features-title">Follow the trail.</h2>
@@ -93,7 +93,7 @@
           <li>Trace a command back to your request.</li>
           <li>See what failed inside a script.</li>
         </ul>
-        <a href="/docs/plugin-tracing/#local-call-inspection">Explore AI activity ↗</a>
+        <a href="/docs/watch/">Explore AI activity ↗</a>
       </article>
       <article id="mcp">
         <h3>Debug your AI infrastructure</h3>
@@ -102,7 +102,7 @@
           <li>See why an MCP server stopped responding.</li>
           <li>Check whether telemetry is arriving.</li>
         </ul>
-        <a href="/docs/desktop-activity/#investigate-reliability">Explore AI infrastructure ↗</a>
+        <a href="/docs/servers/">Explore AI infrastructure ↗</a>
       </article>
       <article>
         <h3 id="logs-title">Monitor virtually any application log locally</h3>
@@ -111,7 +111,7 @@
           <li>Track live errors and check parsing gaps.</li>
           <li>Get an alert when errors spike and recover.</li>
         </ul>
-        <a href="/docs/dashboard/">Explore application logs ↗</a>
+        <a href="/docs/logs/">Explore application logs ↗</a>
       </article>
     </div>
   </section>
@@ -127,12 +127,12 @@
       <section>
         <h2>Private by default</h2>
         <p>Tell-Tail runs on your computer. No account, no cloud dashboard. Your data stays local unless you share an export or configure an alert webhook.</p>
-        <a class="guide" href="/privacy">Plugin privacy ↗</a>
+        <a class="guide" href="/docs/privacy/">Privacy and data storage ↗</a>
       </section>
       <section>
         <h2>Try your own tools</h2>
         <p>On macOS, run <code>~/.local/bin/tell-tail ai --open</code> to read supported desktop logs. To see live Codex results, enable tracing and restart Codex once. Command inspection is a separate opt-in.</p>
-        <a class="guide" href="/docs/plugin-tracing/#persistent-macos-setup">Set up Codex tracing ↗</a>
+        <a class="guide" href="/docs/watch/#tracing">Set up Codex tracing ↗</a>
       </section>
     </div>
     <div class="options wrap">
@@ -142,7 +142,7 @@
         <pre><code>brew install ding-labs/tap/tell-tail</code></pre>
         <p>Install with Cargo and Rust 1.89 or later</p>
         <pre><code>cargo install tell-tail --version {{tellTailVersion}} --locked</code></pre>
-        <p>Try the <a href="/docs/mcp/">MCP demo</a> or follow a local log file.</p>
+        <p>Try the <a href="/docs/servers/">MCP demo</a> or follow a local log file.</p>
         <pre><code>tell-tail mcp --demo --open
 tell-tail service.log</code></pre>
       </details>
