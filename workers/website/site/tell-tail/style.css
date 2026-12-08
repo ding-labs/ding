@@ -35,7 +35,7 @@ nav a:hover, footer a:hover, .systems a { color: var(--ding-brand); }
 .mast .button span { font: 18px/1 var(--ding-font); }
 
 .story {
-  display: grid; align-items: end; grid-template-columns: 54% 46%; padding-top: 36px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 5%; align-items: center; padding-block: clamp(42px, 5vw, 74px);
 }
 .headline { container-type: inline-size; }
 .assurance {
@@ -44,17 +44,20 @@ nav a:hover, footer a:hover, .systems a { color: var(--ding-brand); }
 }
 .assurance .icon { width: 15px; height: 15px; }
 .assurance span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-h1 { font-size: min(11.8cqi, 76px); line-height: 1.21; margin: 12px 0 20px -.035em; }
+h1 { font-size: min(10.9cqi, 60px); line-height: 1.13; margin: 12px 0 20px -.035em; }
 h1 em {
   margin-left: -.055em; padding: 0 .09em .04em; white-space: nowrap; font-style: normal;
-  background: var(--ding-green); color: var(--ding-on-brand);
+  background: var(--ding-incident-soft); color: var(--ding-incident);
 }
 .headline > p {
-  font-size: 20px; line-height: 1.5; letter-spacing: -.01em; color: var(--ding-muted);
+  font-size: 19px; line-height: 1.5; letter-spacing: -.01em; color: var(--ding-muted);
   max-width: 530px; text-wrap: pretty;
 }
-.story img { width: 100%; height: auto; margin-bottom: -14px; }
-#install { position: relative; max-width: 612px; margin-top: 24px; }
+.headline .first { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 14px; }
+.first code { color: var(--ding-text); font-weight: 600; }
+.first code::before { content: "$ "; color: var(--ding-violet); }
+.first a, .setup p a { color: var(--ding-brand); text-decoration: underline; text-underline-offset: 3px; }
+#install { margin-top: 24px; }
 .install-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .install-heading h2 { font-size: 19px; }
 .button.copy { min-width: 155px; padding-inline: 14px; }
@@ -65,28 +68,21 @@ h1 em {
 .instruction { font-size: 14px; margin-top: 12px; }
 .systems { flex-wrap: wrap; gap: 2px 14px; font-size: 13px; margin-top: 2px; color: var(--ding-muted); }
 .systems a, footer p a, .options p a { text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 1251px) {
-  .install-heading { position: absolute; inset: 0 12px auto auto; height: 84px; }
-  .install-heading h2 { position: absolute; clip-path: inset(50%); }
-  #install:has(.copy:not([hidden])) pre { padding-right: 182px; }
-}
-@media (min-width: 1320px) {
-  .story img { width: 105%; justify-self: end; }
-}
-
-#features { padding-block: 80px; }
-#features h2 { font-size: clamp(32px, 4vw, 52px); }
-.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: topic; margin-top: 32px; }
-.topics article { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--ding-border); counter-increment: topic; }
-.topics article::before { content: '0' counter(topic); font: 14px var(--ding-mono); color: var(--ding-violet); }
-.topics h3 { margin-top: 16px; font-size: 25px; letter-spacing: -.025em; line-height: 1.16; }
-.topics ul { margin-block: 16px; padding-left: 18px; font-size: 16px; line-height: 1.5; color: var(--ding-muted); }
-.topics li + li { margin-top: 8px; }
-.topics li::marker { color: var(--ding-brand); }
-.topics :is(a, button), .guide, summary, #copy-catalog { font-size: 14px; font-weight: 600; color: var(--ding-brand); }
-.topics :is(a, button), .guide { display: inline-flex; align-items: center; min-height: 44px; }
-.topics :is(a, button) { margin-top: auto; align-self: flex-start; }
-.topics :is(a, button):hover, .guide:hover, summary:hover, #copy-catalog:hover { text-decoration: underline; text-underline-offset: 4px; }
+#install pre { margin-top: 8px; overflow-wrap: anywhere; }
+#features { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9%; align-items: center; padding-block: 64px; border-top: 1px solid var(--ding-border); }
+#features h2 { font-size: clamp(32px, 3.5vw, 46px); margin-bottom: 18px; }
+#features p { color: var(--ding-muted); font-size: 16px; }
+#features strong, #features code { color: var(--ding-text); }
+.commands { margin: 22px 0; }
+.commands div { padding-block: 13px; display: grid; gap: 8px; grid-template-columns: 115px 1fr; border-top: 1px solid var(--ding-border); }
+.commands div:last-child { border-bottom: 1px solid var(--ding-border); }
+.commands dt { font-size: 14px; font-weight: 600; color: var(--ding-violet); }
+.commands dd { margin: 0; font: 14px/1.65 var(--ding-mono); }
+.preview-link { text-align: center; }
+.preview-link img { display: block; width: 100%; height: auto; }
+.guide, summary, #copy-catalog { font-size: 14px; font-weight: 600; color: var(--ding-brand); }
+.guide { display: inline-flex; align-items: center; min-height: 44px; }
+.guide:hover, summary:hover, #copy-catalog:hover { text-decoration: underline; text-underline-offset: 4px; }
 .end { background: var(--ding-surface); border-top: 1px solid var(--ding-border); }
 .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-block: 48px 24px; }
 .setup h2 { font-size: 24px; }
@@ -103,14 +99,12 @@ footer { gap: 24px; flex-wrap: wrap; padding-block: 33px; font-size: 14px; }
 footer .wordmark { font-size: 23px; margin-right: auto; }
 
 @media (max-width: 1250px) {
-  .story img { align-self: center; margin: 0; }
+  .story { gap: 4%; }
   #install { max-width: 510px; }
-  #install pre { margin-top: 8px; }
 }
 @media (max-width: 1020px) {
   .wrap { width: 91%; }
-  .topics { gap: 24px; }
-  .topics h3 { font-size: 23px; }
+  #features { gap: 5%; }
 }
 @media (max-width: 960px) {
   .story { padding-top: 32px; }
@@ -119,16 +113,16 @@ footer .wordmark { font-size: 23px; margin-right: auto; }
   #install pre { font-size: 12px; padding-inline: 10px; }
 }
 @media (max-width: 850px) {
-  .story { grid-template-columns: 1fr; max-width: 590px; }
+  .story, #features { grid-template-columns: 1fr; gap: 32px; max-width: 590px; }
   .headline { text-align: center; }
   .headline > p { margin-inline: auto; text-wrap: balance; }
-  .story img { width: min(75%, 360px); margin: 20px auto -2px; }
+  .headline .first { justify-content: center; }
+  .preview-link img { max-width: 320px; margin-inline: auto; }
   #install { margin-inline: auto; }
   #install pre { font-size: clamp(10.5px, 2.71vw, 14px); }
   .systems { justify-content: center; }
-  .topics, .setup { grid-template-columns: 1fr; gap: 24px; }
-  .topics h3 { margin-top: 12px; }
-  .topics ul { margin-block: 15px 8px; }
+  .setup { grid-template-columns: 1fr; gap: 24px; }
+  .commands div { grid-template-columns: 1fr; gap: 2px; }
   footer { gap: 16px; }
   footer .wordmark { width: 100%; }
 }
@@ -143,7 +137,6 @@ footer .wordmark { font-size: 23px; margin-right: auto; }
   .instruction, footer { font-size: 13px; }
   .systems { font-size: 12px; }
   #features { padding-block: 48px; }
-  .topics { margin-top: 24px; }
 }
 @media (max-width: 600px) {
   nav a:last-child { display: none; }
@@ -152,7 +145,7 @@ footer .wordmark { font-size: 23px; margin-right: auto; }
   .assurance .icon { display: none; }
 }
 @media (max-width: 420px) {
-  nav a:nth-child(2) { display: none; }
+  nav a:first-child { display: none; }
   .wordmark { font-size: 21px; }
   .mast, nav { gap: 10px; }
   .assurance { font-size: 9px; }
