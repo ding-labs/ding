@@ -49,7 +49,11 @@ for (const [path, ref] of [["docs/", tellTail.docsRef], ["docs/next/", tellTail.
       if (!html.includes(`id="${anchor}"`)) throw new Error(`Missing bookmark: ${path}${slug}#${anchor}`);
     }
   }
-  for (const slug of ["", ...tellTailGuides]) {
+  const preview = path === "docs/next/";
+  const guides = preview ? [...tellTailGuides, "sources"] : tellTailGuides;
+  const install = readFileSync(new URL("install/index.html", channel), "utf8");
+  if (preview && !install.includes(ref)) throw new Error("Preview install instructions must use the pinned revision");
+  for (const slug of ["", ...guides]) {
     const file = new URL(slug ? slug + "/index.html" : "index.html", channel);
     const html = readFileSync(file, "utf8");
     const shots = [...html.matchAll(/<figure class="shot">.*?<img [^>]*src="([^"]+)"[^>]*>.*?<figcaption>[^<]+<\/figcaption>/g)];
@@ -59,6 +63,6 @@ for (const [path, ref] of [["docs/", tellTail.docsRef], ["docs/next/", tellTail.
     }
   }
   const info = JSON.parse(readFileSync(new URL(path + "build-info.json", site), "utf8"));
-  if (info.source !== ref || info.version !== tellTail.version)
+  if (info.source !== ref || info.version !== tellTail.version || info.channel !== (preview ? "preview" : "stable"))
     throw new Error("Tell-Tail documentation source drift; rebuild docs");
 }
