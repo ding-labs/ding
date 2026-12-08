@@ -34,8 +34,8 @@ MEDIA = {
     'docs/design/desktop-activity-implemented.png': 'assets/tell-tail/desktop-activity-implemented.png',
 }
 REFERENCE = [
-    ('AI and MCP', ['desktop-activity', 'plugin-tracing', 'mcp', 'workspaces']),
     ('Application logs', ['dashboard', 'log-sources', 'demo', 'log-formats', 'monitoring', 'apple-unified', 'operations']),
+    ('AI and MCP', ['desktop-activity', 'plugin-tracing', 'mcp', 'workspaces']),
     ('APIs and output', ['web-server', 'web-frames', 'snapshots', 'output']),
 ]
 

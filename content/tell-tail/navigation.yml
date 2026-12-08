@@ -1,18 +1,18 @@
-- Quickstart: index.md
-- Installation: install.md
-- 01 Understand your AI assistant:
-  - Watch your assistant work: watch.md
-  - Inspect commands and failures: commands.md
-  - Explore past sessions: history.md
-- 02 Debug your AI infrastructure:
-  - Diagnose MCP servers: servers.md
-  - Find slow and unreliable tools: reliability.md
-  - Troubleshoot missing telemetry: doctor.md
-  - Save and share investigations: incidents.md
-- 03 Monitor application logs:
-  - Monitor your first log: logs.md
-  - Understand metrics and errors: metrics.md
+- Start here: index.md
+- Install Tell-Tail: install.md
+- Read the monitor:
+  - Follow a file: logs.md
+  - Read the numbers: metrics.md
   - Configure log parsing: parsing.md
   - Create alerts: alerts.md
-- Privacy and data storage: privacy.md
+- Add a source:
+  - Watch tool calls: watch.md
+  - Check an MCP server: servers.md
+- Investigate:
+  - Inspect a failed command: commands.md
+  - Find slow and unreliable tools: reliability.md
+  - Diagnose missing telemetry: doctor.md
+  - Explore past sessions: history.md
+  - Save an investigation: incidents.md
+- Privacy and storage: privacy.md
 - Troubleshooting: troubleshooting.md
