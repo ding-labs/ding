@@ -40,7 +40,7 @@ REFERENCE = [
 ]
 
 
-def stage_guides(checkout, docs):
+def stage_guides(checkout, docs, ref):
     """Old pins use the frozen release guides. Never fill holes in a new bundle from them."""
     guides = checkout / 'docs/guides'
     if not guides.exists():
@@ -55,7 +55,7 @@ def stage_guides(checkout, docs):
         target = docs / guide.name
         if target.exists():
             raise ValueError(f'Guide shadows a reference page: {guide.name}')
-        target.write_text(guide.read_text().replace('{{version}}', PRODUCT['version']))
+        target.write_text(guide.read_text().replace('{{version}}', PRODUCT['version']).replace('{{ref}}', ref))
         tasks.append(guide.name)
     shutil.copytree(guides / 'screens', docs / 'screens')
     if guides != CONTENT:
@@ -145,7 +145,7 @@ def build_tell_tail(output, workspace):
             if 'README.md' in references:
                 markdown = legacy_reference_text(source, markdown, ref)
             (docs / target).write_text(markdown)
-        nav, tasks = stage_guides(checkout, docs)
+        nav, tasks = stage_guides(checkout, docs, ref)
         # Keep the worked example on the same pinned adapter and calls as the reference.
         shutil.copy2(checkout / 'tests/fixtures/tool-trace/reliability.ndjson', docs / 'reliability.ndjson')
         shutil.copytree(ROOT / 'design/assets', docs / 'assets')
@@ -157,7 +157,7 @@ def build_tell_tail(output, workspace):
         config = yaml.safe_load((ROOT / 'mkdocs.yml').read_text())
         path = 'docs/next/' if preview else 'docs/'
         destination = output / path
-        config.update(site_name='Tell-Tail', site_description='Inspect AI tools, diagnose MCP failures and monitor application logs locally.',
+        config.update(site_name='Tell-Tail', site_description='Follow local logs in your terminal or browser. Spot quiet sources and inspect errors as they arrive.',
                       site_url=PRODUCT['websiteUrl'] + '/' + path,
                       copyright='Tell-Tail · MIT · Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>',
                       docs_dir=str(docs), site_dir=str(destination),

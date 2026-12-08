@@ -18,18 +18,18 @@ class PinnedGuides(unittest.TestCase):
         self.preview.mkdir()
 
     def test_distinct_navigation_search_and_media(self):
-        nav, tasks = site.stage_guides(self.checkout, self.stable)
+        nav, tasks = site.stage_guides(self.checkout, self.stable, 'release')
         self.assertIn('install.md', tasks)
         self.assertIn('Reference', nav[-1])
         (self.guides / 'screens').mkdir(parents=True)
         (self.guides / 'screens/watch.png').write_bytes(b'preview')
-        (self.guides / 'index.md').write_text('# Watch one file')
+        (self.guides / 'index.md').write_text('# Watch one file at {{ref}}')
         (self.guides / 'navigation.yml').write_text('- Start here: index.md')
-        nav, tasks = site.stage_guides(self.checkout, self.preview)
+        nav, tasks = site.stage_guides(self.checkout, self.preview, 'preview-sha')
         self.assertEqual(nav, [{'Start here': 'index.md'}])
         self.assertEqual(tasks, ['index.md'])
-        self.assertEqual((self.preview / 'index.md').read_text(), '# Watch one file')
-        self.assertNotEqual((self.stable / 'index.md').read_text(), '# Watch one file')
+        self.assertEqual((self.preview / 'index.md').read_text(), '# Watch one file at preview-sha')
+        self.assertNotEqual((self.stable / 'index.md').read_text(), '# Watch one file at preview-sha')
         self.assertEqual(list((self.preview / 'screens').iterdir()), [self.preview / 'screens/watch.png'])
         self.assertFalse((self.stable / 'screens/watch.png').exists())
 
@@ -37,10 +37,10 @@ class PinnedGuides(unittest.TestCase):
         self.guides.mkdir(parents=True)
         (self.guides / 'navigation.yml').write_text('- Start here: index.md')
         with self.assertRaisesRegex(FileNotFoundError, 'index.md'):
-            site.stage_guides(self.checkout, self.preview)
+            site.stage_guides(self.checkout, self.preview, 'preview-sha')
         (self.guides / 'index.md').write_text('# Watch')
         with self.assertRaisesRegex(FileNotFoundError, 'screens'):
-            site.stage_guides(self.checkout, self.preview)
+            site.stage_guides(self.checkout, self.preview, 'preview-sha')
 
     def test_new_command_reference_preserves_usage_url_and_fragments(self):
         legacy = site.reference_pages(self.checkout)
