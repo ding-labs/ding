@@ -116,10 +116,19 @@ silently relabel a legacy archive or publish development-only commands as stable
 ## Tell-Tail documentation
 
 The complete docs build also publishes `https://tell-tail.dev/docs/` and `https://tell-tail.dev/docs/next/`.
-`content/tell-tail.json` pins full commit SHAs in `zuchka/tell-tail`; the build
-fetches those public revisions and renders the guides directly from that repository.
-It does not copy a second set of guide sources into Ding. The stable docs pin identifies the source of the published Tell-Tail version.
-`content/tell-tail/index.md` is the short, website-owned installation entry point.
+`content/tell-tail.json` pins full commit SHAs in `zuchka/tell-tail`. Each
+checkout supplies its own references. `docs/COMMANDS.md` becomes `usage.md`
+when present. Earlier revisions, including 0.6.0, use the legacy README
+extractor and `content/tell-tail/cli.md`.
+
+Pins with a `docs/guides/` directory supply a complete set of task pages,
+including `index.md`, `navigation.yml` and `screens/`. The navigation lists
+both tasks and published references. Use the hosted filenames in links
+between these pages. The strict build rejects missing links and screenshots.
+Pins without that directory use the frozen `content/tell-tail/` tasks,
+navigation and screenshots. Styling stays in Ding for both channels.
+Run `python -m unittest discover -s scripts/web` with the docs environment
+to check source selection before building both channels.
 
 To update the guides, change the relevant pin in `content/tell-tail.json`, review
 release compatibility, and run the complete public checks. Preview guides have a
