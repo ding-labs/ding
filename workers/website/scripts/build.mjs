@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { loadProduct, escapeHtml as e } from "../../../scripts/web/product.mjs";
+import { tellTailExample } from "./tell-tail-example.mjs";
 const root = new URL("../../../", import.meta.url);
 const base = new URL("../", import.meta.url);
 const out = new URL("dist/", base);
@@ -78,6 +79,8 @@ const assetVersion = path => createHash("sha256").update(readFileSync(path)).dig
 const tellTailSocialUrl = "/assets/tell-tail/monitor-social.png?v=" + assetVersion(new URL("design/assets/tell-tail/monitor-social.png", root));
 const styleVersion = assetVersion(new URL("site/style.css", base));
 const values = {
+  tellTailExample: tellTailExample(preview, tellTail.version),
+  tellTailInstaller: tellTail.websiteUrl + "/install.sh",
   tellTailHome,
   tellTailDocsUrl: tellTailHome + "docs/",
   tellTailVersion: e(tellTail.version),
@@ -144,7 +147,7 @@ if (scriptBytes > 50 * 1024)
   );
 for (const [filename, path, title, description] of pages) {
   const isTellTail = path === "tell-tail/";
-  const pageDocsUrl = isTellTail ? "/docs/" : docsUrl;
+  const pageDocsUrl = isTellTail ? (preview ? "/docs/next/" : "/docs/") : docsUrl;
   const pageValues = isTellTail ? { ...values, tellTailDocsUrl: pageDocsUrl } : values;
   const content = readFileSync(new URL(`site/${filename}`, base), "utf8").replace(
     /\{\{(\w+)\}\}/g,

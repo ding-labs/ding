@@ -8,15 +8,17 @@ const html = readFileSync(new URL("index.html", tellTailDist), "utf8");
 const build = JSON.parse(readFileSync(new URL("build-info.json", dist)));
 const homeUrl = (build.preview ? build.tellTail.previewWebsiteUrl : build.tellTail.websiteUrl) + "/";
 const docs = homeUrl + "docs/";
+const guideRoot = build.preview ? "/docs/next/" : "/docs/";
+const installer = build.tellTail.websiteUrl + "/install.sh";
 test("Tell-Tail has its own install flow, repository, and license", () => {
   assert.match(html, /href="#install" aria-label="Install Tell-Tail"/);
   assert.doesNotMatch(html, /Create account|>Apache-2.0</);
-  assert.ok(html.includes('href="/docs/"'));
+  assert.ok(html.includes(`href="${guideRoot}"`));
   assert.ok(html.includes('Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>'));
   assert.doesNotMatch(html, /Ding Labs|href="https:\/\/ding\.ing/);
   assert.ok(html.includes(`href="${build.tellTail.repositoryUrl}/blob/${build.tellTail.releaseRef}/LICENSE"`));
-  assert.ok(html.includes(`<code>curl -fsSL ${homeUrl}install.sh | bash\n~/.local/bin/tell-tail --demo --window 5</code>`));
-  assert.ok(html.includes('href="/install.sh"'));
+  assert.ok(html.includes(`<code>curl -fsSL ${installer} | bash\n~/.local/bin/tell-tail --demo --window 5</code>`));
+  assert.ok(html.includes(`href="${installer}"`));
   assert.match(html, /brew install ding-labs\/tap\/tell-tail/);
   assert.ok(html.includes(`cargo install tell-tail --version ${build.tellTail.version} --locked`));
   assert.ok(html.includes("Free &amp; open source"));
@@ -56,9 +58,18 @@ test("the initial HTML leads with one file and a release-compatible demo", () =>
   assert.doesNotMatch(html, /tell-tail app\.log --open|Feature category|Chat turn/);
   assert.match(html, /tell-tail ai --demo --open/);
   assert.match(html, /tell-tail mcp --demo --open/);
-  for (const path of ["commands/", "watch/#tracing", "servers/", "logs/", "privacy/", "next/"]) {
+  assert.ok(html.includes(`href="${guideRoot}logs/"`));
+  for (const path of ["commands/", "watch/#tracing", "servers/", "privacy/", "next/"]) {
     assert.ok(html.includes(`href="/docs/${path}"`), path);
   }
+  if (build.preview) {
+    for (const name of ["terminal", "terminal-inspect", "sources-wide", "watch-4"]) {
+      assert.ok(html.includes(`data-src="/docs/next/screens/${name}.png"`));
+    }
+    assert.ok(html.includes('href="/docs/next/install/"'));
+    return;
+  }
+  assert.doesNotMatch(html, /src="\/docs\/next\/screens/);
   for (const name of ["flow", "errors", "quiet", "resume"]) {
     assert.ok(html.includes(`data-frame="${name}"`));
     const png = readFileSync(new URL(`assets/tell-tail/terminal-${name}.png`, tellTailDist));

@@ -4,9 +4,10 @@
   margin-bottom: 10px; font: 12px/1.4 var(--ding-mono); color: var(--ding-muted);
 }
 .replay-heading span:first-child { font-weight: 650; color: var(--ding-text); }
+.replay-heading a { color: var(--ding-brand); text-decoration: underline; text-underline-offset: 3px; }
 .frame { display: block; cursor: zoom-in; border-radius: var(--ding-radius-panel); }
 .frame img {
-  display: block; width: 100%; height: auto; border-radius: inherit;
+  display: block; width: 100%; height: auto; aspect-ratio: 1.505; object-fit: contain; border-radius: inherit;
   box-shadow: 0 10px 36px #17251c14;
 }
 .moments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 18px; }

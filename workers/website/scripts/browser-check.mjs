@@ -105,7 +105,9 @@ try {
         if (name === "tell-tail") {
           const heading = page.locator("h1");
           assert.equal(await heading.textContent(), "See what’s busy, what’s gone quiet and what failed.");
-          assert.equal(await page.locator(".frame img").evaluate(img => img.naturalWidth), 1444);
+          const firstFrame = page.locator(".frame img");
+          const isPreview = await page.locator('[data-frame="terminal"]').count() > 0;
+          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), isPreview ? 906 : 1444);
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
         }
         if (url.startsWith(website)) {
@@ -388,19 +390,23 @@ async function checkTellTail(browser, origin) {
     assert.match(await page.locator(".replay figcaption").innerText(), message);
     const img = page.locator(".frame img");
     await img.evaluate(el => el.decode());
-    assert.equal(await img.getAttribute("src"), `/assets/tell-tail/terminal-${name}.png`);
+    const source = await selected.getAttribute("data-src");
+    assert.equal(await img.getAttribute("src"), source);
     assert.equal(await page.locator(".frame").getAttribute("href"), await img.getAttribute("src"));
   };
-  await checkFrame("errors", /timeouts/);
-  await selected.press("ArrowRight");
-  await checkFrame("quiet", /still connected/);
-  await selected.press("End");
-  await checkFrame("resume", /Traffic is back/);
-  await selected.press("Home");
-  await checkFrame("flow", /no errors/);
+  const preview = await moments.locator('[data-frame="terminal"]').count() > 0;
+  const examples = preview
+    ? [["terminal", /timeouts/], ["terminal-inspect", /Inspect holds/], ["watch-4", /browser/], ["terminal", /timeouts/]]
+    : [["errors", /timeouts/], ["quiet", /still connected/], ["resume", /Traffic is back/], ["flow", /no errors/]];
+  await checkFrame(...examples[0]);
+  for (const [i, key] of ["ArrowRight", "End", "Home"].entries()) {
+    await selected.press(key);
+    await checkFrame(...examples[i + 1]);
+  }
   await page.setViewportSize({ width: 360, height: 812 });
-  await moments.getByRole("button", { name: /Errors/ }).click();
-  await checkFrame("errors", /timeouts/);
+  await moments.getByRole("button", { name: preview ? /Sources/ : /Errors/ }).click();
+  if (preview) await checkFrame("sources-wide", /47 seconds/);
+  else await checkFrame("errors", /timeouts/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }

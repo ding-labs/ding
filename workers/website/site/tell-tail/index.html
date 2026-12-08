@@ -5,7 +5,7 @@
   </a>
   <nav aria-label="Main navigation">
     <a href="#features">How it works</a>
-    <a href="/docs/">Docs</a>
+    <a href="{{tellTailDocsUrl}}">Docs</a>
     <a href="{{tellTailRepositoryUrl}}">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
   <a class="button primary" href="#install" aria-label="Install Tell-Tail">Install <span aria-hidden="true">↓</span></a>
@@ -19,34 +19,22 @@
       </a>
       <h1 id="hero-title">See what’s busy, <br>what’s gone quiet <br>and <em>what failed.</em></h1>
       <p>Keep Tell-Tail beside your code. Watch a file or a process in your terminal or browser. When errors spike, read the lines behind them.</p>
-      <p class="first"><code>tell-tail app.log</code> <a href="/docs/logs/">Follow your file ↗</a></p>
+      <p class="first"><code>tell-tail app.log</code> <a href="{{tellTailDocsUrl}}logs/">Follow your file ↗</a></p>
       <div id="install">
         <div class="install-heading">
-          <h2>Try the log demo</h2>
+          <h2>Try the v{{tellTailVersion}} demo</h2>
           <button type="button" class="button primary copy" hidden>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4H5a2 2 0 0 0-2 2v9h2"/></svg>
             <span>Copy commands</span>
           </button>
         </div>
-        <pre aria-label="Install Tell-Tail and start the synthetic log demo"><code>curl -fsSL {{tellTailHome}}install.sh | bash
+        <pre aria-label="Install Tell-Tail and start the synthetic log demo"><code>curl -fsSL {{tellTailInstaller}} | bash
 ~/.local/bin/tell-tail --demo --window 5</code></pre>
         <p class="instruction" role="status">Paste both lines to install and run the synthetic demo. Press q to quit.</p>
-        <div class="systems">macOS 14+ (Apple Silicon) · Linux (x64 / ARM64) <a href="/install.sh">View installer ↗</a></div>
+        <div class="systems">macOS 14+ (Apple Silicon) · Linux (x64 / ARM64) <a href="{{tellTailInstaller}}">View installer ↗</a></div>
       </div>
     </div>
-    <figure class="replay" aria-label="Four moments from the synthetic log demo">
-      <div class="replay-heading"><span>Terminal demo</span><span>v{{tellTailVersion}} · synthetic data</span></div>
-      <a class="frame" href="/assets/tell-tail/terminal-errors.png" aria-label="Open the full-size terminal capture">
-        <img src="/assets/tell-tail/terminal-errors.png" width="1444" height="960" fetchpriority="high" alt="The terminal at 22 seconds, with a 49.76% error ratio and recent upstream timeouts.">
-      </a>
-      <div class="moments" role="group" aria-label="Jump to a moment in the demo" hidden>
-        <button aria-pressed="false" data-frame="flow"><span>06s</span> Flowing</button>
-        <button aria-pressed="true" data-frame="errors"><span>22s</span> Errors</button>
-        <button aria-pressed="false" data-frame="quiet"><span>29s</span> Quiet</button>
-        <button aria-pressed="false" data-frame="resume"><span>36s</span> Resumed</button>
-      </div>
-      <figcaption aria-live="polite">Traffic is steady, but nearly half the lines are errors. The newest messages show upstream timeouts.</figcaption>
-    </figure>
+    {{tellTailExample}}
   </section>
   <section id="features" class="wrap" aria-labelledby="logs-title">
     <div>
@@ -58,7 +46,7 @@
         <div><dt>In a browser</dt><dd><code>tell-tail app.log --output web --open</code></dd></div>
       </dl>
       <p>Press <strong>Space</strong> in the terminal to freeze the display while counting continues. Use <strong>↑/↓</strong> to review recent errors.</p>
-      <a class="guide" href="/docs/metrics/">Read the numbers ↗</a>
+      <a class="guide" href="{{tellTailDocsUrl}}metrics/">Read the numbers ↗</a>
     </div>
     <div class="preview-link">
       <img src="/assets/tell-tail/fox-lilac.webp" width="1536" height="1024" loading="lazy" alt="">
