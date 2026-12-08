@@ -41,12 +41,12 @@ test("the optional Codex catalog follows the standalone install options", () => 
 test("Tell-Tail is discoverable and has product-specific share metadata", () => {
   assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes(`<loc>${homeUrl}</loc>`));
   assert.match(html, /rel="canonical" href="https:\/\/tell-tail\.dev\/"/);
-  assert.match(html, /<title>Tell-Tail — Local AI observability/);
-  const image = readFileSync(new URL("assets/tell-tail/ai-activity-social.png", tellTailDist));
+  assert.match(html, /<title>Tell-Tail — Live log monitor/);
+  const image = readFileSync(new URL("assets/tell-tail/monitor-social.png", tellTailDist));
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
-  assert.ok(html.includes(`property="og:image" content="https://tell-tail.dev/assets/tell-tail/ai-activity-social.png?v=${version}"`));
-  assert.match(html, /property="og:image:alt" content="Tell-Tail AI Activity/);
+  assert.ok(html.includes(`property="og:image" content="https://tell-tail.dev/assets/tell-tail/monitor-social.png?v=${version}"`));
+  assert.match(html, /property="og:image:alt" content="Tell-Tail following a synthetic log stream/);
 });
 
 test("the initial HTML leads with one file and a release-compatible demo", () => {

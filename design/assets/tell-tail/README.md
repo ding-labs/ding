@@ -43,7 +43,19 @@ appears (about ten seconds), select **Pause display**, set **Category** to
 The screenshot shows a recovered authentication failure alongside timeout and
 transport failures, using the released collector, parsers, and dashboard.
 
-## AI observability homepage captures
+## Local monitor homepage
+
+The homepage shows four 80 × 24 terminal frames from a single run of the
+released Tell-Tail 0.6.0 binary with `tell-tail --demo --window 5`.
+`terminal-flow.png` and `terminal-resume.png` show the sixth and 36th seconds.
+The website build takes the 22-second error burst and 29-second quiet period
+from the released guide screenshots. All four captures use synthetic traffic.
+
+The 1200 × 630 sharing image, `monitor-social.png`, pairs that same error
+capture with the Tell-Tail mark and the file command. Refresh the text and
+accessible descriptions when replacing these captures.
+
+## Earlier AI observability homepage captures
 
 Captured November 21, 2026 in Chromium at 1.5× pixel density, dark appearance, from Tell-Tail's built-in synthetic demos. The dates, counts and local execution labels will vary between runs. Keep the demo and availability captions with these images.
 

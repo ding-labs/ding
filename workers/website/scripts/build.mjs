@@ -32,7 +32,7 @@ const availability =
     ? "Watch runtime: source preview. Published v0.14.0 is legacy."
     : `Watch runtime: ${product.runtime.version}.`;
 const pages = [
-  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — Local AI observability for tool calls and MCP logs", "Inspect Codex tool results and matching local calls in AI Activity. Diagnose MCP failures and recovery, and stream application logs locally with Tell-Tail."],
+  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — Live log monitor for your terminal and browser", "Follow a file or a pipe. See what’s busy, what’s gone quiet and what failed. Tell-Tail runs locally without an account."],
   ["index.html", "", "Know what happened. See why.", product.description],
   [
     "console/index.html",
@@ -75,7 +75,7 @@ const manifest = readFileSync(
   "utf8",
 ).split("---\n")[1];
 const assetVersion = path => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12);
-const tellTailSocialUrl = "/assets/tell-tail/ai-activity-social.png?v=" + assetVersion(new URL("design/assets/tell-tail/ai-activity-social.png", root));
+const tellTailSocialUrl = "/assets/tell-tail/monitor-social.png?v=" + assetVersion(new URL("design/assets/tell-tail/monitor-social.png", root));
 const styleVersion = assetVersion(new URL("site/style.css", base));
 const values = {
   tellTailHome,
@@ -179,7 +179,7 @@ for (const [filename, path, title, description] of pages) {
   const body = isTellTail ? content : `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${headerBrand}<nav aria-label="Main navigation">${nav}</nav><div class="account-actions">${accountActions}</div><button class="theme-toggle" type="button" hidden aria-label="Change color theme">Theme: system</button></header><main id="main">${content}</main><footer>${footerBrand}<p>${footerCredit}</p><div>${footerLinks}</div></footer>`;
   const stylesheet = isTellTail ? tellTailStyleUrl : `/assets/style.css?v=${styleVersion}`;
   const script = isTellTail ? tellTailScriptUrl : "/assets/site.js";
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${isTellTail ? "light" : "light dark"}"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${isTellTail ? tellTail.websiteUrl + tellTailSocialUrl : websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="${isTellTail ? "Tell-Tail AI Activity showing a synthetic Codex tool call that reported failure in 194 ms." : "Ding. Know what happened. See why."}"><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${isTellTail ? "light" : "light dark"}"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${isTellTail ? tellTail.websiteUrl + tellTailSocialUrl : websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="${isTellTail ? "Tell-Tail following a synthetic log stream with recent upstream timeouts in the terminal." : "Ding. Know what happened. See why."}"><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
   const dest = isTellTail ? new URL("index.html", tellTailOut) : new URL(filename, out);
   mkdirSync(new URL("./", dest), { recursive: true });
   writeFileSync(dest, html);
