@@ -1,39 +1,39 @@
 ---
-title: Quickstart
+title: Start here
 hide: [toc]
 ---
 
-<div class="intro" markdown="1">
+# See what’s busy, what’s gone quiet and what failed. { #tell-tail }
 
-![](assets/tell-tail/fox-lilac.webp){ .fox width=214 height=143 }
+Follow a file in your terminal. Replace `app.log` with your file. Tell-Tail waits for new lines. Add `--from start` to include existing ones.
 
-<span class="eyebrow">Tell-Tail quickstart</span>
-
-# See what your AI assistant is doing. { #tell-tail }
-
-Find a failed tool call in the next two minutes. Tell-Tail is free, runs locally, and needs no account.
-
-</div>
+```sh
+tell-tail app.log
+```
 
 ## Try it with sample data { #install }
 
+No file handy? Run `tell-tail --demo --window 5`. To install and start the same demo on Apple Silicon (macOS 14+) or Linux (x86-64 or ARM64), paste both lines.
+
 ```sh
 curl -fsSL https://tell-tail.dev/install.sh | bash
-~/.local/bin/tell-tail ai --demo --open
+~/.local/bin/tell-tail --demo --window 5
 ```
 
-Apple Silicon on macOS 14+ or Linux x86-64/ARM64. [More install options](install.md) · [Privacy](privacy.md)
+[Other install options](install.md) · [Privacy](privacy.md)
 
-In **AI Activity**, select **demo-deploy · status**. The tool failed after **194 ms**. Select **Show calls in this execution** to see what else ran. This demo reads no client logs. Stop it with **Ctrl+C**.
+Watch errors rise around 16 seconds. The stream goes quiet at 24 seconds and resumes at 30. Press **Space** to freeze or resume and **q** to quit.
+
+![Terminal dashboard showing the synthetic log stream and recent timeout messages](screens/terminal-errors.png "Tell-Tail 0.6.0. Nearly half the lines in this five-second window report errors. The demo reads no personal logs.")
+
+For a pipe, run `my-app 2>&1 | tell-tail`. To see a file in the browser, run `tell-tail app.log --output web --open`.
 
 <div class="paths" id="go-further" markdown="1">
 
-[**01** Understand what your AI assistant is doing](watch.md){ #explore-ai-activity }
+[**01** Read the monitor](logs.md){ #your-first-log-stream }
 
-[**02** Debug your AI infrastructure](servers.md){ #inspect-desktop-mcp-logs }
+[**02** Watch tool calls](watch.md){ #explore-ai-activity }
 
-[**03** Monitor virtually any application log locally](logs.md){ #your-first-log-stream }
+[**03** Check an MCP server](servers.md){ #inspect-desktop-mcp-logs }
 
 </div>
-
-![AI Activity with four tool calls and a failed demo-deploy status check](screens/activity.png "The deployment check failed. The calendar request above it was denied.")

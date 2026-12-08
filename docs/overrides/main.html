@@ -23,5 +23,5 @@
 {% if config.extra.noindex or page and (page.url.startswith('development/') or page.url.startswith('console/')) %}<meta name="robots" content="noindex,follow">{% endif %}
 <meta property="og:title" content="{{ page.title | default(config.site_name, true) }} — {{ config.site_name }} docs">
 <meta property="og:description" content="{{ config.site_description }}">
-<meta property="og:image" content="{{ 'https://tell-tail.dev/assets/tell-tail/dashboard.png' if config.extra.docs_channel == 'tell-tail' else 'https://ding.ing/assets/social.png' }}">
+<meta property="og:image" content="{{ 'https://tell-tail.dev/assets/tell-tail/monitor-social.png' if config.extra.docs_channel == 'tell-tail' else 'https://ding.ing/assets/social.png' }}">
 {% endblock %}

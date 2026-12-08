@@ -1,6 +1,6 @@
 # Monitor your first log
 
-Open a live dashboard in your browser. No log file, account or monitoring service required.
+Follow a file with `tell-tail app.log` or pipe a process into `tell-tail`. The monitor measures the stream and writes reports to stdout. For a practice run in the browser, start the synthetic demo.
 
 ```sh
 tell-tail --demo --window 5 --output web --open
@@ -37,7 +37,7 @@ Omit `--from start` for new lines only. Tell-Tail retries a missing file and fol
 
 ## Add several files
 
-From an **AI Activity** session, open **Sources → Manage sources → Add log file**. Enter a name and absolute path, choose where to start reading and save. Choose **View logs** to switch files.
+In the 0.6.0 release, start a separate collector with `tell-tail ai --open`. From that **AI Activity** session, open **Sources → Manage sources → Add log file**. Enter a name and absolute path, choose where to start reading and save. Choose **View logs** to switch files.
 
 ![Add application log form with API server, an absolute file path and Beginning of file selected](screens/add-log.png "Give each file its own name, parser and window. Switching sources keeps the counts separate.")
 

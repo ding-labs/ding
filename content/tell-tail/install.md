@@ -8,12 +8,12 @@ Paste both lines in a terminal. The installer downloads the binary to `~/.local/
 
 ```sh
 curl -fsSL https://tell-tail.dev/install.sh | bash
-~/.local/bin/tell-tail ai --demo --open
+~/.local/bin/tell-tail --demo --window 5
 ```
 
-Look for **demo-deploy · status** in AI Activity. Press **Ctrl+C** in the terminal when you’re done.
+Watch **Entries / sec** and **Last record**. Timeout messages appear around 16 seconds. Press **Space** to hold the display while counting continues. Press **q** to quit.
 
-![The demo’s Tool telemetry panel marked Synthetic replay](screens/telemetry.png "Open Sources and find Tool telemetry. Synthetic replay confirms that you’re looking at the demo.")
+![The synthetic log demo during its six-second pause](screens/terminal-quiet.png "At 29 seconds the rate is zero. Last record is getting older. The earlier timeouts remain visible.")
 
 If your shell can’t find `tell-tail`, add its directory to your current session. Put the first line in your shell profile to keep it there.
 

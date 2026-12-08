@@ -34,18 +34,38 @@ MEDIA = {
     'docs/design/desktop-activity-implemented.png': 'assets/tell-tail/desktop-activity-implemented.png',
 }
 REFERENCE = [
-    ('AI and MCP', ['desktop-activity', 'plugin-tracing', 'mcp', 'workspaces']),
     ('Application logs', ['dashboard', 'log-sources', 'demo', 'log-formats', 'monitoring', 'apple-unified', 'operations']),
+    ('AI and MCP', ['desktop-activity', 'plugin-tracing', 'mcp', 'workspaces']),
     ('APIs and output', ['web-server', 'web-frames', 'snapshots', 'output']),
 ]
 
 
-def navigation():
+def stage_guides(checkout, docs, ref):
+    """Old pins use the frozen release guides. Never fill holes in a new bundle from them."""
+    guides = checkout / 'docs/guides'
+    if not guides.exists():
+        guides = CONTENT
+    nav = yaml.safe_load((guides / 'navigation.yml').read_text())
+    if not (guides / 'index.md').is_file():
+        raise FileNotFoundError(guides / 'index.md')
+    tasks = []
+    for guide in sorted(guides.glob('*.md')):
+        if guide.name == 'cli.md' and guides == CONTENT:
+            continue
+        target = docs / guide.name
+        if target.exists():
+            raise ValueError(f'Guide shadows a reference page: {guide.name}')
+        target.write_text(guide.read_text().replace('{{version}}', PRODUCT['version']).replace('{{ref}}', ref))
+        tasks.append(guide.name)
+    shutil.copytree(guides / 'screens', docs / 'screens')
+    if guides != CONTENT:
+        # New pins own the complete order, including the reference groups.
+        return nav, tasks
     titles = {Path(file).stem: title for file, title in PAGES.values()}
     reference = [{titles['usage']: 'usage.md'}]
     for group, pages in REFERENCE:
         reference.append({group: [{titles[name]: name + '.md'} for name in pages]})
-    return yaml.safe_load((CONTENT / 'navigation.yml').read_text()) + [{'Reference': reference}]
+    return nav + [{'Reference': reference}], tasks
 
 
 def section(text, start, end):
@@ -54,7 +74,14 @@ def section(text, start, end):
     return text[i:text.index(end, i)].strip()
 
 
-def reference_text(source, text, ref):
+def reference_pages(checkout):
+    pages = PAGES.copy()
+    if (checkout / 'docs/COMMANDS.md').is_file():
+        pages['docs/COMMANDS.md'] = pages.pop('README.md')
+    return pages
+
+
+def legacy_reference_text(source, text, ref):
     if source == 'README.md':
         # Publish the CLI tables and payload examples without embedding the entire project README.
         alerts = (section(text, '## Webhook alerts', 'For a quick demo from a source checkout') + '\n\n'
@@ -100,8 +127,10 @@ def build_tell_tail(output, workspace):
         stage = workspace / ('tell-tail-preview' if preview else 'tell-tail-stable')
         docs = stage / 'docs'
         docs.mkdir(parents=True)
-        pages = {**PAGES, 'docs/README.md': ('index.md', 'Quickstart')}
-        for source, (target, _) in PAGES.items():
+        references = reference_pages(checkout)
+        # Keep older links into README sections on the same hosted usage page.
+        pages = {**PAGES, **references, 'docs/README.md': ('index.md', 'Quickstart')}
+        for source, (target, _) in references.items():
             markdown = (checkout / source).read_text()
             # Release snapshots still contain links to the former publishing origin.
             markdown = markdown.replace('[Ding docs](https://docs.ding.ing/tell-tail/', '[Tell-Tail docs](https://docs.ding.ing/tell-tail/')
@@ -113,13 +142,12 @@ def build_tell_tail(output, workspace):
                 markdown = markdown.replace(f'git clone {repository}.git',
                                             f'git clone --branch {PRODUCT["releaseRef"]} {repository}.git')
             markdown = rewrite_links(markdown, source, pages, ref)
-            (docs / target).write_text(reference_text(source, markdown, ref))
-        for guide in CONTENT.glob('*.md'):
-            if guide.name != 'cli.md':
-                (docs / guide.name).write_text(guide.read_text().replace('{{version}}', PRODUCT['version']))
+            if 'README.md' in references:
+                markdown = legacy_reference_text(source, markdown, ref)
+            (docs / target).write_text(markdown)
+        nav, tasks = stage_guides(checkout, docs, ref)
         # Keep the worked example on the same pinned adapter and calls as the reference.
         shutil.copy2(checkout / 'tests/fixtures/tool-trace/reliability.ndjson', docs / 'reliability.ndjson')
-        shutil.copytree(CONTENT / 'screens', docs / 'screens')
         shutil.copytree(ROOT / 'design/assets', docs / 'assets')
         for source, target in MEDIA.items():
             shutil.copy2(checkout / source, docs / target)
@@ -129,17 +157,17 @@ def build_tell_tail(output, workspace):
         config = yaml.safe_load((ROOT / 'mkdocs.yml').read_text())
         path = 'docs/next/' if preview else 'docs/'
         destination = output / path
-        config.update(site_name='Tell-Tail', site_description='Inspect AI tools, diagnose MCP failures and monitor application logs locally.',
+        config.update(site_name='Tell-Tail', site_description='Follow local logs in your terminal or browser. Spot quiet sources and inspect errors as they arrive.',
                       site_url=PRODUCT['websiteUrl'] + '/' + path,
                       copyright='Tell-Tail · MIT · Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>',
                       docs_dir=str(docs), site_dir=str(destination),
                       hooks=[str(ROOT / 'scripts/web/tell_tail_docs_hooks.py')],
-                      nav=navigation(),
+                      nav=nav,
                       extra={'repository_url': PRODUCT['repositoryUrl'], 'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
         shutil.copy2(CONTENT / 'guides.css', docs / 'stylesheets/guides.css')
         config['extra_css'].append('stylesheets/guides.css')
         config['markdown_extensions'].append('md_in_html')
-        config['extra']['task_guides'] = [guide.name for guide in CONTENT.glob('*.md') if guide.name != 'cli.md']
+        config['extra']['task_guides'] = tasks
         config['theme']['features'].remove('navigation.sections')
         config['theme']['logo'] = config['theme']['favicon'] = 'assets/tell-tail/logo.svg'
         config['theme']['custom_dir'] = str(ROOT / 'docs/overrides')

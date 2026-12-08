@@ -104,8 +104,10 @@ try {
         assert.equal(response.status(), 200);
         if (name === "tell-tail") {
           const heading = page.locator("h1");
-          assert.equal(await heading.textContent(), "Your agent finished. Did it work?");
-          assert.equal(await page.locator(".story img").evaluate(img => img.naturalWidth), 1536);
+          assert.equal(await heading.textContent(), "See what’s busy, what’s gone quiet and what failed.");
+          const firstFrame = page.locator(".frame img");
+          const isPreview = await page.locator('[data-frame="terminal"]').count() > 0;
+          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), isPreview ? 906 : 1444);
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
         }
         if (url.startsWith(website)) {
@@ -320,15 +322,11 @@ try {
     await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
     lightBackground,
   );
-  await page
-    .getByRole("textbox", { name: "Search", exact: true })
-    .fill("idempotency");
-  await page.waitForFunction(() =>
-    document
-      .querySelector(".md-search-result__meta")
-      ?.textContent?.includes("matching"),
-  );
-  assert.ok((await page.locator(".md-search-result__link").count()) > 0);
+  const search = page.getByRole("textbox", { name: "Search", exact: true });
+  await search.click();
+  await search.fill("idempotency");
+  // The loading state can also say "No matching documents".
+  await page.locator(".md-search-result__link").first().waitFor({ state: "visible" });
   report.checks = [
     "fixture controls",
     "keyboard theme control and persistence",
@@ -381,39 +379,30 @@ async function checkTellTail(browser, origin) {
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
-  const button = name => page.getByRole("button", { name, exact: true });
-  assert.equal(await page.locator("#command-result code").innerText(), "test parse_request failed");
-  await page.locator(".steps button").first().click();
-  assert.ok(await page.locator("#script-result").isVisible());
-  await button("Tool calls").click();
-  const value = page.locator('.sample-detail[aria-live="polite"] .number');
-  assert.equal(await value.innerText(), "240 ms");
-  await page.locator(".graph [aria-pressed=true]").press("ArrowLeft");
-  assert.equal(await value.innerText(), "212 ms");
-  await button("MCP servers").click();
-  assert.equal(await value.innerText(), "10:41:08");
-  await page.locator(".events button").nth(1).click();
-  assert.equal(await value.innerText(), "10:41:03");
-  await button("App logs").click();
-  assert.equal(await value.innerText(), "38%");
-  await button("Chat turn").click();
-  assert.ok(await page.locator("#script-result").isVisible());
-  const topicRows = await page.locator(".topics button").evaluateAll(buttons =>
-    buttons.map(button => button.getBoundingClientRect().top));
-  assert.equal(new Set(topicRows).size, 1, "desktop feature links align below their lists");
-  await page.setViewportSize({ width: 375, height: 812 });
-  const topics = page.locator(".topics button");
-  for (const [index, count] of [14, 28, 21].entries()) {
-    await topics.nth(index).click();
-    assert.equal(await page.locator("dialog[open] dt").count(), count);
-    assert.ok(await page.locator("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
-    await page.keyboard.press("Escape");
-    assert.ok(await topics.nth(index).evaluate(el => el === document.activeElement));
+  const moments = page.locator(".moments");
+  const selected = moments.locator('[aria-pressed="true"]');
+  const checkFrame = async (name, message) => {
+    assert.equal(await selected.getAttribute("data-frame"), name);
+    assert.match(await page.locator(".replay figcaption").innerText(), message);
+    const img = page.locator(".frame img");
+    await img.evaluate(el => el.decode());
+    const source = await selected.getAttribute("data-src");
+    assert.equal(await img.getAttribute("src"), source);
+    assert.equal(await page.locator(".frame").getAttribute("href"), await img.getAttribute("src"));
+  };
+  const preview = await moments.locator('[data-frame="terminal"]').count() > 0;
+  const examples = preview
+    ? [["terminal", /timeouts/], ["terminal-inspect", /Inspect holds/], ["watch-4", /browser/], ["terminal", /timeouts/]]
+    : [["errors", /timeouts/], ["quiet", /still connected/], ["resume", /Traffic is back/], ["flow", /no errors/]];
+  await checkFrame(...examples[0]);
+  for (const [i, key] of ["ArrowRight", "End", "Home"].entries()) {
+    await selected.press(key);
+    await checkFrame(...examples[i + 1]);
   }
-  await topics.first().click();
-  await page.getByLabel("Feature category").selectOption("1");
-  assert.equal(await page.locator("dialog[open] dt").count(), 28);
-  assert.equal(await page.locator("dialog a").getAttribute("href"), "/docs/servers/");
-  await button("Close features").click();
+  await page.setViewportSize({ width: 360, height: 812 });
+  await moments.getByRole("button", { name: preview ? /Sources/ : /Errors/ }).click();
+  if (preview) await checkFrame("sources-wide", /47 seconds/);
+  else await checkFrame("errors", /timeouts/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }

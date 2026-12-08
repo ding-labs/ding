@@ -28,7 +28,7 @@ enableCopy(
   document.querySelector(".copy"),
   document.querySelector("#install code"),
   document.querySelector(".instruction"),
-  "Copied. Paste in your terminal and press Return to open AI Activity.",
+  "Copied. Paste in your terminal and press Return to run the log demo.",
 );
 enableCopy(
   document.getElementById("copy-catalog"),

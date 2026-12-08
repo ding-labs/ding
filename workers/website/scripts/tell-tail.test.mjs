@@ -8,15 +8,17 @@ const html = readFileSync(new URL("index.html", tellTailDist), "utf8");
 const build = JSON.parse(readFileSync(new URL("build-info.json", dist)));
 const homeUrl = (build.preview ? build.tellTail.previewWebsiteUrl : build.tellTail.websiteUrl) + "/";
 const docs = homeUrl + "docs/";
+const guideRoot = build.preview ? "/docs/next/" : "/docs/";
+const installer = build.tellTail.websiteUrl + "/install.sh";
 test("Tell-Tail has its own install flow, repository, and license", () => {
   assert.match(html, /href="#install" aria-label="Install Tell-Tail"/);
   assert.doesNotMatch(html, /Create account|>Apache-2.0</);
-  assert.ok(html.includes('href="/docs/"'));
+  assert.ok(html.includes(`href="${guideRoot}"`));
   assert.ok(html.includes('Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>'));
   assert.doesNotMatch(html, /Ding Labs|href="https:\/\/ding\.ing/);
   assert.ok(html.includes(`href="${build.tellTail.repositoryUrl}/blob/${build.tellTail.releaseRef}/LICENSE"`));
-  assert.ok(html.includes(`<code>curl -fsSL ${homeUrl}install.sh | bash\n~/.local/bin/tell-tail ai --demo --open</code>`));
-  assert.ok(html.includes('href="/install.sh"'));
+  assert.ok(html.includes(`<code>curl -fsSL ${installer} | bash\n~/.local/bin/tell-tail --demo --window 5</code>`));
+  assert.ok(html.includes(`href="${installer}"`));
   assert.match(html, /brew install ding-labs\/tap\/tell-tail/);
   assert.ok(html.includes(`cargo install tell-tail --version ${build.tellTail.version} --locked`));
   assert.ok(html.includes("Free &amp; open source"));
@@ -41,33 +43,45 @@ test("the optional Codex catalog follows the standalone install options", () => 
 test("Tell-Tail is discoverable and has product-specific share metadata", () => {
   assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes(`<loc>${homeUrl}</loc>`));
   assert.match(html, /rel="canonical" href="https:\/\/tell-tail\.dev\/"/);
-  assert.match(html, /<title>Tell-Tail — Local AI observability/);
-  const image = readFileSync(new URL("assets/tell-tail/ai-activity-social.png", tellTailDist));
+  assert.match(html, /<title>Tell-Tail — Live log monitor/);
+  const image = readFileSync(new URL("assets/tell-tail/monitor-social.png", tellTailDist));
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
-  assert.ok(html.includes(`property="og:image" content="https://tell-tail.dev/assets/tell-tail/ai-activity-social.png?v=${version}"`));
-  assert.match(html, /property="og:image:alt" content="Tell-Tail AI Activity/);
+  assert.ok(html.includes(`property="og:image" content="https://tell-tail.dev/assets/tell-tail/monitor-social.png?v=${version}"`));
+  assert.match(html, /property="og:image:alt" content="Tell-Tail following a synthetic log stream/);
 });
 
-test("install and the three use cases are in the initial HTML", () => {
-  assert.match(html, /id="hero-title".*id="install".*id="features".*id="activity".*id="mcp".*id="logs-title"/s);
-  assert.ok(html.includes('href="#features"'));
-  assert.equal(html.match(/<li>/g).length, 9);
-  assert.match(html, /Understand what your AI assistant is doing/);
-  assert.match(html, /Debug your AI infrastructure/);
-  assert.match(html, /Monitor virtually any application log locally/);
+test("the initial HTML leads with one file and a release-compatible demo", () => {
+  assert.match(html, /id="hero-title".*tell-tail app.log.*id="install".*id="features".*id="activity".*id="mcp"/s);
+  assert.match(html, /my-app 2&gt;&amp;1 \| tell-tail/);
+  assert.match(html, /tell-tail app\.log --output web --open/);
+  assert.doesNotMatch(html, /tell-tail app\.log --open|Feature category|Chat turn/);
   assert.match(html, /tell-tail ai --demo --open/);
   assert.match(html, /tell-tail mcp --demo --open/);
-  for (const path of ["commands/", "watch/", "watch/#tracing", "servers/", "logs/", "privacy/"]) {
+  assert.ok(html.includes(`href="${guideRoot}logs/"`));
+  for (const path of ["commands/", "watch/#tracing", "servers/", "privacy/", "next/"]) {
     assert.ok(html.includes(`href="/docs/${path}"`), path);
+  }
+  if (build.preview) {
+    for (const name of ["terminal", "terminal-inspect", "sources-wide", "watch-4"]) {
+      assert.ok(html.includes(`data-src="/docs/next/screens/${name}.png"`));
+    }
+    assert.ok(html.includes('href="/docs/next/install/"'));
+    return;
+  }
+  assert.doesNotMatch(html, /src="\/docs\/next\/screens/);
+  for (const name of ["flow", "errors", "quiet", "resume"]) {
+    assert.ok(html.includes(`data-frame="${name}"`));
+    const png = readFileSync(new URL(`assets/tell-tail/terminal-${name}.png`, tellTailDist));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1444, 960]);
   }
 });
 
-test("the light homepage pairs the agent headline with the lilac fox", () => {
+test("the light homepage keeps its mark and lilac fox beside the log walkthrough", () => {
   assert.ok(html.includes('<meta name="color-scheme" content="light">'));
-  assert.ok(html.includes('<h1 id="hero-title">Your agent finished. <br><em>Did it work?</em></h1>'));
+  assert.ok(html.includes('<h1 id="hero-title">See what’s busy, <br>what’s gone quiet <br>and <em>what failed.</em></h1>'));
   const fox = "assets/tell-tail/fox-lilac.webp";
-  assert.ok(html.includes(`src="/${fox}" width="1536" height="1024" fetchpriority="high"`));
+  assert.ok(html.includes(`src="/${fox}" width="1536" height="1024" loading="lazy"`));
   const image = readFileSync(new URL(fox, tellTailDist));
   assert.equal(image.toString("ascii", 8, 12), "WEBP");
   assert.deepEqual(image, readFileSync(new URL("../../../design/" + fox, import.meta.url)));
