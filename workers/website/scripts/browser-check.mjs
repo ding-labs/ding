@@ -104,10 +104,10 @@ try {
         assert.equal(response.status(), 200);
         if (name === "tell-tail") {
           const heading = page.locator("h1");
-          assert.equal(await heading.textContent(), "See what’s busy, what’s gone quiet and what failed.");
+          assert.equal(await heading.textContent(), "You tail your logs. Now tail your agents.");
+          assert.equal(await page.locator(".headline .tagline").textContent(), "tail -f for agents.");
           const firstFrame = page.locator(".frame img");
-          const isPreview = await page.locator('[data-frame="terminal"]').count() > 0;
-          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), isPreview ? 906 : 1444);
+          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), 906);
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
         }
         if (url.startsWith(website)) {
@@ -374,35 +374,39 @@ async function checkTellTail(browser, origin) {
   });
   await page.locator("#copy-catalog").click();
   assert.equal(await page.evaluate(() => window.copied), "zuchka/tell-tail-plugins");
+  await page.locator(".actions a[href='#install']").click();
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => window.copied), await page.locator("#install code").textContent());
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
-  const moments = page.locator(".moments");
-  const selected = moments.locator('[aria-pressed="true"]');
-  const checkFrame = async (name, message) => {
-    assert.equal(await selected.getAttribute("data-frame"), name);
-    assert.match(await page.locator(".replay figcaption").innerText(), message);
+  const selectedView = page.locator('.views [aria-pressed="true"]');
+  const selectedMode = page.locator('.moments [aria-pressed="true"]');
+  const checkFrame = async (view, mode) => {
+    assert.equal(await selectedView.getAttribute("data-view"), view);
+    assert.equal(await selectedMode.getAttribute("data-mode"), mode);
+    const caption = page.locator('.captions [aria-hidden="false"]');
+    assert.match(await caption.innerText(), mode === "watch" ? /Eight calls/ : /exited with code 1/);
     const img = page.locator(".frame img");
     await img.evaluate(el => el.decode());
-    const source = await selected.getAttribute("data-src");
+    const source = `/assets/tell-tail/frames/${view}-${mode}.png`;
     assert.equal(await img.getAttribute("src"), source);
-    assert.equal(await page.locator(".frame").getAttribute("href"), await img.getAttribute("src"));
+    assert.equal(await page.locator(".frame").getAttribute("href"), source);
   };
-  const preview = await moments.locator('[data-frame="terminal"]').count() > 0;
-  const examples = preview
-    ? [["terminal", /timeouts/], ["terminal-inspect", /Inspect holds/], ["watch-4", /browser/], ["terminal", /timeouts/]]
-    : [["errors", /timeouts/], ["quiet", /still connected/], ["resume", /Traffic is back/], ["flow", /no errors/]];
-  await checkFrame(...examples[0]);
-  for (const [i, key] of ["ArrowRight", "End", "Home"].entries()) {
-    await selected.press(key);
-    await checkFrame(...examples[i + 1]);
-  }
+  await checkFrame("terminal", "watch");
+  await selectedMode.press("ArrowRight");
+  await checkFrame("terminal", "inspect");
+  await selectedView.press("End");
+  await checkFrame("browser", "inspect");
+  await selectedMode.press("Home");
+  await checkFrame("browser", "watch");
+  await page.reload();
+  await checkFrame("browser", "watch");
   await page.setViewportSize({ width: 360, height: 812 });
-  await moments.getByRole("button", { name: preview ? /Sources/ : /Errors/ }).click();
-  if (preview) await checkFrame("sources-wide", /47 seconds/);
-  else await checkFrame("errors", /timeouts/);
+  await page.locator(".moments").getByRole("button", { name: "Inspect" }).click();
+  await checkFrame("browser", "inspect");
+  await selectedView.press("ArrowLeft");
+  await checkFrame("terminal", "inspect");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }

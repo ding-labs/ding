@@ -130,11 +130,10 @@ navigation and screenshots. Styling stays in Ding for both channels.
 Run `python -m unittest discover -s scripts/web` with the docs environment
 to check source selection before building both channels.
 
-`npm run build --prefix workers/website` shows the released terminal demo.
-`npm run build:preview --prefix workers/website` uses the monitor captures
-from `/docs/next/screens/`. Build the docs as well to see those images.
-The installer on both pages installs the published release. The separate
-**Build this preview** link points to instructions for the exact preview pin.
+`npm run build --prefix workers/website` uses the Watch and Inspect captures
+from `/docs/screens/`. The preview build uses `/docs/next/screens/`. Build
+both guide channels before reviewing the site. The installer serves the
+published release. The preview install guide includes a pinned source build.
 
 To check an unpublished pin from a sibling Tell-Tail checkout, run the docs
 build from the Ding repository root with a command-scoped Git URL override.

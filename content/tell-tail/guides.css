@@ -9,6 +9,7 @@
 .md-typeset h2 { font-size: 1.18rem; margin: 1.65em 0 .6em }
 .md-typeset h3 { font-size: .93rem }
 .md-typeset a { text-underline-offset: .14em }
+.md-typeset__scrollwrap:focus-visible { outline: 2px solid var(--ding-focus); outline-offset: -2px }
 .md-typeset pre { margin: .8rem 0 }
 .md-typeset pre > code {
   background: var(--ding-surface);
@@ -20,14 +21,6 @@
   padding: .78rem 2.2rem .78rem .95rem;
 }
 .md-typeset .md-clipboard { color: var(--ding-brand); opacity: 1 }
-.md-typeset .intro { display: flow-root; position: relative; padding-right: 23% }
-.intro .fox { position: absolute; right: 0; width: 25%; top: 45%; transform: translateY(-50%) }
-.intro p:first-child { margin: 0 }
-.intro p:last-child { margin-bottom: 0; max-width: 34em }
-.md-typeset .intro h1 { font-size: clamp(1.8rem, 3.7vw, 2.65rem); max-width: 16em; line-height: 1.04; margin: .32em 0 }
-.md-typeset .intro + h2 { margin-top: 1.2em }
-.eyebrow { font-size: .64rem; font-weight: 710; color: var(--ding-violet); letter-spacing: .1em; text-transform: uppercase }
-.md-typeset .intro .eyebrow { display: block }
 .md-typeset .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin: 1.25rem 0 }
 .md-typeset .paths p { margin: 0; display: flex }
 .md-typeset .paths a {
@@ -91,10 +84,6 @@
   .md-typeset .paths a { padding: .7rem; display: flex; gap: .65rem; align-items: baseline; font-size: .8rem }
   .md-typeset .paths strong { margin: 0; white-space: nowrap }
   .paths strong::after { display: none }
-  .md-typeset .intro { padding: 0 }
-  .intro .fox { width: 23%; top: 0; transform: none }
-  .md-typeset .intro h1 { max-width: 80%; font-size: 1.7rem }
-  .md-typeset .intro p:nth-child(2) { margin-top: .1rem }
   .md-typeset pre > code { font-size: .65rem; white-space: pre-wrap; overflow-wrap: anywhere }
   .ding-channels { gap: .2rem .5rem; font-size: .6rem }
 }

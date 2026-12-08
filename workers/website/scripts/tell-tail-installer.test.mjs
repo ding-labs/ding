@@ -53,8 +53,7 @@ for (const [os, arch, target, translated] of [
     makeArchive(root, target);
     const result = run();
     assert.equal(result.status, 0, result.stderr);
-    const demo = release.version === "0.5.0" ? "desktop" : "ai";
-    assert.ok(result.stdout.includes(`~/.local/bin/tell-tail ${demo} --demo --open`));
+    assert.ok(result.stdout.includes("From your project directory, run: ~/.local/bin/tell-tail ."));
     assert.equal(readFileSync(destination, "utf8"), target);
     assert.deepEqual(readdirSync(join(root, ".local/bin")), ["tell-tail"]);
   });

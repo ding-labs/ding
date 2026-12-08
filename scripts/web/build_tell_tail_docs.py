@@ -159,7 +159,7 @@ def build_tell_tail(output, workspace):
         config = yaml.safe_load((ROOT / 'mkdocs.yml').read_text())
         path = 'docs/next/' if preview else 'docs/'
         destination = output / path
-        config.update(site_name='Tell-Tail', site_description='Follow local logs in your terminal or browser. Spot quiet sources and inspect errors as they arrive.',
+        config.update(site_name='Tell-Tail', site_description='Tell-Tail is tail -f for agents. Watch AI tool calls alongside your app logs and inspect failures in your terminal or browser.',
                       site_url=PRODUCT['websiteUrl'] + '/' + path,
                       copyright='Tell-Tail · MIT · Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>',
                       docs_dir=str(docs), site_dir=str(destination),
@@ -168,6 +168,8 @@ def build_tell_tail(output, workspace):
                       extra={'repository_url': PRODUCT['repositoryUrl'], 'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
         shutil.copy2(CONTENT / 'guides.css', docs / 'stylesheets/guides.css')
         config['extra_css'].append('stylesheets/guides.css')
+        shutil.copy2(CONTENT / 'tables.js', docs / 'tables.js')
+        config['extra_javascript'] = ['tables.js']
         config['markdown_extensions'].append('md_in_html')
         config['extra']['task_guides'] = tasks
         config['theme']['features'].remove('navigation.sections')

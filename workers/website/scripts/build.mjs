@@ -33,7 +33,7 @@ const availability =
     ? "Watch runtime: source preview. Published v0.14.0 is legacy."
     : `Watch runtime: ${product.runtime.version}.`;
 const pages = [
-  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — Live log monitor for your terminal and browser", "Follow a file or a pipe. See what’s busy, what’s gone quiet and what failed. Tell-Tail runs locally without an account."],
+  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — tail -f for agents", "You tail your logs. Now tail your agents. See AI tool calls, timing and failures alongside your app logs in your terminal or browser."],
   ["index.html", "", "Know what happened. See why.", product.description],
   [
     "console/index.html",
@@ -82,7 +82,7 @@ const values = {
   tellTailExample: tellTailExample(preview, tellTail.version),
   tellTailInstaller: tellTail.websiteUrl + "/install.sh",
   tellTailHome,
-  tellTailDocsUrl: tellTailHome + "docs/",
+  tellTailDocsUrl: tellTailHome + (preview ? "docs/next/" : "docs/"),
   tellTailVersion: e(tellTail.version),
   tellTailRelease: e(tellTail.releaseRef),
   tellTailRepositoryUrl: tellTail.repositoryUrl,
@@ -118,11 +118,7 @@ rmSync(tellTailAssets, { recursive: true, force: true });
 mkdirSync(tellTailAssets, { recursive: true });
 for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail"])
   cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
-// These two frames also appear in the released guides. Build the homepage independently of MkDocs.
-for (const moment of ["errors", "quiet"]) {
-  const file = `terminal-${moment}.png`;
-  cpSync(new URL("content/tell-tail/screens/" + file, root), new URL("tell-tail/" + file, tellTailAssets));
-}
+cpSync(new URL("site/tell-tail/frames/", base), new URL("tell-tail/frames/", tellTailAssets), { recursive: true });
 function tellTailAsset(name, sources) {
   const dest = new URL("tell-tail/" + name, tellTailAssets);
   const content = sources.map(file => readFileSync(new URL("site/tell-tail/" + file, base), "utf8")).join("\n");
@@ -182,7 +178,7 @@ for (const [filename, path, title, description] of pages) {
   const body = isTellTail ? content : `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${headerBrand}<nav aria-label="Main navigation">${nav}</nav><div class="account-actions">${accountActions}</div><button class="theme-toggle" type="button" hidden aria-label="Change color theme">Theme: system</button></header><main id="main">${content}</main><footer>${footerBrand}<p>${footerCredit}</p><div>${footerLinks}</div></footer>`;
   const stylesheet = isTellTail ? tellTailStyleUrl : `/assets/style.css?v=${styleVersion}`;
   const script = isTellTail ? tellTailScriptUrl : "/assets/site.js";
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${isTellTail ? "light" : "light dark"}"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${isTellTail ? tellTail.websiteUrl + tellTailSocialUrl : websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="${isTellTail ? "Tell-Tail following a synthetic log stream with recent upstream timeouts in the terminal." : "Ding. Know what happened. See why."}"><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${isTellTail ? "light" : "light dark"}"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${isTellTail ? tellTail.websiteUrl + tellTailSocialUrl : websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="${isTellTail ? "You tail your logs. Now tail your agents. Tell-Tail is tail -f for agents. Eight synthetic Codex calls, one failure, two app logs and an MCP server." : "Ding. Know what happened. See why."}"><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
   const dest = isTellTail ? new URL("index.html", tellTailOut) : new URL(filename, out);
   mkdirSync(new URL("./", dest), { recursive: true });
   writeFileSync(dest, html);

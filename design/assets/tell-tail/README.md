@@ -5,11 +5,6 @@
 `logo.svg` is the current upright-hook mark copied unchanged from the published
 Tell-Tail 0.4.0 source (`web/logo.svg`). The light homepage uses the green mark on Ding’s ivory background.
 
-`fox-lilac.webp` is the transparent 1536 × 1024 homepage illustration from
-Tell-Tail’s lilac design. It uses Ding’s violet and soft violet alongside
-cream and charcoal. The dashboard captures below remain available at their
-original URLs.
-
 `dashboard.png` is an unmodified full-page screenshot of the published 0.4.0
 Apple Silicon binary. Run `tell-tail --demo --window 5 --output web --open`,
 wait for the error phase (about twenty seconds), and select **Freeze display**.
@@ -45,15 +40,11 @@ transport failures, using the released collector, parsers, and dashboard.
 
 ## Local monitor homepage
 
-The homepage shows four 80 × 24 terminal frames from a single run of the
-released Tell-Tail 0.6.0 binary with `tell-tail --demo --window 5`.
-`terminal-flow.png` and `terminal-resume.png` show the sixth and 36th seconds.
-The website build takes the 22-second error burst and 29-second quiet period
-from the released guide screenshots. All four captures use synthetic traffic.
-
-The 1200 × 630 sharing image, `monitor-social.png`, pairs that same error
-capture with the Tell-Tail mark and the file command. Refresh the text and
-accessible descriptions when replacing these captures.
+The 1200 × 630 sharing image, `monitor-social.png`, pairs the original
+mark with “You tail your logs. Now tail your agents.” and the tagline
+“`tail -f` for agents.” Use the homepage’s 0.7.0 terminal capture from
+`workers/website/site/tell-tail/frames/terminal-watch.png`. Keep the
+synthetic data label and update the image description with the artwork.
 
 ## Earlier AI observability homepage captures
 
