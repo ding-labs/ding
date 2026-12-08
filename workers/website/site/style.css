@@ -1124,7 +1124,11 @@ footer > div {
   border-left: 3px solid var(--ding-brand);
   border-radius: var(--ding-radius-panel);
 }
-.tell-tail-feature h2 { font-size: clamp(32px, 3.6vw, 46px); }
+.tell-tail-feature > div:first-child { container-type: inline-size; }
+.tell-tail-feature h2 { font-size: min(11.5cqi, 46px); margin-bottom: 16px; }
+.tell-tail-feature h2 em { display: block; color: var(--ding-violet); font-style: normal; }
+.tell-tail-feature .tagline { color: var(--ding-text); font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+.tell-tail-feature .tagline code { color: var(--ding-brand); font: 600 .9em var(--ding-mono); }
 .tell-tail-feature p { color: var(--ding-muted); font-size: 16px; }
 .tell-tail-feature .eyebrow { color: var(--ding-brand); font-size: 11px; }
 .tell-tail-feature-command { min-width: 0; }

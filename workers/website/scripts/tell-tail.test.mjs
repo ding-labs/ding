@@ -102,7 +102,8 @@ test("the homepage features Tell-Tail before the detailed Ding sections", () => 
   assert.ok(feature > 0 && feature < home.indexOf('id="cloud"'));
   assert.ok(home.includes(`href="${homeUrl}">Explore Tell-Tail`));
   const promo = home.slice(feature, home.indexOf("</section>", feature));
-  assert.ok(promo.includes("Watch your AI agent alongside your app logs."));
+  assert.ok(promo.includes("You tail your logs. <em>Now tail your agents.</em>"));
+  assert.ok(promo.includes('<p class="tagline"><code>tail -f</code> for agents.</p>'));
   assert.ok(promo.includes('<pre aria-label="Choose or resume project sources in Tell-Tail"><code>tell-tail .</code>'));
   assert.ok(promo.includes(`href="${homeUrl}#install"`));
   assert.ok(promo.includes(`href="${homeUrl}${guideRoot.slice(1)}sources/"`));
