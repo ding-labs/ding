@@ -46,6 +46,8 @@ concurrency:
 jobs:
   check:
     uses: ./.github/workflows/public-checks.yml
+    with:
+      website_preview: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'preview' }}
   deploy:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
