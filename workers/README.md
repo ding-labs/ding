@@ -125,10 +125,30 @@ Pins with a `docs/guides/` directory supply a complete set of task pages,
 including `index.md`, `navigation.yml` and `screens/`. The navigation lists
 both tasks and published references. Use the hosted filenames in links
 between these pages. The strict build rejects missing links and screenshots.
-Pins without that directory use the frozen `content/tell-tail/` tasks,
+Pins without that directory use the release-compatible `content/tell-tail/` tasks,
 navigation and screenshots. Styling stays in Ding for both channels.
 Run `python -m unittest discover -s scripts/web` with the docs environment
 to check source selection before building both channels.
+
+`npm run build --prefix workers/website` shows the released terminal demo.
+`npm run build:preview --prefix workers/website` uses the monitor captures
+from `/docs/next/screens/`. Build the docs as well to see those images.
+The installer on both pages installs the published release. The separate
+**Build this preview** link points to instructions for the exact preview pin.
+
+To check an unpublished pin from a sibling Tell-Tail checkout, run the docs
+build from the Ding repository root with a command-scoped Git URL override.
+The local repository must contain both pinned commits.
+
+```sh
+GIT_CONFIG_COUNT=1 \
+GIT_CONFIG_KEY_0="url.file://$(cd ../tell-tail && pwd).insteadOf" \
+GIT_CONFIG_VALUE_0=https://github.com/zuchka/tell-tail.git \
+  .venv/bin/python scripts/web/build_docs.py
+```
+
+Make the pinned Tell-Tail commit available upstream before sending the
+website change to CI. Verify both channels’ `build-info.json` files.
 
 To update the guides, change the relevant pin in `content/tell-tail.json`, review
 release compatibility, and run the complete public checks. Preview guides have a
