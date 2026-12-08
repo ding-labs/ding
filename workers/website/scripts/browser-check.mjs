@@ -322,15 +322,11 @@ try {
     await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
     lightBackground,
   );
-  await page
-    .getByRole("textbox", { name: "Search", exact: true })
-    .fill("idempotency");
-  await page.waitForFunction(() =>
-    document
-      .querySelector(".md-search-result__meta")
-      ?.textContent?.includes("matching"),
-  );
-  assert.ok((await page.locator(".md-search-result__link").count()) > 0);
+  const search = page.getByRole("textbox", { name: "Search", exact: true });
+  await search.click();
+  await search.fill("idempotency");
+  // The loading state can also say "No matching documents".
+  await page.locator(".md-search-result__link").first().waitFor({ state: "visible" });
   report.checks = [
     "fixture controls",
     "keyboard theme control and persistence",
