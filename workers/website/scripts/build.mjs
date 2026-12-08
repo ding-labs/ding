@@ -82,7 +82,7 @@ const values = {
   tellTailExample: tellTailExample(preview, tellTail.version),
   tellTailInstaller: tellTail.websiteUrl + "/install.sh",
   tellTailHome,
-  tellTailDocsUrl: tellTailHome + "docs/",
+  tellTailDocsUrl: tellTailHome + (preview ? "docs/next/" : "docs/"),
   tellTailVersion: e(tellTail.version),
   tellTailRelease: e(tellTail.releaseRef),
   tellTailRepositoryUrl: tellTail.repositoryUrl,

@@ -7,7 +7,6 @@ const tellTailDist = new URL("../../tell-tail/dist/", import.meta.url);
 const html = readFileSync(new URL("index.html", tellTailDist), "utf8");
 const build = JSON.parse(readFileSync(new URL("build-info.json", dist)));
 const homeUrl = (build.preview ? build.tellTail.previewWebsiteUrl : build.tellTail.websiteUrl) + "/";
-const docs = homeUrl + "docs/";
 const guideRoot = build.preview ? "/docs/next/" : "/docs/";
 const installer = build.tellTail.websiteUrl + "/install.sh";
 test("Tell-Tail has its own install flow, repository, and license", () => {
@@ -83,7 +82,12 @@ test("the homepage features Tell-Tail before the detailed Ding sections", () => 
   assert.ok(home.includes("Tell-Tail by Matt Abrams"));
   assert.ok(feature > 0 && feature < home.indexOf('id="cloud"'));
   assert.ok(home.includes(`href="${homeUrl}">Explore Tell-Tail`));
-  assert.ok(home.includes(`href="${docs}"`));
+  const promo = home.slice(feature, home.indexOf("</section>", feature));
+  assert.ok(promo.includes("Watch your AI agent alongside your app logs."));
+  assert.ok(promo.includes('<pre aria-label="Choose or resume project sources in Tell-Tail"><code>tell-tail .</code>'));
+  assert.ok(promo.includes(`href="${homeUrl}#install"`));
+  assert.ok(promo.includes(`href="${homeUrl}${guideRoot.slice(1)}sources/"`));
+  assert.doesNotMatch(promo, /--output web|--open/);
 });
 
 test("former landing page and docs URLs keep their destinations and query parameters", async () => {
