@@ -104,7 +104,8 @@ try {
         assert.equal(response.status(), 200);
         if (name === "tell-tail") {
           const heading = page.locator("h1");
-          assert.equal(await heading.textContent(), "Watch your AI coding agent work.");
+          assert.equal(await heading.textContent(), "You tail your logs. Now tail your agents.");
+          assert.equal(await page.locator(".headline .tagline").textContent(), "tail -f for agents.");
           const firstFrame = page.locator(".frame img");
           assert.equal(await firstFrame.evaluate(img => img.naturalWidth), 906);
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");

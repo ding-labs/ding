@@ -33,7 +33,7 @@ const availability =
     ? "Watch runtime: source preview. Published v0.14.0 is legacy."
     : `Watch runtime: ${product.runtime.version}.`;
 const pages = [
-  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — Watch your AI coding agent work", "See AI tool calls, timing and failures alongside app logs and MCP servers. Run tell-tail . for a local monitor in your terminal."],
+  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — tail -f for agents", "You tail your logs. Now tail your agents. See AI tool calls, timing and failures alongside your app logs in your terminal or browser."],
   ["index.html", "", "Know what happened. See why.", product.description],
   [
     "console/index.html",

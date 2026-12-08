@@ -53,7 +53,8 @@ test("plugin privacy distinguishes the chat filter from capture across projects"
 test("Tell-Tail is discoverable and has product-specific share metadata", () => {
   assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes(`<loc>${homeUrl}</loc>`));
   assert.match(html, /rel="canonical" href="https:\/\/tell-tail\.dev\/"/);
-  assert.match(html, /<title>Tell-Tail — Watch your AI coding agent work/);
+  assert.ok(html.includes("<title>Tell-Tail — tail -f for agents</title>"));
+  assert.ok(html.includes('property="og:description" content="You tail your logs. Now tail your agents.'));
   const image = readFileSync(new URL("assets/tell-tail/monitor-social.png", tellTailDist));
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
@@ -65,7 +66,8 @@ test("one project command leads to the same failed call in Watch and Inspect", (
   assert.match(html, /id="hero-title".*tell-tail \..*id="install".*id="features"/s);
   assert.ok(html.includes("my-app 2&gt;&amp;1 | tell-tail"));
   assert.ok(html.includes("tell-tail app.log --open"));
-  assert.ok(html.includes("Watch your <br><em>AI coding <br>agent</em> work."));
+  assert.ok(html.includes('You tail your logs. <em>Now tail your agents.</em>'));
+  assert.ok(html.includes('<p class="tagline"><code>tail -f</code> for agents.</p>'));
   assert.ok(html.includes("21 million logs/s") && html.includes("9.6 MB"));
   for (const page of ["sources/", "watch/#practice-with-a-browser-demo", "servers/", "privacy/", "benchmarks/"]) {
     assert.ok(html.includes(`href="${guideRoot}${page}"`), page);
