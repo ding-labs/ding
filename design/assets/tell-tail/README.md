@@ -45,15 +45,11 @@ transport failures, using the released collector, parsers, and dashboard.
 
 ## Local monitor homepage
 
-The homepage shows four 80 × 24 terminal frames from a single run of the
-released Tell-Tail 0.6.0 binary with `tell-tail --demo --window 5`.
-`terminal-flow.png` and `terminal-resume.png` show the sixth and 36th seconds.
-The website build takes the 22-second error burst and 29-second quiet period
-from the released guide screenshots. All four captures use synthetic traffic.
-
-The 1200 × 630 sharing image, `monitor-social.png`, pairs that same error
-capture with the Tell-Tail mark and the file command. Refresh the text and
-accessible descriptions when replacing these captures.
+The 1200 × 630 sharing image, `monitor-social.png`, pairs the original
+mark and project command with the 0.7.0 Watch capture. It shows eight
+synthetic Codex calls alongside two files and an MCP server. Use
+`docs/guides/screens/agent-watch.png` from the pinned Tell-Tail checkout.
+Update the image description when replacing the capture.
 
 ## Earlier AI observability homepage captures
 

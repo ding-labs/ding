@@ -159,7 +159,7 @@ def build_tell_tail(output, workspace):
         config = yaml.safe_load((ROOT / 'mkdocs.yml').read_text())
         path = 'docs/next/' if preview else 'docs/'
         destination = output / path
-        config.update(site_name='Tell-Tail', site_description='Follow local logs in your terminal or browser. Spot quiet sources and inspect errors as they arrive.',
+        config.update(site_name='Tell-Tail', site_description='Watch AI coding agents, app logs and MCP servers together. Choose your sources and inspect a failed call in Tell-Tail.',
                       site_url=PRODUCT['websiteUrl'] + '/' + path,
                       copyright='Tell-Tail · MIT · Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>',
                       docs_dir=str(docs), site_dir=str(destination),
