@@ -2,9 +2,9 @@
   "name": "Tell-Tail",
   "websiteUrl": "https://tell-tail.dev",
   "previewWebsiteUrl": "https://tell-tail-site-preview.zuchka.workers.dev",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "repositoryUrl": "https://github.com/zuchka/tell-tail",
-  "releaseRef": "v0.6.0",
-  "docsRef": "5a98b7112c5c745c0b68d639be423fadc91ee3e4",
-  "previewRef": "28dde0b2df0b0eb233e3292f21739b63f495f48f"
+  "releaseRef": "v0.7.0",
+  "docsRef": "5b9594ada1631b4e22c50ac603a5a290e7926d4e",
+  "previewRef": "5b9594ada1631b4e22c50ac603a5a290e7926d4e"
 }
