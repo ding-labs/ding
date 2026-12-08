@@ -39,6 +39,17 @@ test("the optional Codex catalog follows the standalone install options", () => 
   assert.ok(section.includes('id="copy-catalog" hidden>Copy catalog</button>'));
   assert.ok(section.includes('href="https://github.com/zuchka/tell-tail-plugins"'));
 });
+test("plugin privacy distinguishes the chat filter from capture across projects", () => {
+  const policy = readFileSync(new URL("privacy.html", tellTailDist), "utf8");
+  assert.match(policy, /across local chats and projects/);
+  assert.match(policy, /filters the results to the adjacent chat by default/);
+  assert.ok(policy.includes(`href="${build.tellTail.websiteUrl}/docs/privacy/"`));
+  assert.match(policy, /<strong>Sources<\/strong> in Watch/);
+  for (const verb of ["preview", "disable", "purge"]) {
+    assert.ok(policy.includes(`<code>tell-tail history ${verb}</code>`));
+  }
+});
+
 test("Tell-Tail is discoverable and has product-specific share metadata", () => {
   assert.ok(readFileSync(new URL("sitemap.xml", tellTailDist), "utf8").includes(`<loc>${homeUrl}</loc>`));
   assert.match(html, /rel="canonical" href="https:\/\/tell-tail\.dev\/"/);
