@@ -41,3 +41,15 @@ class PinnedGuides(unittest.TestCase):
         (self.guides / 'index.md').write_text('# Watch')
         with self.assertRaisesRegex(FileNotFoundError, 'screens'):
             site.stage_guides(self.checkout, self.preview)
+
+    def test_new_command_reference_preserves_usage_url_and_fragments(self):
+        legacy = site.reference_pages(self.checkout)
+        reference = self.checkout / 'docs/COMMANDS.md'
+        reference.parent.mkdir(parents=True)
+        reference.write_text('# Commands')
+        current = site.reference_pages(self.checkout)
+        self.assertNotIn('README.md', current)
+        self.assertEqual(current['docs/COMMANDS.md'], legacy['README.md'])
+        self.assertEqual(site.rewrite_links('[Alerts](COMMANDS.md#webhook-alerts)',
+                                            'docs/MONITORING.md', current, 'test'),
+                         '[Alerts](usage.md#webhook-alerts)')

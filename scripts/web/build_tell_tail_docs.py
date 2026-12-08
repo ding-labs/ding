@@ -74,7 +74,14 @@ def section(text, start, end):
     return text[i:text.index(end, i)].strip()
 
 
-def reference_text(source, text, ref):
+def reference_pages(checkout):
+    pages = PAGES.copy()
+    if (checkout / 'docs/COMMANDS.md').is_file():
+        pages['docs/COMMANDS.md'] = pages.pop('README.md')
+    return pages
+
+
+def legacy_reference_text(source, text, ref):
     if source == 'README.md':
         # Publish the CLI tables and payload examples without embedding the entire project README.
         alerts = (section(text, '## Webhook alerts', 'For a quick demo from a source checkout') + '\n\n'
@@ -120,8 +127,10 @@ def build_tell_tail(output, workspace):
         stage = workspace / ('tell-tail-preview' if preview else 'tell-tail-stable')
         docs = stage / 'docs'
         docs.mkdir(parents=True)
-        pages = {**PAGES, 'docs/README.md': ('index.md', 'Quickstart')}
-        for source, (target, _) in PAGES.items():
+        references = reference_pages(checkout)
+        # Keep older links into README sections on the same hosted usage page.
+        pages = {**PAGES, **references, 'docs/README.md': ('index.md', 'Quickstart')}
+        for source, (target, _) in references.items():
             markdown = (checkout / source).read_text()
             # Release snapshots still contain links to the former publishing origin.
             markdown = markdown.replace('[Ding docs](https://docs.ding.ing/tell-tail/', '[Tell-Tail docs](https://docs.ding.ing/tell-tail/')
@@ -133,7 +142,9 @@ def build_tell_tail(output, workspace):
                 markdown = markdown.replace(f'git clone {repository}.git',
                                             f'git clone --branch {PRODUCT["releaseRef"]} {repository}.git')
             markdown = rewrite_links(markdown, source, pages, ref)
-            (docs / target).write_text(reference_text(source, markdown, ref))
+            if 'README.md' in references:
+                markdown = legacy_reference_text(source, markdown, ref)
+            (docs / target).write_text(markdown)
         nav, tasks = stage_guides(checkout, docs)
         # Keep the worked example on the same pinned adapter and calls as the reference.
         shutil.copy2(checkout / 'tests/fixtures/tool-trace/reliability.ndjson', docs / 'reliability.ndjson')
