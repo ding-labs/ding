@@ -118,11 +118,6 @@ rmSync(tellTailAssets, { recursive: true, force: true });
 mkdirSync(tellTailAssets, { recursive: true });
 for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail"])
   cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
-// These two frames also appear in the released guides. Build the homepage independently of MkDocs.
-for (const moment of ["errors", "quiet"]) {
-  const file = `terminal-${moment}.png`;
-  cpSync(new URL("content/tell-tail/screens/" + file, root), new URL("tell-tail/" + file, tellTailAssets));
-}
 function tellTailAsset(name, sources) {
   const dest = new URL("tell-tail/" + name, tellTailAssets);
   const content = sources.map(file => readFileSync(new URL("site/tell-tail/" + file, base), "utf8")).join("\n");

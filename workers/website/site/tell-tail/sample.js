@@ -21,4 +21,5 @@ frames.forEach((button, i) => {
     selectMoment(target);
   });
 });
+selectMoment(frames[0]);
 moments.hidden = false;

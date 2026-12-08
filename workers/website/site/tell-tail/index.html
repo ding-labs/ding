@@ -8,73 +8,77 @@
     <a href="{{tellTailDocsUrl}}">Docs</a>
     <a href="{{tellTailRepositoryUrl}}">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
-  <a class="button primary" href="#install" aria-label="Install Tell-Tail">Install <span aria-hidden="true">↓</span></a>
+  <a class="install-link" href="#install" aria-label="Install Tell-Tail">Install ↓</a>
 </header>
 <main id="main">
   <section class="story wrap" aria-labelledby="hero-title">
     <div class="headline">
-      <a class="assurance" href="#privacy">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
-        Free &amp; open source <span></span> Runs locally <span></span> No account
-      </a>
-      <h1 id="hero-title">See what’s busy, <br>what’s gone quiet <br>and <em>what failed.</em></h1>
-      <p>Keep Tell-Tail beside your code. Watch a file or a process in your terminal or browser. When errors spike, read the lines behind them.</p>
-      <p class="first"><code>tell-tail app.log</code> <a href="{{tellTailDocsUrl}}logs/">Follow your file ↗</a></p>
-      <div id="install">
-        <div class="install-heading">
-          <h2>Try the v{{tellTailVersion}} demo</h2>
-          <button type="button" class="button primary copy" hidden>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4H5a2 2 0 0 0-2 2v9h2"/></svg>
-            <span>Copy commands</span>
-          </button>
-        </div>
-        <pre aria-label="Install Tell-Tail and start the synthetic log demo"><code>curl -fsSL {{tellTailInstaller}} | bash
-~/.local/bin/tell-tail --demo --window 5</code></pre>
-        <p class="instruction" role="status">Paste both lines to install and run the synthetic demo. Press q to quit.</p>
-        <div class="systems">macOS 14+ (Apple Silicon) · Linux (x64 / ARM64) <a href="{{tellTailInstaller}}">View installer ↗</a></div>
+      <h1 id="hero-title">Watch your <br><em>AI coding <br>agent</em> work.</h1>
+      <p>See tool calls, timing and failures alongside your app logs. Pick a call to inspect it while new events keep coming in.</p>
+      <p class="first">Run <code>tell-tail .</code> in your project directory.</p>
+      <div class="actions">
+        <a class="button primary" href="#install" aria-controls="install">Install Tell-Tail <span aria-hidden="true">↓</span></a>
+        <a class="guide" href="{{tellTailDocsUrl}}watch/#practice-with-a-browser-demo">Try sample data <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="assurance">Runs locally. Open source. No account.</p>
+      <section id="install" aria-labelledby="install-title">
+        <div class="install-heading">
+          <h2 id="install-title">Install and watch this project</h2>
+          <button type="button" class="button primary copy" hidden><span>Copy commands</span></button>
+        </div>
+        <pre aria-label="Install Tell-Tail and choose project sources"><code>curl -fsSL {{tellTailInstaller}} | bash
+~/.local/bin/tell-tail .</code></pre>
+        <p class="instruction" role="status">Paste both lines in a terminal in your project directory.</p>
+        <p class="systems">macOS 14+ (Apple Silicon) · Linux (x86_64 / ARM64) · <a href="{{tellTailInstaller}}">View installer</a></p>
+      </section>
     </div>
     {{tellTailExample}}
   </section>
-  <section id="features" class="wrap" aria-labelledby="logs-title">
+  <div class="performance wrap">
+    <p>Built in <strong>Rust</strong></p>
+    <p><strong>9.6 MB</strong> macOS binary</p>
+    <p><strong>21 million logs/s</strong> in the terminal</p>
+    <a class="guide" href="{{tellTailDocsUrl}}benchmarks/">Apple M3 · 200-byte text logs · Benchmarks ↗</a>
+  </div>
+  <section id="features" class="wrap" aria-label="How it works">
     <div>
-      <h2 id="logs-title">Follow your own logs.</h2>
-      <p>Replace <code>app.log</code> with your file. Tell-Tail waits for new lines. Add <code>--from start</code> to include existing ones.</p>
-      <dl class="commands">
-        <div><dt>One file</dt><dd><code>tell-tail app.log</code></dd></div>
-        <div><dt>A process</dt><dd><code>my-app 2&gt;&amp;1 | tell-tail</code></dd></div>
-        <div><dt>In a browser</dt><dd><code>tell-tail app.log --output web --open</code></dd></div>
-      </dl>
-      <p>Press <strong>Space</strong> in the terminal to freeze the display while counting continues. Use <strong>↑/↓</strong> to review recent errors.</p>
-      <a class="guide" href="{{tellTailDocsUrl}}metrics/">Read the numbers ↗</a>
+      <h2>Choose what to watch</h2>
+      <p>Run <code>tell-tail .</code> and use ↑/↓ and Space to select logs and agents. Enter saves your choices. Review any Mac-wide changes and reload the client if prompted.</p>
+      <p>The next run resumes Watch. Press <kbd>s</kbd> to change sources.</p>
+      <a class="guide" href="{{tellTailDocsUrl}}sources/">Watch a project ↗</a>
     </div>
-    <div class="preview-link">
-      <img src="/assets/tell-tail/fox-lilac.webp" width="1536" height="1024" loading="lazy" alt="">
-      <a class="guide" href="/docs/next/">Preview the new compact monitor ↗</a>
+    <div id="activity">
+      <h2>Inspect a failure</h2>
+      <p>Select a call and press Enter. Inspect holds the evidence while collection continues. Esc returns to the same minute. Space catches up.</p>
+      <p>In the browser, use <strong>Back</strong> and <strong>Go live</strong>.</p>
+      <a class="guide" href="{{tellTailDocsUrl}}watch/">Watch tool calls ↗</a>
+    </div>
+    <div>
+      <h2>Just following a file?</h2>
+      <p>A file or a pipe works offline. Tell-Tail waits for new lines.</p>
+      <pre><code>tell-tail app.log
+my-app 2&gt;&amp;1 | tell-tail</code></pre>
+      <p>For a browser, use <code>tell-tail app.log --open</code>.</p>
+      <a class="guide" href="{{tellTailDocsUrl}}logs/">Follow a file ↗</a>
     </div>
   </section>
   <div class="end">
-    <div class="setup wrap" id="privacy">
-      <section>
-        <h2>Private by default</h2>
-        <p>Log counts and recent errors stay in memory on your computer. You choose whether to send webhook alerts, save tool history or share evidence.</p>
-        <a class="guide" href="/docs/privacy/">Privacy and data storage ↗</a>
-      </section>
-      <section>
-        <h2 id="activity">Follow a tool call</h2>
-        <p>Run <code>tell-tail ai --demo --open</code> to explore sample tool results. <a href="/docs/watch/#tracing">Live tracing</a> and <a href="/docs/commands/">command inspection</a> are separate choices.</p>
-        <a id="mcp" class="guide" href="/docs/servers/">Check a server failure ↗</a>
-      </section>
+    <div class="wrap" id="privacy">
+      <p>You choose which agents to monitor, when to reveal commands and whether to save activity.</p>
+      <div class="resources">
+        <a href="{{tellTailDocsUrl}}privacy/">Privacy and storage</a>
+        <a href="{{tellTailDocsUrl}}watch/#choose-a-coding-agent">Supported agents</a>
+        <a id="mcp" href="{{tellTailDocsUrl}}servers/">MCP diagnostics</a>
+      </div>
     </div>
     <div class="options wrap">
       <details>
-        <summary>More ways to install and try Tell-Tail</summary>
+        <summary>Other ways to install Tell-Tail</summary>
         <p>Install with Homebrew</p>
         <pre><code>brew install ding-labs/tap/tell-tail</code></pre>
         <p>Install with Cargo and Rust 1.89 or later</p>
-        <pre><code>cargo install tell-tail --version {{tellTailVersion}} --locked</code></pre>
-        <p>Try the <a href="/docs/servers/">MCP demo</a> with synthetic server events.</p>
-        <pre><code>tell-tail mcp --demo --open</code></pre>
+        <pre><code>cargo install tell-tail --locked</code></pre>
+        <a class="guide" href="{{tellTailDocsUrl}}install/">Installation and upgrades ↗</a>
       </details>
       <section id="use-in-codex" aria-labelledby="codex-install-title">
         <details>
@@ -83,8 +87,7 @@
           <p class="catalog-source"><code id="catalog-source">zuchka/tell-tail-plugins</code> <button type="button" id="copy-catalog" hidden>Copy catalog</button> <span role="status" class="small" id="catalog-copy-status"></span></p>
           <a class="button primary" href="codex://plugins/install/tell-tail?marketplace=tell-tail-plugins">Use in Codex</a>
           <p>In Plugins, choose <strong>Add → Add a marketplace</strong>, paste the name, and click <strong>Add marketplace</strong>. Codex opens the catalog. Choose <strong>Tell-Tail → Install</strong>. If you’ve already added the catalog, the button opens the listing directly.</p>
-          <p>Open a new local Codex chat and ask <strong>“Open my Codex logs.”</strong> The dashboard follows supported desktop logs immediately.</p>
-          <p class="small">For ongoing tool-call tracing, ask “Set up persistent tool-call tracing,” approve setup, and restart Codex once.</p>
+          <p>Choose Tell-Tail in the side panel of a local Codex chat. With tracing enabled, the panel shows results for that chat. <a href="{{tellTailDocsUrl}}watch/#tracing">Set up tool results</a> in the project picker and restart Codex when prompted.</p>
           <a class="guide" href="https://github.com/zuchka/tell-tail-plugins">Plugin catalog on GitHub ↗</a>
         </details>
       </section>
@@ -97,5 +100,5 @@
   </a>
   <p>Created and maintained by <a href="https://github.com/zuchka">Matt Abrams</a>.</p>
   <a href="{{tellTailRepositoryUrl}}/blob/{{tellTailRelease}}/LICENSE">Free and open source · MIT</a>
-  <a href="{{tellTailRepositoryUrl}}/releases/tag/{{tellTailRelease}}">Downloads ↗</a>
+  <a href="{{tellTailRepositoryUrl}}/releases/tag/{{tellTailRelease}}">Download v{{tellTailVersion}} ↗</a>
 </footer>

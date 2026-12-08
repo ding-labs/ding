@@ -104,10 +104,9 @@ try {
         assert.equal(response.status(), 200);
         if (name === "tell-tail") {
           const heading = page.locator("h1");
-          assert.equal(await heading.textContent(), "See what’s busy, what’s gone quiet and what failed.");
+          assert.equal(await heading.textContent(), "Watch your AI coding agent work.");
           const firstFrame = page.locator(".frame img");
-          const isPreview = await page.locator('[data-frame="terminal"]').count() > 0;
-          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), isPreview ? 906 : 1444);
+          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), 906);
           assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
         }
         if (url.startsWith(website)) {
@@ -374,6 +373,7 @@ async function checkTellTail(browser, origin) {
   });
   await page.locator("#copy-catalog").click();
   assert.equal(await page.evaluate(() => window.copied), "zuchka/tell-tail-plugins");
+  await page.locator(".actions a[href='#install']").click();
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => window.copied), await page.locator("#install code").textContent());
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
@@ -390,19 +390,16 @@ async function checkTellTail(browser, origin) {
     assert.equal(await img.getAttribute("src"), source);
     assert.equal(await page.locator(".frame").getAttribute("href"), await img.getAttribute("src"));
   };
-  const preview = await moments.locator('[data-frame="terminal"]').count() > 0;
-  const examples = preview
-    ? [["terminal", /timeouts/], ["terminal-inspect", /Inspect holds/], ["watch-4", /browser/], ["terminal", /timeouts/]]
-    : [["errors", /timeouts/], ["quiet", /still connected/], ["resume", /Traffic is back/], ["flow", /no errors/]];
-  await checkFrame(...examples[0]);
-  for (const [i, key] of ["ArrowRight", "End", "Home"].entries()) {
+  await checkFrame("agent-watch", /Eight calls/);
+  for (const key of ["ArrowRight", "End"]) {
     await selected.press(key);
-    await checkFrame(...examples[i + 1]);
+    await checkFrame("agent-inspect", /exited with code 1/);
   }
+  await selected.press("Home");
+  await checkFrame("agent-watch", /Eight calls/);
   await page.setViewportSize({ width: 360, height: 812 });
-  await moments.getByRole("button", { name: preview ? /Sources/ : /Errors/ }).click();
-  if (preview) await checkFrame("sources-wide", /47 seconds/);
-  else await checkFrame("errors", /timeouts/);
+  await moments.getByRole("button", { name: "Inspect" }).click();
+  await checkFrame("agent-inspect", /exited with code 1/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }

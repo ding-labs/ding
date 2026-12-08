@@ -17,77 +17,72 @@ a, button { touch-action: manipulation; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -.04em; line-height: 1.12; text-wrap: balance; }
 code, pre { font-family: var(--ding-mono); overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; }
-.icon { width: 1.15em; height: 1.15em; flex: none; }
-.mast, nav, .wordmark, .button, .assurance, .systems, footer { display: flex; align-items: center; }
-.mast { height: 88px; gap: 24px; border-bottom: 1px solid var(--ding-border); }
-.wordmark { gap: 10px; font-size: 29px; font-weight: 700; letter-spacing: -.06em; line-height: 1; }
-.wordmark img { width: 1.34em; height: auto; }
-nav { gap: 24px; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--ding-muted); }
-nav a { padding-block: 11px; }
-nav a:hover, footer a:hover, .systems a { color: var(--ding-brand); }
+.mast, nav, .wordmark, .button, .actions, footer, .resources, .install-heading, .performance {
+  display: flex; align-items: center;
+}
+.mast { height: 86px; gap: 30px; border-bottom: 1px solid var(--ding-border); }
+.wordmark { gap: 10px; font-size: 29px; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+.wordmark img { width: 1.48em; height: auto; background: #171c19; padding: 5px; border-radius: 7px; }
+nav { margin-left: auto; gap: 30px; color: var(--ding-muted); }
+nav, .install-link, .guide, summary, #copy-catalog, .resources { font-size: 15px; font-weight: 600; }
+nav a, .install-link, .guide, summary, .resources a { padding-block: 11px; }
+.install-link, .guide, summary, #copy-catalog, .resources, .systems a, .options p a { color: var(--ding-brand); }
+a:hover, summary:hover, #copy-catalog:hover, .systems a, .options p a { text-decoration: underline; text-underline-offset: 4px; }
+.wordmark:hover, .button:hover { text-decoration: none; }
 .button.primary {
-  display: inline-flex; gap: 8px; min-height: 44px; padding: 10px 18px; justify-content: center;
-  font-size: 14px; font-weight: 600; border-radius: var(--ding-radius-control);
+  display: inline-flex; gap: 16px; min-height: 46px; padding: 10px 19px; justify-content: center;
+  font-size: 16px; font-weight: 600; border-radius: var(--ding-radius-control);
   background: var(--ding-action); color: var(--ding-on-brand);
 }
 .button.primary:hover { background: var(--ding-action-hover); }
-.mast .button { gap: 20px; }
-.mast .button span { font: 18px/1 var(--ding-font); }
-
 .story {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 5%; align-items: center; padding-block: clamp(42px, 5vw, 74px);
+  display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  gap: 6%; align-items: center; padding-block: clamp(48px, 5.6vw, 88px);
 }
 .headline { container-type: inline-size; }
-.assurance {
-  display: inline-flex; gap: 12px; text-transform: uppercase; letter-spacing: .12em;
-  font-size: 11px; font-weight: 700; color: var(--ding-brand);
+h1 { font-size: min(16cqi, 78px); letter-spacing: -.055em; line-height: 1; margin: 0 0 24px -.04em; }
+h1 em { font-style: normal; color: var(--ding-violet); }
+.headline > p { font-size: 19px; line-height: 1.52; color: var(--ding-muted); text-wrap: pretty; }
+.headline .first { font-size: 16px; margin-top: 18px; color: var(--ding-text); }
+.first code, kbd { padding: 3px 6px; border-radius: 4px; background: var(--ding-subtle); font: 600 .92em var(--ding-mono); }
+.actions { gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+.headline .assurance { margin-top: 14px; font-size: 14px; }
+#install { margin-top: 24px; scroll-margin-top: 1rem; }
+#install:not(:target) { display: none; }
+.install-heading { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.install-heading h2 { font-size: 18px; }
+.button.copy { min-width: 130px; padding: 8px 12px; font-size: 14px; min-height: 42px; }
+#install pre, #features pre {
+  margin-block: 12px; padding: 14px; font: 14px/1.8 var(--ding-mono);
+  background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control);
 }
-.assurance .icon { width: 15px; height: 15px; }
-.assurance span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-h1 { font-size: min(10.9cqi, 60px); line-height: 1.13; margin: 12px 0 20px -.035em; }
-h1 em {
-  margin-left: -.055em; padding: 0 .09em .04em; white-space: nowrap; font-style: normal;
-  background: var(--ding-incident-soft); color: var(--ding-incident);
+#install pre { font-size: min(3.2cqi, 14px); letter-spacing: -.035em; }
+@container (max-width: 420px) {
+  #install pre { padding-inline: 2.5cqi; }
 }
-.headline > p {
-  font-size: 19px; line-height: 1.5; letter-spacing: -.01em; color: var(--ding-muted);
-  max-width: 530px; text-wrap: pretty;
+.instruction, .systems { font-size: 14px; }
+.systems { color: var(--ding-muted); margin-top: 6px; }
+.performance {
+  flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 23px 0;
+  border-block: 1px solid var(--ding-border); font-size: 16px; color: var(--ding-muted);
 }
-.headline .first { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 14px; }
-.first code { color: var(--ding-text); font-weight: 600; }
-.first code::before { content: "$ "; color: var(--ding-violet); }
-.first a, .setup p a { color: var(--ding-brand); text-decoration: underline; text-underline-offset: 3px; }
-#install { margin-top: 24px; }
-.install-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.install-heading h2 { font-size: 19px; }
-.button.copy { min-width: 155px; padding-inline: 14px; }
-#install pre {
-  text-align: left; padding: 16px; font: 13px/25px var(--ding-mono);
-  border: 1px solid var(--ding-border); border-radius: var(--ding-radius-panel); background: var(--ding-surface);
-}
-.instruction { font-size: 14px; margin-top: 12px; }
-.systems { flex-wrap: wrap; gap: 2px 14px; font-size: 13px; margin-top: 2px; color: var(--ding-muted); }
-.systems a, footer p a, .options p a { text-decoration: underline; text-underline-offset: 3px; }
-#install pre { margin-top: 8px; overflow-wrap: anywhere; }
-#features { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9%; align-items: center; padding-block: 64px; border-top: 1px solid var(--ding-border); }
-#features h2 { font-size: clamp(32px, 3.5vw, 46px); margin-bottom: 18px; }
-#features p { color: var(--ding-muted); font-size: 16px; }
+.performance strong { color: var(--ding-text); font-weight: 650; }
+.performance .guide { font-size: 14px; }
+#features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; padding-block: 64px; }
+#features > div { display: flex; flex-direction: column; align-items: flex-start; }
+#features .guide { margin-top: auto; }
+#features p code { white-space: nowrap; }
+#features h2 { font-size: clamp(22px, 2.1vw, 29px); margin-bottom: 16px; }
+#features p, .end p { color: var(--ding-muted); font-size: 16px; margin-block: 12px; }
+#features > div > p { margin-top: 0; }
+#features > div > pre { margin-top: 0; max-width: 100%; }
 #features strong, #features code { color: var(--ding-text); }
-.commands { margin: 22px 0; }
-.commands div { padding-block: 13px; display: grid; gap: 8px; grid-template-columns: 115px 1fr; border-top: 1px solid var(--ding-border); }
-.commands div:last-child { border-bottom: 1px solid var(--ding-border); }
-.commands dt { font-size: 14px; font-weight: 600; color: var(--ding-violet); }
-.commands dd { margin: 0; font: 14px/1.65 var(--ding-mono); }
-.preview-link { text-align: center; }
-.preview-link img { display: block; width: 100%; height: auto; }
-.guide, summary, #copy-catalog { font-size: 14px; font-weight: 600; color: var(--ding-brand); }
-.guide { display: inline-flex; align-items: center; min-height: 44px; }
-.guide:hover, summary:hover, #copy-catalog:hover { text-decoration: underline; text-underline-offset: 4px; }
+#features p code, .end code { font-size: .9em; }
+.guide { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
 .end { background: var(--ding-surface); border-top: 1px solid var(--ding-border); }
-.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-block: 48px 24px; }
-.setup h2 { font-size: 24px; }
-.end p { margin-top: 14px; max-width: 56ch; font-size: 16px; color: var(--ding-muted); }
-.end code { font-size: .89em; color: var(--ding-text); }
+#privacy { padding: 32px 0 20px; }
+#privacy p { color: var(--ding-text); margin-bottom: 0; }
+.resources { gap: 0 24px; flex-wrap: wrap; }
 .options { padding-bottom: 32px; }
 details { border-top: 1px solid var(--ding-border); }
 summary { padding-block: 14px; cursor: pointer; }
@@ -95,65 +90,50 @@ details[open] { padding-bottom: 18px; }
 .options p { max-width: 72ch; margin: 6px 0 12px; }
 .options pre, .catalog-source { width: fit-content; max-width: 100%; padding: 10px 14px; background: var(--ding-bg); border-radius: var(--ding-radius-control); margin-bottom: 18px; }
 #copy-catalog { margin-left: 8px; }
-footer { gap: 24px; flex-wrap: wrap; padding-block: 33px; font-size: 14px; }
+footer { gap: 18px; flex-wrap: wrap; padding-block: 33px; font-size: 14px; }
 footer .wordmark { font-size: 23px; margin-right: auto; }
 
-@media (max-width: 1250px) {
-  .story { gap: 4%; }
-  #install { max-width: 510px; }
-}
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .wrap { width: 91%; }
-  #features { gap: 5%; }
+  .story { gap: 4%; }
+  .performance { justify-content: flex-start; gap: 4px 32px; }
+  #features { gap: 3%; }
+  #features pre { padding: 10px; font-size: 13px; }
 }
-@media (max-width: 960px) {
-  .story { padding-top: 32px; }
-  .headline > p { font-size: 18px; }
-  .assurance { gap: 6px; font-size: 10px; letter-spacing: .05em; }
-  #install pre { font-size: 12px; padding-inline: 10px; }
-}
-@media (max-width: 850px) {
-  .story, #features { grid-template-columns: 1fr; gap: 32px; max-width: 590px; }
+@media (max-width: 880px) {
+  .story, #features { grid-template-columns: 1fr; gap: 38px; max-width: 580px; }
   .headline { text-align: center; }
-  .headline > p { margin-inline: auto; text-wrap: balance; }
-  .headline .first { justify-content: center; }
-  .preview-link img { max-width: 320px; margin-inline: auto; }
-  #install { margin-inline: auto; }
-  #install pre { font-size: clamp(10.5px, 2.71vw, 14px); }
-  .systems { justify-content: center; }
-  .setup { grid-template-columns: 1fr; gap: 24px; }
-  .commands div { grid-template-columns: 1fr; gap: 2px; }
-  footer { gap: 16px; }
+  .headline > p { text-wrap: balance; }
+  .actions, .performance { justify-content: center; }
+  h1 { font-size: min(13cqi, 62px); }
+  h1 br { display: none; }
+  #install { text-align: left; }
+  #features { padding-block: 42px; gap: 28px; }
+  #features h2 { font-size: 26px; }
+  .performance { max-width: 580px; text-align: center; gap: 6px 16px; }
+  #privacy, .options { max-width: 580px; }
   footer .wordmark { width: 100%; }
 }
-@media (max-width: 720px) {
-  .mast { height: 72px; }
-  .wordmark { font-size: 24px; gap: 6px; }
-  .mast, nav { gap: 16px; }
-  .mast .button, .button.copy { padding: 10px 12px; gap: 8px; }
-  .install-heading h2 { font-size: 16px; }
-  .button.copy { font-size: 13px; min-width: 136px; }
-  #install pre { padding: 12px 10px; line-height: 1.8; }
-  .instruction, footer { font-size: 13px; }
-  .systems { font-size: 12px; }
-  #features { padding-block: 48px; }
-}
-@media (max-width: 600px) {
-  nav a:last-child { display: none; }
-}
-@media (max-width: 500px) {
-  .assurance .icon { display: none; }
-}
-@media (max-width: 420px) {
+@media (max-width: 660px) {
+  .mast { height: 70px; gap: 18px; }
+  .wordmark { font-size: 23px; gap: 7px; }
+  nav { gap: 18px; }
   nav a:first-child { display: none; }
-  .wordmark { font-size: 21px; }
-  .mast, nav { gap: 10px; }
-  .assurance { font-size: 9px; }
+  .story { padding-block: 38px; }
+  .headline > p { font-size: 17px; }
+  .headline .first { font-size: 15px; }
+  .headline .assurance { font-size: 13px; }
+  .actions { gap: 8px 18px; }
+  .button.primary { font-size: 14px; gap: 8px; padding-inline: 14px; }
+  .guide, nav, .install-link, .resources { font-size: 14px; }
+  .install-heading h2 { font-size: 16px; }
+  .performance { font-size: 15px; }
+  footer { font-size: 13px; }
 }
-@media (max-width: 365px) {
-  .mast .button, .button.copy { font-size: 12px; padding-inline: 7px; min-width: 0; gap: 5px; }
-  .install-heading h2 { font-size: 15px; }
-  .assurance { gap: 4px; letter-spacing: .03em; }
+@media (max-width: 440px) {
+  nav a:last-child { display: none; }
+  .performance { display: block; }
+  .performance .guide { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
