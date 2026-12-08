@@ -70,11 +70,17 @@ test("one project command leads to the same failed call in Watch and Inspect", (
   for (const page of ["sources/", "watch/#practice-with-a-browser-demo", "servers/", "privacy/", "benchmarks/"]) {
     assert.ok(html.includes(`href="${guideRoot}${page}"`), page);
   }
-  for (const frame of ["agent-watch", "agent-inspect"]) {
-    assert.ok(html.includes(`data-src="${guideRoot}screens/${frame}.png"`));
+  for (const view of ["terminal", "browser"]) {
+    for (const mode of ["watch", "inspect"]) {
+      const path = `assets/tell-tail/frames/${view}-${mode}.png`;
+      assert.ok(html.includes(`data-${view}="/${path}"`));
+      assert.ok(html.includes(`href="/${path}"`), "Available without JavaScript");
+      const image = readFileSync(new URL(path, tellTailDist));
+      assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)],
+        view === "terminal" ? [906, 600] : [1608, 1064]);
+    }
   }
-  assert.ok(html.includes(`src="${guideRoot}screens/agent-watch.png" width="906" height="600"`));
-  assert.ok(html.includes(`href="${guideRoot}screens/agent-inspect.png"`));
+  assert.ok(html.includes('src="/assets/tell-tail/frames/terminal-watch.png" width="906" height="600"'));
   assert.doesNotMatch(html, /fox-lilac|--window 5|terminal-flow|--output web --open/);
 });
 

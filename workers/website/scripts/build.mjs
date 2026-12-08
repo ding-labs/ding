@@ -118,6 +118,7 @@ rmSync(tellTailAssets, { recursive: true, force: true });
 mkdirSync(tellTailAssets, { recursive: true });
 for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail"])
   cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
+cpSync(new URL("site/tell-tail/frames/", base), new URL("tell-tail/frames/", tellTailAssets), { recursive: true });
 function tellTailAsset(name, sources) {
   const dest = new URL("tell-tail/" + name, tellTailAssets);
   const content = sources.map(file => readFileSync(new URL("site/tell-tail/" + file, base), "utf8")).join("\n");

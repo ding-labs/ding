@@ -379,27 +379,33 @@ async function checkTellTail(browser, origin) {
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await page.locator(".copy").click();
   assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
-  const moments = page.locator(".moments");
-  const selected = moments.locator('[aria-pressed="true"]');
-  const checkFrame = async (name, message) => {
-    assert.equal(await selected.getAttribute("data-frame"), name);
-    assert.match(await page.locator(".replay figcaption").innerText(), message);
+  const selectedView = page.locator('.views [aria-pressed="true"]');
+  const selectedMode = page.locator('.moments [aria-pressed="true"]');
+  const checkFrame = async (view, mode) => {
+    assert.equal(await selectedView.getAttribute("data-view"), view);
+    assert.equal(await selectedMode.getAttribute("data-mode"), mode);
+    const caption = page.locator('.captions [aria-hidden="false"]');
+    assert.match(await caption.innerText(), mode === "watch" ? /Eight calls/ : /exited with code 1/);
     const img = page.locator(".frame img");
     await img.evaluate(el => el.decode());
-    const source = await selected.getAttribute("data-src");
+    const source = `/assets/tell-tail/frames/${view}-${mode}.png`;
     assert.equal(await img.getAttribute("src"), source);
-    assert.equal(await page.locator(".frame").getAttribute("href"), await img.getAttribute("src"));
+    assert.equal(await page.locator(".frame").getAttribute("href"), source);
   };
-  await checkFrame("agent-watch", /Eight calls/);
-  for (const key of ["ArrowRight", "End"]) {
-    await selected.press(key);
-    await checkFrame("agent-inspect", /exited with code 1/);
-  }
-  await selected.press("Home");
-  await checkFrame("agent-watch", /Eight calls/);
+  await checkFrame("terminal", "watch");
+  await selectedMode.press("ArrowRight");
+  await checkFrame("terminal", "inspect");
+  await selectedView.press("End");
+  await checkFrame("browser", "inspect");
+  await selectedMode.press("Home");
+  await checkFrame("browser", "watch");
+  await page.reload();
+  await checkFrame("browser", "watch");
   await page.setViewportSize({ width: 360, height: 812 });
-  await moments.getByRole("button", { name: "Inspect" }).click();
-  await checkFrame("agent-inspect", /exited with code 1/);
+  await page.locator(".moments").getByRole("button", { name: "Inspect" }).click();
+  await checkFrame("browser", "inspect");
+  await selectedView.press("ArrowLeft");
+  await checkFrame("terminal", "inspect");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }

@@ -1,35 +1,54 @@
 import { escapeHtml as e } from "../../../scripts/web/product.mjs";
 
-const frames = [
+const views = [
+  { id: "terminal", label: "Terminal", icon: '<path d="m6 8 4 4-4 4m7 0h5"/>' },
+  { id: "browser", label: "Browser", icon: '<path d="M2 9h20M6 6h.1M9 6h.1"/>' },
+];
+
+const modes = [
   {
-    id: "agent-watch",
+    id: "watch",
     label: "Watch",
     alt: "Codex selected beside api.log, worker.log and docs MCP. Eight calls, one failure.",
-    caption: "Eight calls. One failed. Select Inspect to see how the command ended.",
+    caption: "Eight calls. One failed. Select Inspect to see the result.",
   },
   {
-    id: "agent-inspect",
+    id: "inspect",
     label: "Inspect",
-    alt: "Inspect shows Host Completed and Process exit 1 for the same Codex call.",
-    caption: "The host completed the call. The test process exited with code 1.",
+    alt: "Codex call #11. The host completed the call and the process exited with code 1.",
+    caption: "The host completed the call. The tests exited with code 1.",
   },
 ];
 
 export function tellTailExample(preview, version) {
-  const root = preview ? "/docs/next/screens/" : "/docs/screens/";
-  const src = frame => root + frame.id + ".png";
-  const first = frames[0];
-  const controls = frames.map(frame =>
-    `<button type="button" aria-pressed="${frame === first}" data-frame="${frame.id}"
-      data-src="${src(frame)}" data-alt="${e(frame.alt)}" data-caption="${e(frame.caption)}">${frame.label}</button>`);
-  return `<figure class="replay" aria-label="Synthetic Codex tool call in a terminal">
-    <div class="replay-heading">
-      <div class="moments" role="group" aria-label="Explore the same call" hidden>${controls.join("")}</div>
-      <span>${preview ? "Preview" : "v" + e(version)} · Synthetic data</span>
+  const src = (view, mode) => `/assets/tell-tail/frames/${view}-${mode}.png`;
+  const interfaces = views.map(({ id, label, icon }) =>
+    `<button type="button" aria-pressed="${id === "terminal"}" data-view="${id}">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="18" rx="3"/>${icon}</svg>${label}</button>`);
+  const controls = modes.map(({ id, label, alt }) =>
+    `<button type="button" aria-pressed="${id === "watch"}" data-mode="${id}"
+      data-terminal="${src("terminal", id)}" data-browser="${src("browser", id)}"
+      data-alt="${e(alt)}">${label}</button>`);
+  const initial = src("terminal", "watch");
+  return `<figure class="replay" aria-label="One Codex call in Tell-Tail">
+    <div class="replay-heading" hidden>
+      <div class="views" role="group" aria-label="Interface">${interfaces.join("")}</div>
+      <div class="moments" role="group" aria-label="Explore the same call">${controls.join("")}</div>
     </div>
-    <a class="frame" href="${src(first)}" aria-label="Open the full-size terminal capture">
-      <img src="${src(first)}" width="906" height="600" fetchpriority="high" alt="${e(first.alt)}">
+    <a class="frame" href="${initial}" aria-label="Open the full-size terminal Watch capture">
+      <img src="${initial}" width="906" height="600" fetchpriority="high" alt="Terminal Watch. ${e(modes[0].alt)}">
     </a>
-    <figcaption aria-live="polite">Eight calls. One failed. <a href="${src(frames[1])}">Inspect the result ↗</a></figcaption>
+    <figcaption>
+      <span class="captions" aria-live="polite">${modes.map(mode =>
+        `<span data-caption-for="${mode.id}" aria-hidden="${mode.id !== "watch"}">${e(mode.caption)}</span>`).join("")}</span>
+      <small>${preview ? "Preview" : "v" + e(version)} · Synthetic data</small>
+    </figcaption>
+    <noscript>
+      <a href="${src("terminal", "inspect")}">Terminal Inspect</a> ·
+      <a href="${src("browser", "watch")}">Browser Watch</a> ·
+      <a href="${src("browser", "inspect")}">Browser Inspect</a>
+    </noscript>
   </figure>`;
 }
