@@ -168,6 +168,8 @@ def build_tell_tail(output, workspace):
                       extra={'repository_url': PRODUCT['repositoryUrl'], 'tell_tail_preview': preview, 'tell_tail_ref': ref, 'tell_tail_version': PRODUCT['version']})
         shutil.copy2(CONTENT / 'guides.css', docs / 'stylesheets/guides.css')
         config['extra_css'].append('stylesheets/guides.css')
+        shutil.copy2(CONTENT / 'tables.js', docs / 'tables.js')
+        config['extra_javascript'] = ['tables.js']
         config['markdown_extensions'].append('md_in_html')
         config['extra']['task_guides'] = tasks
         config['theme']['features'].remove('navigation.sections')

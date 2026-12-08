@@ -9,6 +9,7 @@
 .md-typeset h2 { font-size: 1.18rem; margin: 1.65em 0 .6em }
 .md-typeset h3 { font-size: .93rem }
 .md-typeset a { text-underline-offset: .14em }
+.md-typeset__scrollwrap:focus-visible { outline: 2px solid var(--ding-focus); outline-offset: -2px }
 .md-typeset pre { margin: .8rem 0 }
 .md-typeset pre > code {
   background: var(--ding-surface);

@@ -60,6 +60,15 @@ export async function checkTellTailGuides(browser, origin) {
         assert.ok(await img.evaluate(el => el.naturalWidth >= 720 && el.getBoundingClientRect().right <= innerWidth));
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.goto(origin + base + "benchmarks/");
+      const results = body.locator(".md-typeset__scrollwrap");
+      await results.locator("table").waitFor();
+      await page.waitForFunction(() => document.querySelector("article .md-typeset__scrollwrap")?.tabIndex === 0);
+      await results.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector("article .md-typeset__scrollwrap").scrollLeft > 0);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.waitForFunction(() => !document.querySelector("article .md-typeset__scrollwrap").hasAttribute("tabindex"));
+      await page.setViewportSize({ width: 360, height: 812 });
       await page.goto(origin + base + "install/");
       assert.equal(await clipboard(0), "curl -fsSL https://tell-tail.dev/install.sh | bash\n~/.local/bin/tell-tail .");
       for (const path of ["#your-first-log-stream", "watch/#tracing", "watch/#practice-with-a-browser-demo", "usage/#webhook-alerts", "servers/#verify-recovery"]) {
