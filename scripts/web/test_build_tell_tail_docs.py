@@ -33,6 +33,16 @@ class PinnedGuides(unittest.TestCase):
         self.assertEqual(list((self.preview / 'screens').iterdir()), [self.preview / 'screens/watch.png'])
         self.assertFalse((self.stable / 'screens/watch.png').exists())
 
+    def test_reference_uses_screens_from_its_own_guide_bundle(self):
+        def rewrite(target):
+            return site.rewrite_links(f'![Example]({target})', 'docs/DESKTOP-ACTIVITY.md', {}, 'pin')
+
+        self.assertEqual(rewrite('guides/screens/failed-call.png'), '![Example](screens/failed-call.png)')
+        self.assertEqual(rewrite('design/desktop-activity-implemented.png'),
+                         '![Example](assets/tell-tail/desktop-activity-implemented.png)')
+        self.assertEqual(rewrite('guides/screens/../other.png'),
+                         f"![Example]({site.PRODUCT['repositoryUrl']}/blob/pin/docs/guides/other.png)")
+
     def test_incomplete_bundle_fails_instead_of_using_release_files(self):
         self.guides.mkdir(parents=True)
         (self.guides / 'navigation.yml').write_text('- Start here: index.md')

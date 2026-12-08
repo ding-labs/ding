@@ -109,6 +109,8 @@ def rewrite_links(markdown, source_path, pages, ref):
         fragment = '#' + parsed.fragment if parsed.fragment else ''
         if path in MEDIA:
             return '](' + MEDIA[path] + fragment + ')'
+        if path.startswith('docs/guides/screens/'):
+            return '](' + path.removeprefix('docs/guides/') + fragment + ')'
         if path in pages:
             return '](' + pages[path][0] + fragment + ')'
         return '](' + PRODUCT['repositoryUrl'] + '/blob/' + ref + '/' + path + fragment + ')'
