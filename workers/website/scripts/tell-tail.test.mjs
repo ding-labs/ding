@@ -59,7 +59,7 @@ test("Tell-Tail is discoverable and has product-specific share metadata", () => 
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
   assert.ok(html.includes(`property="og:image" content="https://tell-tail.dev/assets/tell-tail/monitor-social.png?v=${version}"`));
-  assert.match(html, /property="og:image:alt" content="Tell-Tail showing eight synthetic Codex calls/);
+  assert.ok(html.includes('property="og:image:alt" content="You tail your logs. Now tail your agents. Tell-Tail is tail -f for agents.'));
 });
 
 test("one project command leads to the same failed call in Watch and Inspect", () => {

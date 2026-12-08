@@ -41,10 +41,10 @@ transport failures, using the released collector, parsers, and dashboard.
 ## Local monitor homepage
 
 The 1200 × 630 sharing image, `monitor-social.png`, pairs the original
-mark and project command with the 0.7.0 Watch capture. It shows eight
-synthetic Codex calls alongside two files and an MCP server. Use
-`docs/guides/screens/agent-watch.png` from the pinned Tell-Tail checkout.
-Update the image description when replacing the capture.
+mark with “You tail your logs. Now tail your agents.” and the tagline
+“`tail -f` for agents.” Use the homepage’s 0.7.0 terminal capture from
+`workers/website/site/tell-tail/frames/terminal-watch.png`. Keep the
+synthetic data label and update the image description with the artwork.
 
 ## Earlier AI observability homepage captures
 
