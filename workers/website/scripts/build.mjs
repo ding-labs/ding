@@ -10,15 +10,11 @@ import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { loadProduct, escapeHtml as e } from "../../../scripts/web/product.mjs";
-import { tellTailExample } from "./tell-tail-example.mjs";
 const root = new URL("../../../", import.meta.url);
 const base = new URL("../", import.meta.url);
 const out = new URL("dist/", base);
 const product = loadProduct(root);
-const tellTail = JSON.parse(readFileSync(new URL("content/tell-tail.json", root), "utf8"));
-const tellTailOut = new URL("workers/tell-tail/dist/", root);
 const preview = process.argv.includes("--preview");
-const tellTailHome = (preview ? tellTail.previewWebsiteUrl : tellTail.websiteUrl) + "/";
 const websiteUrl = product.websiteUrl;
 const cloudUrl = "https://cloud.ding.ing/";
 const cloudAuthUrl = new URL("auth/login", cloudUrl).href;
@@ -33,7 +29,6 @@ const availability =
     ? "Watch runtime: source preview. Published v0.14.0 is legacy."
     : `Watch runtime: ${product.runtime.version}.`;
 const pages = [
-  ["tell-tail/index.html", "tell-tail/", "Tell-Tail — tail -f for agents", "You tail your logs. Now tail your agents. See AI tool calls, timing and failures alongside your app logs in your terminal or browser."],
   ["index.html", "", "Know what happened. See why.", product.description],
   [
     "console/index.html",
@@ -76,16 +71,8 @@ const manifest = readFileSync(
   "utf8",
 ).split("---\n")[1];
 const assetVersion = path => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12);
-const tellTailSocialUrl = "/assets/tell-tail/monitor-social.png?v=" + assetVersion(new URL("design/assets/tell-tail/monitor-social.png", root));
 const styleVersion = assetVersion(new URL("site/style.css", base));
 const values = {
-  tellTailExample: tellTailExample(preview, tellTail.version),
-  tellTailInstaller: tellTail.websiteUrl + "/install.sh",
-  tellTailHome,
-  tellTailDocsUrl: tellTailHome + (preview ? "docs/next/" : "docs/"),
-  tellTailVersion: e(tellTail.version),
-  tellTailRelease: e(tellTail.releaseRef),
-  tellTailRepositoryUrl: tellTail.repositoryUrl,
   docsUrl,
   installUrl: docsOrigin + product.installPath,
   quickstartUrl: docsOrigin + product.quickstartPath,
@@ -112,28 +99,6 @@ for (const [name, asset] of [
 }
 for (const name of ["style.css", "site.js"])
   cpSync(new URL(`site/${name}`, base), new URL(`assets/${name}`, out));
-// The landing build owns these assets; the docs build owns dist/docs independently.
-const tellTailAssets = new URL("assets/", tellTailOut);
-rmSync(tellTailAssets, { recursive: true, force: true });
-mkdirSync(tellTailAssets, { recursive: true });
-for (const name of ["style.css", "site.js", "tokens.css", "mark.svg", "tell-tail"])
-  cpSync(new URL("assets/" + name, out), new URL(name, tellTailAssets), { recursive: true });
-cpSync(new URL("site/tell-tail/frames/", base), new URL("tell-tail/frames/", tellTailAssets), { recursive: true });
-function tellTailAsset(name, sources) {
-  const dest = new URL("tell-tail/" + name, tellTailAssets);
-  const content = sources.map(file => readFileSync(new URL("site/tell-tail/" + file, base), "utf8")).join("\n");
-  if (name.endsWith(".js") && gzipSync(content).length > 50 * 1024)
-    throw new Error("Tell-Tail JavaScript exceeds the 50 KiB gzip budget");
-  writeFileSync(dest, content);
-  return "/assets/tell-tail/" + name + "?v=" + assetVersion(dest);
-}
-const tellTailStyleUrl = tellTailAsset("home.css", ["style.css", "sample.css"]);
-const tellTailScriptUrl = tellTailAsset("home.js", ["home.js", "sample.js"]);
-cpSync(new URL("site/tell-tail/privacy.html", base), new URL("privacy.html", tellTailOut));
-const installer = readFileSync(new URL("workers/tell-tail/install.sh", root), "utf8")
-  .replace("{{tellTailVersion}}", tellTail.version)
-  .replace("{{tellTailReleaseUrl}}", `${tellTail.repositoryUrl}/releases/download/${tellTail.releaseRef}`);
-writeFileSync(new URL("install.sh", tellTailOut), installer);
 const scriptBytes = gzipSync(
   readFileSync(new URL("assets/site.js", out)),
 ).length;
@@ -142,19 +107,16 @@ if (scriptBytes > 50 * 1024)
     `Website JavaScript exceeds the 50 KiB gzip budget: ${scriptBytes} bytes`,
   );
 for (const [filename, path, title, description] of pages) {
-  const isTellTail = path === "tell-tail/";
-  const pageDocsUrl = isTellTail ? (preview ? "/docs/next/" : "/docs/") : docsUrl;
-  const pageValues = isTellTail ? { ...values, tellTailDocsUrl: pageDocsUrl } : values;
   const content = readFileSync(new URL(`site/${filename}`, base), "utf8").replace(
     /\{\{(\w+)\}\}/g,
     (_, key) => {
-      if (!(key in pageValues)) throw new Error(`Unknown template value ${key}`);
-      return pageValues[key];
+      if (!(key in values)) throw new Error(`Unknown template value ${key}`);
+      return values[key];
     },
   );
-  const canonical = isTellTail ? tellTail.websiteUrl + "/" : websiteUrl + "/" + path;
-  const pageTitle = isTellTail ? e(title) : e(title) + " — Ding";
-  const icon = isTellTail ? "/assets/tell-tail/logo.svg" : "/assets/mark.svg";
+  const canonical = websiteUrl + "/" + path;
+  const pageTitle = e(title) + " — Ding";
+  const icon = "/assets/mark.svg";
   const repositoryUrl = product.repositoryUrl;
   const accountActions = `<a class="text-link" href="${cloudAuthUrl}">Sign in</a><a class="button primary" href="${cloudAuthUrl}">Create account</a>`;
   const footerLinks = `<a href="${cloudUrl}">Ding Cloud</a><a href="${cloudAuthUrl}">Sign in</a><a href="${cloudAuthUrl}">Create account</a><a href="${docsUrl}">Documentation</a><a href="${product.repositoryUrl}">GitHub</a><a href="${product.repositoryUrl}/blob/main/LICENSE">Apache-2.0</a>`;
@@ -166,7 +128,7 @@ for (const [filename, path, title, description] of pages) {
     [cloudUrl, "Cloud"],
     ["/console/", "Local Console"],
     ["/examples/", "Examples"],
-    [pageDocsUrl, "Docs"],
+    [docsUrl, "Docs"],
     [repositoryUrl, "GitHub"],
   ];
   const nav = navLinks.map(
@@ -174,18 +136,18 @@ for (const [filename, path, title, description] of pages) {
         `<a href="${e(href)}"${href === "/" + path ? ' aria-current="page"' : ""}>${label}</a>`,
     )
     .join("");
-  const body = isTellTail ? content : `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${headerBrand}<nav aria-label="Main navigation">${nav}</nav><div class="account-actions">${accountActions}</div><button class="theme-toggle" type="button" hidden aria-label="Change color theme">Theme: system</button></header><main id="main">${content}</main><footer>${footerBrand}<p>${footerCredit}</p><div>${footerLinks}</div></footer>`;
-  const stylesheet = isTellTail ? tellTailStyleUrl : `/assets/style.css?v=${styleVersion}`;
-  const script = isTellTail ? tellTailScriptUrl : "/assets/site.js";
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${isTellTail ? "light" : "light dark"}"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${isTellTail ? tellTail.websiteUrl + tellTailSocialUrl : websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="${isTellTail ? "You tail your logs. Now tail your agents. Tell-Tail is tail -f for agents. Eight synthetic Codex calls, one failure, two app logs and an MCP server." : "Ding. Know what happened. See why."}"><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
-  const dest = isTellTail ? new URL("index.html", tellTailOut) : new URL(filename, out);
+  const body = `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${headerBrand}<nav aria-label="Main navigation">${nav}</nav><div class="account-actions">${accountActions}</div><button class="theme-toggle" type="button" hidden aria-label="Change color theme">Theme: system</button></header><main id="main">${content}</main><footer>${footerBrand}<p>${footerCredit}</p><div>${footerLinks}</div></footer>`;
+  const stylesheet = `/assets/style.css?v=${styleVersion}`;
+  const script = "/assets/site.js";
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${pageTitle}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${websiteUrl + "/assets/social.png"}"><meta property="og:image:alt" content="Ding. Know what happened. See why."><meta name="twitter:card" content="summary_large_image">${preview || path === "404.html" || path === "console/" ? '<meta name="robots" content="noindex,follow">' : ""}<link rel="icon" href="${icon}" type="image/svg+xml"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="${stylesheet}"><script src="${script}" defer></script></head><body>${body}</body></html>`;
+  const dest = new URL(filename, out);
   mkdirSync(new URL("./", dest), { recursive: true });
   writeFileSync(dest, html);
 }
 writeFileSync(
   new URL("sitemap.xml", out),
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages
-    .filter((p) => !["404.html", "console/", "tell-tail/"].includes(p[1]))
+    .filter((p) => !["404.html", "console/"].includes(p[1]))
     .map((p) => `<url><loc>${websiteUrl}/${p[1]}</loc></url>`)
     .join("")}</urlset>`,
 );
@@ -203,17 +165,9 @@ writeFileSync(
 writeFileSync(
   new URL("build-info.json", out),
   JSON.stringify(
-    { source, runtime: product.runtime, console: product.console, tellTail, preview },
+    { source, runtime: product.runtime, console: product.console, preview },
     null,
     2,
   ) + "\n",
 );
-writeFileSync(new URL("sitemap.xml", tellTailOut),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${tellTailHome}</loc></url><url><loc>${tellTailHome}privacy</loc></url></urlset>\n`);
-writeFileSync(new URL("robots.txt", tellTailOut),
-  `User-agent: *\nAllow: /\nDisallow: /docs/next/\nSitemap: ${tellTailHome}sitemap.xml\nSitemap: ${tellTailHome}docs/sitemap.xml\n`);
-writeFileSync(new URL("_headers", tellTailOut),
-  `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/\n  Content-Security-Policy: ${landingCsp}\n/assets/*\n  Cache-Control: public, max-age=3600\n/install.sh\n  Content-Type: text/plain; charset=utf-8\n/docs/next/*\n  X-Robots-Tag: noindex, follow\n`);
-writeFileSync(new URL("404.html", tellTailOut),
-  '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found · Tell-Tail</title><h1>Page not found</h1><p><a href="/">Tell-Tail home</a> · <a href="/docs/">Documentation</a></p></html>');
 console.log(`Built website → ${fileURLToPath(out)}`);
