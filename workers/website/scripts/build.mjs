@@ -163,7 +163,6 @@ for (const [filename, path, title, description] of pages) {
   const footerCredit = 'Persistent watches. Durable alerts.';
   const navLinks = [
     ["/", "Ding"],
-    [tellTailHome, "Tell-Tail"],
     [cloudUrl, "Cloud"],
     ["/console/", "Local Console"],
     ["/examples/", "Examples"],

@@ -95,21 +95,6 @@ test("the light homepage uses fingerprinted assets", () => {
   }
 });
 
-test("the homepage features Tell-Tail before the detailed Ding sections", () => {
-  const home = readFileSync(new URL("index.html", dist), "utf8");
-  const feature = home.indexOf('class="tell-tail-feature"');
-  assert.ok(home.includes("Tell-Tail by Matt Abrams"));
-  assert.ok(feature > 0 && feature < home.indexOf('id="cloud"'));
-  assert.ok(home.includes(`href="${homeUrl}">Explore Tell-Tail`));
-  const promo = home.slice(feature, home.indexOf("</section>", feature));
-  assert.ok(promo.includes("You tail your logs. <em>Now tail your agents.</em>"));
-  assert.ok(promo.includes('<p class="tagline"><code>tail -f</code> for agents.</p>'));
-  assert.ok(promo.includes('<pre aria-label="Choose or resume project sources in Tell-Tail"><code>tell-tail .</code>'));
-  assert.ok(promo.includes(`href="${homeUrl}#install"`));
-  assert.ok(promo.includes(`href="${homeUrl}${guideRoot.slice(1)}sources/"`));
-  assert.doesNotMatch(promo, /--output web|--open/);
-});
-
 test("former landing page and docs URLs keep their destinations and query parameters", async () => {
   const website = (await import("../src/worker.js")).default;
   const guides = (await import("../../docs/src/worker.js")).default;

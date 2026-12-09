@@ -8,7 +8,6 @@
     {% else %}<a href="/docs/next/">Unreleased preview</a>{% endif %}
     <a href="/">Tell-Tail home ↗</a>
     {% else %}
-    <a href="https://tell-tail.dev/docs/">Tell-Tail docs</a>
     {% if config.extra.docs_channel != 'current' %}<a href="{{ config.extra.public_docs_url }}">Current docs</a>{% endif %}
     {% if config.extra.docs_channel != 'preview' %}<a href="{{ config.extra.public_docs_url }}preview/">Unreleased preview</a>{% endif %}
     {% if config.extra.docs_channel != 'legacy' %}<a href="{{ config.extra.public_docs_url }}legacy/v0.14.0/">Legacy v0.14.0</a>{% endif %}
