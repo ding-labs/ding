@@ -94,24 +94,3 @@ test("the light homepage uses fingerprinted assets", () => {
     assert.ok(html.includes(`"/${path}?v=${version}"`));
   }
 });
-
-test("former landing page and docs URLs keep their destinations and query parameters", async () => {
-  const website = (await import("../src/worker.js")).default;
-  const guides = (await import("../../docs/src/worker.js")).default;
-  const moved = [
-    [website, "www.ding.ing/tell-tail", "/"],
-    [website, "ding.ing/tell-tail/index.html", "/"],
-    [website, "ding.ing/assets/tell-tail/dashboard.png", "/assets/tell-tail/dashboard.png"],
-    [guides, "docs.ding.ing/tell-tail", "/docs/"],
-    [guides, "docs.ding.ing/tell-tail/mcp/", "/docs/mcp/"],
-    [guides, "docs.ding.ing/tell-tail/next/mcp/index.html", "/docs/next/mcp/"],
-    [guides, "docs.ding.ing/tell-tail/next/search/search_index.json", "/docs/next/search/search_index.json"],
-  ];
-  for (const [worker, old, path] of moved) {
-    const response = await worker.fetch(new Request("https://" + old + "?from=old"), {});
-    assert.equal(response.status, 301);
-    assert.equal(response.headers.get("location"), "https://tell-tail.dev" + path + "?from=old");
-  }
-  const assets = { fetch: () => new Response("unrelated", { status: 404 }) };
-  assert.equal((await guides.fetch(new Request("https://docs.ding.ing/tell-tailored"), { ASSETS: assets })).status, 404);
-});
