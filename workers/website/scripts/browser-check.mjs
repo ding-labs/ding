@@ -5,7 +5,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createServer } from "node:net";
 import assert from "node:assert/strict";
-import { checkTellTailGuides } from "./tell-tail-guides.mjs";
 import { assertSharedDesign } from "../../../design/check-browser.mjs";
 import { loadProduct } from "../../../scripts/web/product.mjs";
 const root = new URL("../../../", import.meta.url);
@@ -64,7 +63,6 @@ const report = { pages: [], errors: [], checks: [], performance: [] };
 try {
   const website = await serve("website", process.env.SITE_URL);
   const docs = await serve("docs", process.env.DOCS_URL);
-  const tellTail = await serve("tell-tail", process.env.TELL_TAIL_URL);
   browser = await chromium.launch({
     headless: true,
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
@@ -73,15 +71,9 @@ try {
   });
   const routes = [
     ["home", website + "/"],
-    ["tell-tail", tellTail + "/"],
     ["console", website + "/console/"],
     ["examples", website + "/examples/"],
     ["docs", docs + "/"],
-    ["tell-tail-docs", tellTail + "/docs/"],
-    ["tell-tail-dashboard-docs", tellTail + "/docs/dashboard/"],
-    ["tell-tail-preview-docs", tellTail + "/docs/next/"],
-    ["tell-tail-mcp-docs", tellTail + "/docs/mcp/"],
-    ["tell-tail-preview-mcp-docs", tellTail + "/docs/next/mcp/"],
     ["quickstart", docs + product.quickstartPath],
     ["reference", docs + "/reference/manifest/"],
     ["console-help", docs + "/console/"],
@@ -102,14 +94,6 @@ try {
         );
         const response = await page.goto(url, { waitUntil: "networkidle" });
         assert.equal(response.status(), 200);
-        if (name === "tell-tail") {
-          const heading = page.locator("h1");
-          assert.equal(await heading.textContent(), "You tail your logs. Now tail your agents.");
-          assert.equal(await page.locator(".headline .tagline").textContent(), "tail -f for agents.");
-          const firstFrame = page.locator(".frame img");
-          assert.equal(await firstFrame.evaluate(img => img.naturalWidth), 906);
-          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
-        }
         if (url.startsWith(website)) {
           const account = page.locator(".account-actions").getByRole("link", { name: "Create account", exact: true });
           assert.ok(await account.isVisible(), `${name}/${theme}/${width}: account entry is visible`);
@@ -122,7 +106,7 @@ try {
         }
         await assertSharedDesign(
           page,
-          name.startsWith("tell-tail") ? (name === "tell-tail" ? "tell-tail" : "tell-tail-docs") : url.startsWith(docs) ? "docs" : "website",
+          url.startsWith(docs) ? "docs" : "website",
         );
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth + 1,
@@ -152,8 +136,6 @@ try {
       }
       await context.close();
     }
-  await checkTellTail(browser, tellTail);
-  await checkTellTailGuides(browser, tellTail);
   // A repeatable cold mobile profile; record the origin to distinguish local and hosted runs.
   for (const [name, url] of routes.filter(([name]) =>
     ["home", "quickstart"].includes(name),
@@ -286,7 +268,7 @@ try {
       .isVisible(),
   );
   await noJS.close();
-  for (const base of [website, docs, tellTail]) {
+  for (const base of [website, docs]) {
     assert.equal((await fetch(base + "/missing-page")).status, 404);
     assert.equal((await fetch(base + "/missing-asset.js")).status, 404);
   }
@@ -337,7 +319,6 @@ try {
     "trailing slash",
     "legacy redirect",
     "docs search",
-    "Tell-Tail quickstart, guide navigation, screenshot, sample download and search",
     "docs manual theme overrides system preference and persists",
   ];
   await writeFile(
@@ -361,52 +342,4 @@ try {
         : process.kill(-child.pid, "SIGTERM");
     } catch {}
   }
-}
-
-async function checkTellTail(browser, origin) {
-  const page = await browser.newPage({ reducedMotion: "reduce" });
-  await page.goto(origin + "/#use-in-codex");
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText: async text => { window.copied = text; } },
-    });
-  });
-  await page.locator("#copy-catalog").click();
-  assert.equal(await page.evaluate(() => window.copied), "zuchka/tell-tail-plugins");
-  await page.locator(".actions a[href='#install']").click();
-  await page.locator(".copy").click();
-  assert.equal(await page.evaluate(() => window.copied), await page.locator("#install code").textContent());
-  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
-  await page.locator(".copy").click();
-  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator("#install code").textContent());
-  const selectedView = page.locator('.views [aria-pressed="true"]');
-  const selectedMode = page.locator('.moments [aria-pressed="true"]');
-  const checkFrame = async (view, mode) => {
-    assert.equal(await selectedView.getAttribute("data-view"), view);
-    assert.equal(await selectedMode.getAttribute("data-mode"), mode);
-    const caption = page.locator('.captions [aria-hidden="false"]');
-    assert.match(await caption.innerText(), mode === "watch" ? /Eight calls/ : /exited with code 1/);
-    const img = page.locator(".frame img");
-    await img.evaluate(el => el.decode());
-    const source = `/assets/tell-tail/frames/${view}-${mode}.png`;
-    assert.equal(await img.getAttribute("src"), source);
-    assert.equal(await page.locator(".frame").getAttribute("href"), source);
-  };
-  await checkFrame("terminal", "watch");
-  await selectedMode.press("ArrowRight");
-  await checkFrame("terminal", "inspect");
-  await selectedView.press("End");
-  await checkFrame("browser", "inspect");
-  await selectedMode.press("Home");
-  await checkFrame("browser", "watch");
-  await page.reload();
-  await checkFrame("browser", "watch");
-  await page.setViewportSize({ width: 360, height: 812 });
-  await page.locator(".moments").getByRole("button", { name: "Inspect" }).click();
-  await checkFrame("browser", "inspect");
-  await selectedView.press("ArrowLeft");
-  await checkFrame("terminal", "inspect");
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.close();
 }

@@ -7,7 +7,7 @@ import json
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
-ORIGINS={'ding.ing':ROOT/'workers/website/dist','docs.ding.ing':ROOT/'workers/docs/site','tell-tail.dev':ROOT/'workers/tell-tail/dist'}
+ORIGINS={'ding.ing':ROOT/'workers/website/dist','docs.ding.ing':ROOT/'workers/docs/site'}
 REDIRECTS=json.loads((ROOT/'content/redirects.json').read_text())
 class Page(HTMLParser):
     def __init__(self,path):
