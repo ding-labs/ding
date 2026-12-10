@@ -15,6 +15,7 @@
     "dev:worker": "npm run dev --workspace=@ding-ing/worker",
     "dev:website": "npm run dev --workspace=@ding-ing/website",
     "deploy:worker": "npm run deploy --workspace=@ding-ing/worker",
+    "deploy:website": "npm run deploy --workspace=@ding-ing/website",
     "deploy:website:preview": "npm run deploy:preview --workspace=@ding-ing/website",
     "types:worker": "npm run types --workspace=@ding-ing/worker",
     "types:website": "npm run types --workspace=@ding-ing/website",

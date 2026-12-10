@@ -10,7 +10,7 @@
     "types": "wrangler types",
     "dev": "npm run sync:design && wrangler dev",
     "deploy:preview": "npm run sync:design && wrangler deploy --env preview",
-    "deploy": "npm run sync:design && wrangler deploy"
+    "deploy": "npm run sync:design && wrangler deploy --env=\"\""
   },
   "devDependencies": {
     "wrangler": "latest"

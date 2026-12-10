@@ -14,6 +14,7 @@ const files = [
   ["design/assets/bell-yellow.svg", "bell-yellow.svg"],
   ["design/assets/bell-red.svg", "bell-red.svg"],
   ["design/assets/social.svg", "social.svg"],
+  ["design/assets/social.png", "social.png"],
 ];
 
 for (const [srcRel, outName] of files) {
