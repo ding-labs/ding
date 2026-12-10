@@ -1,0 +1,114 @@
+name: "Ding Human Gate"
+description: "Pause a GitHub Actions workflow until a human approves, denies, or replies via ding.ing (iOS Web Push / Slack)."
+inputs:
+  title:
+    description: "Short headline for the approval gate"
+    required: true
+  body:
+    description: "Optional context summary"
+    required: false
+    default: ""
+  options:
+    description: "Comma-separated choices (2-4, default: Approve,Deny)"
+    required: false
+    default: "Approve,Deny"
+  timeout:
+    description: "Fail-closed timeout duration (e.g. 10m, 1h)"
+    required: false
+    default: "15m"
+  on-timeout:
+    description: "Behavior on timeout (deny | expire)"
+    required: false
+    default: "deny"
+  context-command:
+    description: "Optional shell command whose scrubbed output is attached as gate context"
+    required: false
+    default: ""
+  context-file:
+    description: "Optional file path whose scrubbed content is attached as gate context"
+    required: false
+    default: ""
+  idempotency-key:
+    description: "Optional idempotency key (defaults to run_id + run_attempt + job)"
+    required: false
+    default: ""
+  url:
+    description: "Ding edge endpoint URL"
+    required: false
+    default: ""
+outputs:
+  gate_id:
+    description: "Created Ding gate ID"
+    value: ${{ steps.gate.outputs.gate_id }}
+  status:
+    description: "Terminal status (resolved | timed_out | canceled)"
+    value: ${{ steps.gate.outputs.status }}
+  option:
+    description: "Selected option ID"
+    value: ${{ steps.gate.outputs.option }}
+  reply:
+    description: "Optional free-text human steering reply"
+    value: ${{ steps.gate.outputs.reply }}
+  decision_hash:
+    description: "Tamper-evident HMAC-SHA256 decision receipt"
+    value: ${{ steps.gate.outputs.decision_hash }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Ding gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_TITLE: ${{ inputs.title }}
+        INPUT_BODY: ${{ inputs.body }}
+        INPUT_OPTIONS: ${{ inputs.options }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_ON_TIMEOUT: ${{ inputs.on-timeout }}
+        INPUT_CONTEXT_COMMAND: ${{ inputs.context-command }}
+        INPUT_CONTEXT_FILE: ${{ inputs.context-file }}
+        INPUT_IDEMPOTENCY_KEY: ${{ inputs.idempotency-key }}
+        INPUT_URL: ${{ inputs.url }}
+      run: |
+        set +e
+        CLI_BIN="${GITHUB_ACTION_PATH}/../packages/cli/dist/bin.js"
+        if [ ! -f "$CLI_BIN" ]; then
+          npm --prefix "${GITHUB_ACTION_PATH}/.." ci --ignore-scripts
+          npm --prefix "${GITHUB_ACTION_PATH}/.." run build --workspace=@ding-ing/core
+          npm --prefix "${GITHUB_ACTION_PATH}/.." run build --workspace=@ding-ing/cli
+        fi
+
+        ARGS=(gate --options "$INPUT_OPTIONS" --timeout "$INPUT_TIMEOUT" --on-timeout "$INPUT_ON_TIMEOUT" --json)
+        [ -n "$INPUT_BODY" ] && ARGS+=(--body "$INPUT_BODY")
+        [ -n "$INPUT_CONTEXT_COMMAND" ] && ARGS+=(--context-command "$INPUT_CONTEXT_COMMAND")
+        [ -n "$INPUT_CONTEXT_FILE" ] && ARGS+=(--context-file "$INPUT_CONTEXT_FILE")
+        [ -n "$INPUT_URL" ] && ARGS+=(--url "$INPUT_URL")
+        TITLE_SALT="$(node -e 'const c=require("node:crypto"); console.log(c.createHash("sha256").update(process.env.INPUT_TITLE + "\0" + process.env.INPUT_OPTIONS).digest("hex").slice(0,12))')"
+        IDEM="${INPUT_IDEMPOTENCY_KEY:-gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}-${TITLE_SALT}}"
+        ARGS+=(--idempotency-key "$IDEM" -- "$INPUT_TITLE")
+
+        OUT_FILE="$(mktemp)"
+        node "$CLI_BIN" "${ARGS[@]}" > "$OUT_FILE"
+        RC=$?
+
+        node -e '
+          const fs = require("node:fs");
+          const outPath = process.env.GITHUB_OUTPUT;
+          const raw = fs.readFileSync(process.argv[1], "utf8").trim();
+          if (!raw || !outPath) process.exit(0);
+          try {
+            const g = JSON.parse(raw);
+            const lines = [
+              `gate_id=${g.id || ""}`,
+              `status=${g.status || ""}`,
+              `option=${(g.decision && g.decision.optionId) || ""}`,
+              `reply=${((g.decision && g.decision.reply) || "").replace(/\r?\n/g, " ")}`,
+              `decision_hash=${(g.decision && g.decision.decisionHash) || ""}`,
+            ];
+            fs.appendFileSync(outPath, lines.join("\n") + "\n");
+          } catch {}
+        ' "$OUT_FILE"
+
+        cat "$OUT_FILE"
+        rm -f "$OUT_FILE"
+        exit "$RC"

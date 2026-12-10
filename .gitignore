@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.tsbuildinfo
+.DS_Store
+.claude/
+coverage/

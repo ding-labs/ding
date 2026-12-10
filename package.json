@@ -1,0 +1,23 @@
+{
+  "name": "ding-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@ding-ing/core && npm run build --workspace=@ding-ing/cli && npm run build --workspace=@ding-ing/worker",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspace=@ding-ing/core && npm run test --workspace=@ding-ing/worker && npm run test --workspace=@ding-ing/cli",
+    "dev:worker": "npm run dev --workspace=@ding-ing/worker",
+    "deploy:worker": "npm run deploy --workspace=@ding-ing/worker",
+    "types:worker": "npm run types --workspace=@ding-ing/worker"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^4.0.0"
+  }
+}
