@@ -1,0 +1,26 @@
+{
+  "name": "@ding-ing/cli",
+  "version": "0.16.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ding": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ding-ing/core": "*",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "qrcode": "^1.5.4",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5"
+  }
+}

@@ -1,0 +1,38 @@
+name: Deploy Ding Edge (Self-Gated)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run types:worker
+      - run: npm run build
+      - run: npm run test
+
+      - name: Human approval gate via Ding
+        id: approve
+        uses: ./action
+        env:
+          DING_TOKEN: ${{ secrets.DING_TOKEN }}
+          DING_URL: ${{ vars.DING_URL }}
+        with:
+          title: "Deploy ding-edge (${{ github.sha }})"
+          body: "CI checks passed. Approve Cloudflare Workers production deploy?"
+          context-command: "git diff HEAD~1 --stat"
+          options: "Deploy,Abort"
+          timeout: "15m"
+
+      - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npm run deploy:worker
