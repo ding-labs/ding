@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ding 0.16.0 — Website Mockups</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ding-bg); color: var(--ding-text); font: 17px/1.65 var(--ding-font); -webkit-font-smoothing: antialiased; }
+    code { font-family: var(--ding-mono); font-size: 0.9em; background: var(--ding-subtle); padding: 2px 6px; border-radius: 4px; }
+    a { color: var(--ding-brand); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--ding-focus); outline-offset: 3px; }
+    .skip-link { position: fixed; top: -100px; left: 16px; background: var(--ding-surface); color: var(--ding-text); padding: 10px 14px; border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control); z-index: 50; }
+    .skip-link:focus { top: 16px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--ding-border); flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ding-text); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+    .mark-wrap { background: var(--ding-logo-surface); border: 1px solid var(--ding-border); border-radius: 8px; padding: 4px; display: inline-flex; }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .theme-btn { background: var(--ding-surface); color: var(--ding-text); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control); padding: 8px 12px; font: 500 14px/1 var(--ding-font); cursor: pointer; }
+    .theme-btn:hover { background: var(--ding-subtle); }
+    main { padding: 48px 0 88px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1.2 var(--ding-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ding-violet); background: var(--ding-violet-soft); padding: 4px 10px; border-radius: 999px; margin: 0 0 16px; }
+    h1 { margin: 0 0 12px; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; }
+    .lede { max-width: 720px; color: var(--ding-muted); margin: 0 0 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+    .card { background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-panel); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .preview-box { background: var(--ding-violet-soft); border: 1px solid var(--ding-border); border-radius: var(--ding-radius); padding: 16px; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill { font: 600 12px/1 var(--ding-mono); padding: 4px 8px; border-radius: 999px; }
+    .pill.green { background: var(--ding-success-soft); color: var(--ding-success); }
+    .pill.amber { background: var(--ding-attention-soft); color: var(--ding-attention); }
+    .pill.red { background: var(--ding-incident-soft); color: var(--ding-incident); }
+    .pill.violet { background: var(--ding-surface); color: var(--ding-violet); border: 1px solid var(--ding-border); }
+    .mini-term { background: #171c19; color: #f0f1e9; border-radius: 6px; padding: 10px 12px; font: 12px/1.5 var(--ding-mono); }
+    .mini-term .k { color: #c2addf; }
+    .mini-term .v { color: #7ee787; }
+    .mini-term .n { color: #ebbc74; }
+    h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .desc { margin: 0; color: var(--ding-muted); font-size: 16px; flex: 1; }
+    .meta { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ding-muted); }
+    .actions { display: flex; gap: 12px; align-items: center; padding-top: 8px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--ding-action); color: var(--ding-on-brand); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: var(--ding-radius-control); }
+    .btn-primary:hover { background: var(--ding-action-hover); }
+    .bell-trio { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 16px 0; }
+    .bell-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 600 12px/1 var(--ding-mono); color: var(--ding-text); }
+    .tokens-strip { margin-top: 40px; padding: 20px 24px; background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-panel); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--ding-muted); }
+    .swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .sw { display: inline-flex; align-items: center; gap: 6px; font: 12px/1 var(--ding-mono); padding: 4px 8px; border-radius: 6px; background: var(--ding-subtle); color: var(--ding-text); }
+    .sw i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--ding-border); display: inline-block; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to mockups</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <span class="mark-wrap"><img src="/assets/mark.svg" width="30" height="30" alt="" /></span>
+        <span>Ding<span style="color:var(--ding-brand)">.</span> <span style="font-weight:400;color:var(--ding-muted);font-size:15px">0.16.0 website mockups</span></span>
+      </a>
+      <div class="controls">
+        <a href="https://github.com/ding-labs/ding" style="font-size:14px">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Theme: system</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">design/DESIGN.md · tokens.css · official bell artwork</p>
+      <h1>Three directions for the new ding.ing</h1>
+      <p class="lede">
+        Every mockup follows <code>design/DESIGN.md</code> verbatim—warm ivory light canvas, graphite dark canvas,
+        original Ding green (<code>#7EE787</code> with <code>#17251C</code> button ink), soft violet surrounds, system fonts,
+        and the official <code>mark.svg</code> / yellow / red fire-alarm bells—refocused around Ding 0.16.0's fail-closed
+        Human-in-the-Loop gates for MCP agents, CLI workflows, and GitHub Actions.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="preview-box">
+            <div class="mini-row">
+              <span class="pill violet">Direction A</span>
+              <span class="pill amber">Pending gate</span>
+            </div>
+            <div style="background:var(--ding-surface);border:1px solid var(--ding-border);border-radius:8px;padding:12px;">
+              <div style="font-weight:600;font-size:14px;margin-bottom:6px;">Apply prod migration?</div>
+              <div style="display:flex;gap:8px;">
+                <span style="background:#7ee787;color:#17251c;padding:4px 10px;border-radius:5px;font-size:12px;font-weight:600;">Ship</span>
+                <span style="background:var(--ding-incident-soft);color:var(--ding-incident);padding:4px 10px;border-radius:5px;font-size:12px;font-weight:600;">Abort</span>
+              </div>
+            </div>
+          </div>
+          <h2>A. Editorial Evidence</h2>
+          <p class="desc">
+            Direct evolution of Ding's signature warm editorial layout. Large pine-accented display type, soft-violet
+            hero surround with a live interactive Gate Card, 4-step chain, and tabbed MCP / CLI / CI snippets.
+          </p>
+          <ul class="meta">
+            <li>• Best if you want continuity with the current ding.ing brand feel</li>
+            <li>• Interactive hero gate card + live exit code &amp; HMAC receipt</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="/mockups/editorial.html">Open Direction A →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview-box">
+            <div class="mini-row">
+              <span class="pill violet">Direction B</span>
+              <span class="pill green">Live WS · 78 ms</span>
+            </div>
+            <div class="mini-term">
+              $ ding gate "Deploy 0.16.0?" --diff<br />
+              <span class="k">status</span>: <span class="n">waiting</span> (timeout <span class="n">15m</span>)<br />
+              <span class="v">→ Tap on iPhone or Slack to unblock</span>
+            </div>
+          </div>
+          <h2>B. Terminal-to-Pocket Workbench</h2>
+          <p class="desc">
+            Developer-first split hero connecting a live scrubbed terminal diff directly to a switchable iPhone PWA
+            Decision Card and Slack Block Kit card. Tap on either channel and watch the terminal exit in real time.
+          </p>
+          <ul class="meta">
+            <li>• Best for instant developer "aha" moment above the fold</li>
+            <li>• Lets visitors test both iOS Web Push &amp; Slack Block Kit flows</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="/mockups/workbench.html">Open Direction B →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview-box">
+            <div class="mini-row">
+              <span class="pill violet">Direction C</span>
+              <span class="pill green">Single-column</span>
+            </div>
+            <div class="bell-trio">
+              <div class="bell-chip"><span class="mark-wrap"><img src="/assets/mark.svg" width="32" height="32" alt="" /></span><span>0 Approve</span></div>
+              <div class="bell-chip"><span class="mark-wrap"><img src="/assets/bell-yellow.svg" width="32" height="32" alt="" /></span><span>Pending</span></div>
+              <div class="bell-chip"><span class="mark-wrap"><img src="/assets/bell-red.svg" width="32" height="32" alt="" /></span><span>124 Timeout</span></div>
+            </div>
+          </div>
+          <h2>C. Bell Manifesto</h2>
+          <p class="desc">
+            Ultra-clean 760 px single-column technical monograph anchored by the three semantic fire-alarm bells,
+            an interactive scenario switcher, and a crisp exit-code &amp; security contract.
+          </p>
+          <ul class="meta">
+            <li>• Best for high-trust systems/Unix craft &amp; zero marketing fluff</li>
+            <li>• Showcases the full green/yellow/red official bell language</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="/mockups/manifesto.html">Open Direction C →</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="tokens-strip" aria-label="Shared design system tokens">
+        <span>Shared across all 3 mockups via <code>design/tokens.css</code>:</span>
+        <div class="swatches">
+          <span class="sw"><i style="background:#7ee787"></i>#7EE787</span>
+          <span class="sw"><i style="background:#f7f6f2"></i>#F7F6F2</span>
+          <span class="sw"><i style="background:#171c19"></i>#171C19</span>
+          <span class="sw"><i style="background:#ece5f3"></i>#ECE5F3</span>
+          <span class="sw"><i style="background:#246239"></i>#246239</span>
+          <span class="sw"><i style="background:#e7e37e"></i>#E7E37E</span>
+          <span class="sw"><i style="background:#e77e7e"></i>#E77E7E</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const modes = ["system", "light", "dark"];
+    const btn = document.getElementById("theme-toggle");
+    function applyTheme(mode) {
+      if (mode === "system") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", mode);
+      btn.textContent = "Theme: " + mode;
+      try { localStorage.setItem("ding_theme", mode); } catch {}
+    }
+    const saved = (() => { try { return localStorage.getItem("ding_theme"); } catch { return null; } })();
+    applyTheme(modes.includes(saved) ? saved : "system");
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "system";
+      applyTheme(modes[(modes.indexOf(cur) + 1) % modes.length]);
+    });
+  </script>
+</body>
+</html>

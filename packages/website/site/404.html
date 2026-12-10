@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Not found — Ding</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ding-bg); color: var(--ding-text); font: 17px/1.65 var(--ding-font); min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .card { max-width: 480px; background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-panel); padding: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ding-text); font-weight: 600; margin-bottom: 16px; }
+    .mark-wrap { background: var(--ding-logo-surface); border: 1px solid var(--ding-border); border-radius: 8px; padding: 4px; display: inline-flex; }
+    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+    p { margin: 0 0 20px; color: var(--ding-muted); }
+    a.button { display: inline-block; background: var(--ding-action); color: var(--ding-on-brand); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: var(--ding-radius-control); }
+    a.button:hover { background: var(--ding-action-hover); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="/">
+      <span class="mark-wrap"><img src="/assets/bell-red.svg" width="28" height="28" alt="" /></span>
+      <span>Ding</span>
+    </a>
+    <h1>Page not found (404)</h1>
+    <p>That route does not exist on ding.ing. Return to the Ding website or open your edge inbox.</p>
+    <a class="button" href="/">Back to Ding</a>
+  </main>
+</body>
+</html>

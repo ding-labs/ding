@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ding 0.16.0 — Bell Manifesto (Mockup C)</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ding-bg); color: var(--ding-text); font: 17px/1.7 var(--ding-font); -webkit-font-smoothing: antialiased; }
+    code, pre { font-family: var(--ding-mono); }
+    a { color: var(--ding-brand); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--ding-focus); outline-offset: 3px; }
+    .skip-link { position: fixed; top: -100px; left: 16px; background: var(--ding-surface); color: var(--ding-text); padding: 10px 14px; border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control); z-index: 40; }
+    .skip-link:focus { top: 16px; }
+    .col { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--ding-border); flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ding-text); font-weight: 600; font-size: 18px; }
+    .mark-wrap { background: var(--ding-logo-surface); border: 1px solid var(--ding-border); border-radius: 8px; padding: 4px; display: inline-flex; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ding-text); font-size: 14px; padding: 6px 10px; border-radius: var(--ding-radius-control); }
+    nav a[aria-current="page"], nav a:hover { background: var(--ding-subtle); }
+    .theme-btn { background: var(--ding-surface); color: var(--ding-text); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control); padding: 7px 12px; font: 500 13px/1 var(--ding-font); cursor: pointer; }
+
+    main { padding: 56px 0 88px; }
+    .version { font: 600 13px/1 var(--ding-mono); color: var(--ding-violet); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+    h1 { margin: 0 0 20px; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; }
+    h1 em { font-style: normal; color: var(--ding-brand); }
+    .lede { font-size: 19px; color: var(--ding-muted); margin: 0 0 32px; }
+
+    /* Three official bells semantic strip */
+    .bell-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 32px 0 40px; }
+    .bell-card { background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .bell-card .top { display: flex; align-items: center; gap: 10px; }
+    .bell-card .label { font: 600 13px/1 var(--ding-mono); padding: 4px 8px; border-radius: 999px; }
+    .bell-card .label.green { background: var(--ding-success-soft); color: var(--ding-success); }
+    .bell-card .label.amber { background: var(--ding-attention-soft); color: var(--ding-attention); }
+    .bell-card .label.red { background: var(--ding-incident-soft); color: var(--ding-incident); }
+    .bell-card p { margin: 0; font-size: 14px; color: var(--ding-muted); line-height: 1.5; }
+
+    h2 { margin: 48px 0 14px; font-size: 24px; letter-spacing: -0.025em; padding-top: 24px; border-top: 1px solid var(--ding-border); }
+    p { margin: 0 0 18px; }
+
+    .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sc-btn { background: var(--ding-surface); color: var(--ding-text); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-control); padding: 7px 12px; font: 600 13px/1 var(--ding-mono); cursor: pointer; }
+    .sc-btn[aria-pressed="true"] { background: var(--ding-subtle); border-color: var(--ding-brand); }
+    pre { margin: 0 0 24px; padding: 18px; background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius); font-size: 13.5px; line-height: 1.6; overflow-x: auto; }
+    pre .c { color: var(--ding-code-comment); }
+    pre .k { color: var(--ding-code-key); }
+    pre .v { color: var(--ding-code-value); }
+    pre .n { color: var(--ding-code-number); }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius); overflow: hidden; font-size: 15px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--ding-border); }
+    tr:last-child td { border-bottom: none; }
+    th { font: 600 13px/1 var(--ding-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ding-muted); background: var(--ding-subtle); }
+    td code { background: var(--ding-subtle); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+    .callout { background: var(--ding-violet-soft); border: 1px solid var(--ding-border); border-radius: var(--ding-radius); padding: 20px; margin: 28px 0; }
+    .callout strong { color: var(--ding-violet); font: 600 13px/1 var(--ding-mono); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 8px; }
+    .callout p { margin: 0; font-size: 15px; }
+
+    .cta-box { margin-top: 40px; padding: 24px; background: var(--ding-surface); border: 1px solid var(--ding-border); border-radius: var(--ding-radius-panel); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: var(--ding-action); color: var(--ding-on-brand); text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: var(--ding-radius-control); }
+    .btn-primary:hover { background: var(--ding-action-hover); }
+
+    footer { padding: 28px 0 48px; border-top: 1px solid var(--ding-border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--ding-muted); }
+    @media (max-width: 680px) { .bell-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="col">
+    <header>
+      <a class="brand" href="/">
+        <span class="mark-wrap"><img src="/assets/mark.svg" width="26" height="26" alt="" /></span>
+        <span>Ding</span>
+      </a>
+      <nav aria-label="Mockup navigation">
+        <a href="/">All Mockups</a>
+        <a href="/mockups/editorial.html">A</a>
+        <a href="/mockups/workbench.html">B</a>
+        <a href="/mockups/manifesto.html" aria-current="page">C</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button">Theme: system</button>
+    </header>
+
+    <main id="main">
+      <p class="version">Ding 0.16.0 · Apache-2.0</p>
+      <h1>A bell, a gate, and an <em>exit code.</em></h1>
+      <p class="lede">
+        Autonomous coding agents and CI/CD pipelines don't need another dashboard. They need one fail-closed
+        checkpoint that scrubs secrets locally, pings your iPhone or Slack, and resumes the instant you tap.
+      </p>
+
+      <div class="bell-grid" aria-label="Semantic status language">
+        <div class="bell-card">
+          <div class="top">
+            <span class="mark-wrap"><img src="/assets/mark.svg" width="32" height="32" alt="" /></span>
+            <span class="label green">Approved · exit 0</span>
+          </div>
+          <p>Human tapped Approve or shipped a reply. Signed HMAC-SHA256 receipt returned over WebSocket.</p>
+        </div>
+        <div class="bell-card">
+          <div class="top">
+            <span class="mark-wrap"><img src="/assets/bell-yellow.svg" width="32" height="32" alt="" /></span>
+            <span class="label amber">Pending · alarm armed</span>
+          </div>
+          <p>Caller blocks over a Hibernatable WebSocket while the gate DO sleeps until a tap or exact deadline.</p>
+        </div>
+        <div class="bell-card">
+          <div class="top">
+            <span class="mark-wrap"><img src="/assets/bell-red.svg" width="32" height="32" alt="" /></span>
+            <span class="label red">Denied / 124 timeout</span>
+          </div>
+          <p>Explicit denial (<code>exit 10</code>) or missed deadline (<code>exit 124</code>) fails closed and updates Slack in place.</p>
+        </div>
+      </div>
+
+      <h2>One protocol, four callers</h2>
+      <p>Switch callers below—each hits the exact same <code>/v1/notify</code> and <code>/v1/gates</code> Durable Object endpoints.</p>
+
+      <div class="scenario-bar" role="group" aria-label="Caller examples">
+        <button class="sc-btn" aria-pressed="true" data-sc="mcp" type="button">Antigravity / Codex MCP</button>
+        <button class="sc-btn" aria-pressed="false" data-sc="cli" type="button">CLI (--diff)</button>
+        <button class="sc-btn" aria-pressed="false" data-sc="ci" type="button">GitHub Actions</button>
+        <button class="sc-btn" aria-pressed="false" data-sc="curl" type="button">Raw curl (?wait=true)</button>
+      </div>
+
+      <pre id="sc-code"><span class="c">// Agent invokes ding_gate over stdio MCP; 15s progress keepalives prevent host timeout</span>
+{
+  <span class="k">"tool"</span>: <span class="v">"ding_gate"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"title"</span>: <span class="v">"Drop legacy sessions table?"</span>,
+    <span class="k">"options"</span>: <span class="v">"Approve,Deny"</span>,
+    <span class="k">"timeout_seconds"</span>: <span class="n">300</span>
+  }
+}</pre>
+
+      <h2>Deterministic exit codes</h2>
+      <table>
+        <thead>
+          <tr><th>Exit</th><th>Status</th><th>Guarantee</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>0</code></td><td>Approved / Notified</td><td>Primary approval selected or notification accepted.</td></tr>
+          <tr><td><code>10</code></td><td>Denied</td><td>Human selected Deny / Abort; pipeline halts cleanly.</td></tr>
+          <tr><td><code>11</code></td><td>Custom option</td><td>Custom choice + steering reply emitted on <code>stdout</code>.</td></tr>
+          <tr><td><code>124</code></td><td>Timed out</td><td>Durable Object alarm expired; fail-closed by default.</td></tr>
+          <tr><td><code>130</code></td><td>Canceled</td><td><code>SIGINT</code>/<code>SIGTERM</code> cancels gate and clears Slack buttons.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Security boundary</strong>
+        <p>
+          Secrets are scrubbed locally before leaving your machine and defensively at the edge. Approval tokens live
+          in URL <code>#fragments</code> so link-preview bots never see diffs or mutate state. Every gate resolves
+          atomically once inside SQLite and emits a workspace-signed HMAC-SHA256 receipt.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="display:block;font-size:18px;margin-bottom:4px;">Start dogfooding Ding 0.16.0</strong>
+          <span style="font-size:15px;color:var(--ding-muted);">Clone, run <code>ding init</code>, add to your iPhone Home Screen, and pair Slack in two minutes.</span>
+        </div>
+        <a class="btn-primary" href="https://github.com/ding-labs/ding">View on GitHub →</a>
+      </div>
+    </main>
+
+    <footer>
+      <span>Ding 0.16.0 · Mockup C (Bell Manifesto)</span>
+      <a href="/">← Compare all 3 mockups</a>
+    </footer>
+  </div>
+
+  <script>
+    const modes = ["system", "light", "dark"];
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(m) {
+      if (m === "system") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", m);
+      themeBtn.textContent = "Theme: " + m;
+      try { localStorage.setItem("ding_theme", m); } catch {}
+    }
+    const saved = (() => { try { return localStorage.getItem("ding_theme"); } catch { return null; } })();
+    applyTheme(modes.includes(saved) ? saved : "system");
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "system";
+      applyTheme(modes[(modes.indexOf(cur) + 1) % modes.length]);
+    });
+
+    const snippets = {
+      mcp: `<span class="c">// Agent invokes ding_gate over stdio MCP; 15s progress keepalives prevent host timeout</span>
+{
+  <span class="k">"tool"</span>: <span class="v">"ding_gate"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"title"</span>: <span class="v">"Drop legacy sessions table?"</span>,
+    <span class="k">"options"</span>: <span class="v">"Approve,Deny"</span>,
+    <span class="k">"timeout_seconds"</span>: <span class="n">300</span>
+  }
+}`,
+      cli: `<span class="c"># Stream-bounded git diff + local secret scrub + fail-closed exit code</span>
+node packages/cli/dist/bin.js gate <span class="v">"Deploy 0.16.0?"</span> \\
+  --diff \\
+  --options <span class="v">Ship,Abort</span> \\
+  --timeout <span class="n">10m</span>`,
+      ci: `<span class="c"># Composite GitHub Action with title-salted idempotencyKey</span>
+- <span class="k">uses</span>: <span class="v">./action</span>
+  <span class="k">env</span>: { <span class="k">DING_TOKEN</span>: <span class="v">\${{ secrets.DING_TOKEN }}</span> }
+  <span class="k">with</span>:
+    <span class="k">title</span>: <span class="v">"Deploy production"</span>
+    <span class="k">context-command</span>: <span class="v">"git diff HEAD~1 --stat"</span>
+    <span class="k">timeout</span>: <span class="n">"15m"</span>`,
+      curl: `<span class="c"># Zero-install curl with 25s edge long-poll</span>
+curl -sS -X POST <span class="v">"https://ding-edge.zuchka.workers.dev/v1/gates?wait=true"</span> \\
+  -H <span class="v">"Authorization: Bearer $DING_TOKEN"</span> \\
+  -H <span class="v">"Content-Type: application/json"</span> \\
+  -d <span class="v">'{"title":"Ship hotfix?","timeoutSeconds":60}'</span>`
+    };
+    const out = document.getElementById("sc-code");
+    document.querySelectorAll(".sc-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".sc-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        out.innerHTML = snippets[b.dataset.sc];
+      });
+    });
+  </script>
+</body>
+</html>
