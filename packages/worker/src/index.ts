@@ -305,7 +305,7 @@ export default {
     try {
       // Health check
       if (method === "GET" && pathname === "/health") {
-        return json({ ok: true, service: "ding-edge", version: "1.0.0-alpha.2" });
+        return json({ ok: true, service: "ding-edge", version: "0.16.0" });
       }
 
       // PWA static assets

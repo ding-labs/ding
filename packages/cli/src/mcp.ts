@@ -17,7 +17,7 @@ export async function runMcpServer(opts?: { url?: string; token?: string; agent?
 
   const server = new McpServer({
     name: "ding",
-    version: "1.0.0-alpha.1",
+    version: "0.16.0",
   });
 
   server.registerTool(

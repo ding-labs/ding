@@ -1,6 +1,6 @@
 {
   "name": "@ding-ing/cli",
-  "version": "1.0.0-alpha.1",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "bin": {
