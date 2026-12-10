@@ -55,7 +55,7 @@ Add the stdio MCP server exposing `ding_notify` and `ding_gate` (with 15s `notif
   "mcpServers": {
     "ding": {
       "command": "npx",
-      "args": ["-y", "@ding-ing/cli", "mcp", "--agent", "antigravity"]
+      "args": ["-y", "ding-ing", "mcp", "--agent", "antigravity"]
     }
   }
 }

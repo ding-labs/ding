@@ -75,7 +75,7 @@ runs:
         if [ ! -f "$CLI_BIN" ]; then
           npm --prefix "${GITHUB_ACTION_PATH}/.." ci --ignore-scripts
           npm --prefix "${GITHUB_ACTION_PATH}/.." run build --workspace=@ding-ing/core
-          npm --prefix "${GITHUB_ACTION_PATH}/.." run build --workspace=@ding-ing/cli
+          npm --prefix "${GITHUB_ACTION_PATH}/.." run build --workspace=ding-ing
         fi
 
         ARGS=(gate --options "$INPUT_OPTIONS" --timeout "$INPUT_TIMEOUT" --on-timeout "$INPUT_ON_TIMEOUT" --json)

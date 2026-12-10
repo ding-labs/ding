@@ -1,4 +1,4 @@
-name: Publish npm Packages
+name: Publish ding-ing to npm
 
 on:
   push:
@@ -27,17 +27,16 @@ jobs:
           registry-url: "https://registry.npmjs.org"
           cache: npm
 
-      - name: Verify lockstep package versions
+      - name: Verify package name and tag version
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
-            const core = JSON.parse(fs.readFileSync("packages/core/package.json", "utf8"));
             const cli = JSON.parse(fs.readFileSync("packages/cli/package.json", "utf8"));
-            if (core.version !== cli.version) {
-              throw new Error(`Version mismatch: core=${core.version} cli=${cli.version}`);
+            if (cli.name !== "ding-ing") {
+              throw new Error(`Expected package name ding-ing, got ${cli.name}`);
             }
-            if (cli.dependencies["@ding-ing/core"] !== core.version) {
-              throw new Error(`@ding-ing/cli must pin @ding-ing/core to ${core.version}, got ${cli.dependencies["@ding-ing/core"]}`);
+            if (cli.dependencies && cli.dependencies["@ding-ing/core"]) {
+              throw new Error("ding-ing must bundle @ding-ing/core instead of listing it in dependencies");
             }
             const ref = process.env.GITHUB_REF || "";
             if (ref.startsWith("refs/tags/v")) {
@@ -46,7 +45,7 @@ jobs:
                 throw new Error(`Tag v${tagVer} does not match package version ${cli.version}`);
               }
             }
-            console.log(`Verified lockstep version ${cli.version}`);
+            console.log(`Verified ${cli.name}@${cli.version}`);
           '
 
       - run: npm ci
@@ -57,16 +56,15 @@ jobs:
       - run: npm run test
       - run: npm run pack:check
 
-      - name: Publish @ding-ing/core and @ding-ing/cli
+      - name: Publish ding-ing
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: |
-          FLAGS=(--access public)
+          FLAGS=()
           if [ "$DRY_RUN" = "true" ]; then
             FLAGS+=(--dry-run)
           else
             FLAGS+=(--provenance)
           fi
-          npm publish --workspace=@ding-ing/core "${FLAGS[@]}"
-          npm publish --workspace=@ding-ing/cli "${FLAGS[@]}"
+          npm publish --workspace=ding-ing "${FLAGS[@]}"

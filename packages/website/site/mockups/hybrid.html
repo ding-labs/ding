@@ -589,7 +589,7 @@
               <span id="qi-note" class="install-note">Node 22+ · zero daemon</span>
             </div>
             <div class="cmd-bar">
-              <div id="qi-cmd" class="cmd-text" role="tabpanel" aria-labelledby="qi-tab-cli"><span class="p">$</span><span id="qi-text">npx @ding-ing/cli init</span></div>
+              <div id="qi-cmd" class="cmd-text" role="tabpanel" aria-labelledby="qi-tab-cli"><span class="p">$</span><span id="qi-text">npx ding-ing init</span></div>
               <button id="qi-copy" class="copy-btn" type="button" aria-label="Copy install command">Copy</button>
             </div>
             <div class="install-foot">
@@ -618,7 +618,7 @@
                 <span>zsh · antigravity / github-actions</span>
                 <span id="term-ws" class="t-a">WSS connected (hibernated)</span>
               </div>
-              <div id="term-body" class="term-body">$ npx @ding-ing/cli gate <span class="t-g">"Deploy 0.16.0 migration?"</span> --diff --options Ship,Abort --timeout <span class="t-a">10m</span>
+              <div id="term-body" class="term-body">$ npx ding-ing gate <span class="t-g">"Deploy 0.16.0 migration?"</span> --diff --options Ship,Abort --timeout <span class="t-a">10m</span>
 <span class="t-m">Scrubbed 1 secret locally (DATABASE_URL -&gt; [REDACTED:uri_password])</span>
 <span class="t-m">Gate g9kol6iva1sch7b4 waiting (fail-closed timeout 600s)…</span>
 <span class="t-m">Card: https://ding.ing/g/g9kol6iva1sch7b4 (#t= token hidden in non-TTY logs)</span></div>
@@ -712,19 +712,19 @@
   <span class="k">"mcpServers"</span>: {
     <span class="k">"ding"</span>: {
       <span class="k">"command"</span>: <span class="v">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"@ding-ing/cli"</span>, <span class="v">"mcp"</span>, <span class="v">"--agent"</span>, <span class="v">"antigravity"</span>]
+      <span class="k">"args"</span>: [<span class="v">"-y"</span>, <span class="v">"ding-ing"</span>, <span class="v">"mcp"</span>, <span class="v">"--agent"</span>, <span class="v">"antigravity"</span>]
     }
   }
 }</pre>
 
         <pre id="sp-cli" role="tabpanel" aria-labelledby="st-cli" class="code-panel" hidden><span class="c"># 1. Pair iPhone PWA (or browser) and save 0600 local token</span>
-npx @ding-ing/cli init
+npx ding-ing init
 
 <span class="c"># 2. Fire-and-forget notification</span>
-npx @ding-ing/cli notify <span class="v">"Tests passed"</span> --body <span class="v">"25/25 green on main"</span>
+npx ding-ing notify <span class="v">"Tests passed"</span> --body <span class="v">"26/26 green on main"</span>
 
 <span class="c"># 3. Blocking approval gate with scrubbed git diff</span>
-npx @ding-ing/cli gate <span class="v">"Deploy 0.16.0 migration?"</span> --diff --options <span class="v">Ship,Abort</span> --timeout <span class="n">10m</span></pre>
+npx ding-ing gate <span class="v">"Deploy 0.16.0 migration?"</span> --diff --options <span class="v">Ship,Abort</span> --timeout <span class="n">10m</span></pre>
 
         <pre id="sp-ci" role="tabpanel" aria-labelledby="st-ci" class="code-panel" hidden><span class="c"># Fail-closed production deploy gate in .github/workflows/deploy.yml</span>
 - <span class="k">name</span>: <span class="v">Human approval gate via Ding</span>
@@ -806,10 +806,10 @@ curl -sS -X POST <span class="v">"https://ding-edge.zuchka.workers.dev/v1/gates?
         <div class="cta-panel">
           <div>
             <h2>Gate your next agent run in 60 seconds.</h2>
-            <p>Run <code>npx @ding-ing/cli init</code>, add to your iPhone Home Screen (or connect Slack), and wire into MCP or CI.</p>
+            <p>Run <code>npx ding-ing init</code>, add to your iPhone Home Screen (or connect Slack), and wire into MCP or CI.</p>
           </div>
           <div class="cta-actions">
-            <button id="cta-copy" class="btn-primary" type="button">Copy npx @ding-ing/cli init</button>
+            <button id="cta-copy" class="btn-primary" type="button">Copy npx ding-ing init</button>
             <a class="btn-secondary" href="https://github.com/ding-labs/ding">Inspect source on GitHub →</a>
           </div>
         </div>
@@ -867,12 +867,12 @@ curl -sS -X POST <span class="v">"https://ding-edge.zuchka.workers.dev/v1/gates?
     // Hero Quick Install Switcher
     const quickData = {
       cli: {
-        cmd: "npx @ding-ing/cli init",
+        cmd: "npx ding-ing init",
         note: "Node 22+ · zero daemon",
         sub: "Pairs iPhone PWA & saves <code>0600</code> local key.",
       },
       mcp: {
-        cmd: "npx -y @ding-ing/cli mcp --agent antigravity",
+        cmd: "npx -y ding-ing mcp --agent antigravity",
         note: "Stdio MCP · 15s keepalives",
         sub: "Exposes <code>ding_notify</code> &amp; <code>ding_gate</code> to your agent.",
       },
@@ -900,7 +900,7 @@ curl -sS -X POST <span class="v">"https://ding-edge.zuchka.workers.dev/v1/gates?
     });
     qiCopy.addEventListener("click", () => copyText(quickData[activeQi].cmd, qiCopy, "Copy"));
     const ctaCopy = document.getElementById("cta-copy");
-    ctaCopy.addEventListener("click", () => copyText("npx @ding-ing/cli init", ctaCopy, "Copy npx @ding-ing/cli init"));
+    ctaCopy.addEventListener("click", () => copyText("npx ding-ing init", ctaCopy, "Copy npx ding-ing init"));
 
     // Interactive Terminal-to-Pocket Workbench
     let channel = "ios";

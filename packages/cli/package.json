@@ -1,5 +1,5 @@
 {
-  "name": "@ding-ing/cli",
+  "name": "ding-ing",
   "version": "0.16.0",
   "description": "Fail-closed Human-in-the-Loop approval gates, CLI, and stdio MCP server for AI agents and CI/CD (ding.ing)",
   "license": "Apache-2.0",
@@ -14,6 +14,7 @@
   },
   "keywords": [
     "ding",
+    "ding-ing",
     "hitl",
     "human-in-the-loop",
     "mcp",
@@ -27,11 +28,9 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "type": "module",
   "bin": {
+    "ding-ing": "./dist/bin.js",
     "ding": "./dist/bin.js"
   },
   "main": "./dist/index.js",
@@ -48,18 +47,18 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/bin.js', 0o755)\"",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/bundle-core.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm --prefix ../core run build && npm run build"
   },
   "dependencies": {
-    "@ding-ing/core": "0.16.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "qrcode": "^1.5.4",
     "zod": "^4.5.0"
   },
   "devDependencies": {
+    "@ding-ing/core": "*",
     "@types/node": "^24.0.0",
     "@types/qrcode": "^1.5.5"
   }

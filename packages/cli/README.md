@@ -1,4 +1,4 @@
-# `@ding-ing/cli`
+# `ding-ing`
 
 Fail-closed **Human-in-the-Loop (HITL) approval gates**, CLI notifications, and a stdio MCP server for AI coding agents (Antigravity, Codex, Claude Code) and CI/CD pipelines.
 
@@ -8,19 +8,19 @@ Zero local daemons. Powered by [ding.ing](https://ding.ing) on Cloudflare Worker
 
 ```sh
 # 1. Pair your iPhone (iOS Web Push PWA) or browser and save a 0600 local token
-npx @ding-ing/cli init
+npx ding-ing init
 
 # 2. Send a fire-and-forget alert
-npx @ding-ing/cli notify "Build passed" --body "All checks green"
+npx ding-ing notify "Build passed" --body "All checks green"
 
 # 3. Block until you tap Approve, Deny, or send a steering reply
-npx @ding-ing/cli gate "Deploy 0.16.0 migration?" --diff --options Ship,Abort --timeout 10m
+npx ding-ing gate "Deploy 0.16.0 migration?" --diff --options Ship,Abort --timeout 10m
 ```
 
 Or install globally so `ding` is on your `PATH`:
 
 ```sh
-npm install -g @ding-ing/cli
+npm install -g ding-ing
 ding init
 ```
 
@@ -33,7 +33,7 @@ Exposes `ding_notify` and `ding_gate` over stdio JSON-RPC with 15s `notification
   "mcpServers": {
     "ding": {
       "command": "npx",
-      "args": ["-y", "@ding-ing/cli", "mcp", "--agent", "antigravity"]
+      "args": ["-y", "ding-ing", "mcp", "--agent", "antigravity"]
     }
   }
 }
