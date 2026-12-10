@@ -1,20 +1,60 @@
 {
   "name": "@ding-ing/cli",
   "version": "0.16.0",
-  "private": true,
+  "description": "Fail-closed Human-in-the-Loop approval gates, CLI, and stdio MCP server for AI agents and CI/CD (ding.ing)",
+  "license": "Apache-2.0",
+  "homepage": "https://ding.ing",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ding-labs/ding.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/ding-labs/ding/issues"
+  },
+  "keywords": [
+    "ding",
+    "hitl",
+    "human-in-the-loop",
+    "mcp",
+    "ai-agents",
+    "approval-gate",
+    "cli",
+    "web-push",
+    "slack",
+    "ci-cd"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "ding": "./dist/bin.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/bin.js', 0o755)\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@ding-ing/core": "*",
+    "@ding-ing/core": "0.16.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "qrcode": "^1.5.4",
     "zod": "^4.5.0"

@@ -375,4 +375,20 @@ describe("MCP stdio server end-to-end", () => {
       await edge.close();
     }
   });
+
+  it("prints package version on --version and marks dist/bin.js executable", async () => {
+    const mode = statSync(CLI_BIN).mode;
+    expect(mode & 0o111).toBeGreaterThan(0);
+
+    const out = await new Promise<{ code: number | null; stdout: string }>((resolveRun) => {
+      const child = spawn(process.execPath, [CLI_BIN, "--version"], { stdio: ["ignore", "pipe", "pipe"] });
+      let stdout = "";
+      child.stdout.on("data", (d: Buffer) => {
+        stdout += d.toString("utf8");
+      });
+      child.on("close", (code) => resolveRun({ code, stdout: stdout.trim() }));
+    });
+    expect(out.code).toBe(0);
+    expect(out.stdout).toBe("0.16.0");
+  });
 });

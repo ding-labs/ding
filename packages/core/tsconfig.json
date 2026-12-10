@@ -4,7 +4,6 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "declaration": true,
-    "declarationMap": true,
     "lib": ["ES2023", "DOM"]
   },
   "include": ["src/**/*.ts"]

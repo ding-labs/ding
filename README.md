@@ -54,12 +54,14 @@ Add the stdio MCP server exposing `ding_notify` and `ding_gate` (with 15s `notif
 {
   "mcpServers": {
     "ding": {
-      "command": "node",
-      "args": ["/Users/zuchka/code/ding/packages/cli/dist/bin.js", "mcp"]
+      "command": "npx",
+      "args": ["-y", "@ding-ing/cli", "mcp", "--agent", "antigravity"]
     }
   }
 }
 ```
+
+(Or from a local checkout before publishing: `"command": "node"`, `"args": ["<repo>/packages/cli/dist/bin.js", "mcp"]`.)
 
 ### 5. Optional Slack Interactive Block Kit Channel
 

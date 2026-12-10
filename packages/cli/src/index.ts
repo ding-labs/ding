@@ -16,6 +16,7 @@ import {
 import { DEFAULT_BASE_URL, resolveRuntimeConfig, saveConfigFile } from "./config.js";
 import { collectContext, detectSourceMeta, parseDurationSeconds } from "./context.js";
 import { runMcpServer } from "./mcp.js";
+import { CLI_VERSION } from "./version.js";
 
 const HELP_TEXT = `ding — Fail-closed Human-in-the-Loop gates & alerts for AI agents and CI/CD
 
@@ -27,6 +28,7 @@ Usage:
   ding history [--json]                        Show recent inbox items
   ding mcp [--agent <name>]                    Run stdio MCP server (Antigravity/Codex/Claude)
   ding vapid-keygen                            Generate VAPID + ENCRYPTION_KEY for Worker secrets
+  ding --version                               Print CLI version
 
 Common Flags:
   --body <text>                                Concise description
@@ -399,6 +401,10 @@ export async function runCli(argv: string[]): Promise<number> {
   const [cmd, ...rest] = argv;
   if (!cmd || cmd === "-h" || cmd === "--help" || cmd === "help") {
     process.stdout.write(HELP_TEXT);
+    return EXIT_APPROVED;
+  }
+  if (cmd === "-v" || cmd === "--version" || cmd === "version") {
+    process.stdout.write(`${CLI_VERSION}\n`);
     return EXIT_APPROVED;
   }
 

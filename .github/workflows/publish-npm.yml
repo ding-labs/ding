@@ -1,0 +1,72 @@
+name: Publish npm Packages
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run npm publish --dry-run without uploading to npm"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+          cache: npm
+
+      - name: Verify lockstep package versions
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const core = JSON.parse(fs.readFileSync("packages/core/package.json", "utf8"));
+            const cli = JSON.parse(fs.readFileSync("packages/cli/package.json", "utf8"));
+            if (core.version !== cli.version) {
+              throw new Error(`Version mismatch: core=${core.version} cli=${cli.version}`);
+            }
+            if (cli.dependencies["@ding-ing/core"] !== core.version) {
+              throw new Error(`@ding-ing/cli must pin @ding-ing/core to ${core.version}, got ${cli.dependencies["@ding-ing/core"]}`);
+            }
+            const ref = process.env.GITHUB_REF || "";
+            if (ref.startsWith("refs/tags/v")) {
+              const tagVer = ref.slice("refs/tags/v".length);
+              if (tagVer !== cli.version) {
+                throw new Error(`Tag v${tagVer} does not match package version ${cli.version}`);
+              }
+            }
+            console.log(`Verified lockstep version ${cli.version}`);
+          '
+
+      - run: npm ci
+      - run: npm run types:worker
+      - run: npm run types:website
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test
+      - run: npm run pack:check
+
+      - name: Publish @ding-ing/core and @ding-ing/cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          FLAGS=(--access public)
+          if [ "$DRY_RUN" = "true" ]; then
+            FLAGS+=(--dry-run)
+          else
+            FLAGS+=(--provenance)
+          fi
+          npm publish --workspace=@ding-ing/core "${FLAGS[@]}"
+          npm publish --workspace=@ding-ing/cli "${FLAGS[@]}"

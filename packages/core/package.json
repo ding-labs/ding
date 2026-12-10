@@ -1,7 +1,32 @@
 {
   "name": "@ding-ing/core",
   "version": "0.16.0",
-  "private": true,
+  "description": "Core protocol schemas, secret scrubbing, exit codes, and edge client for Ding (ding.ing)",
+  "license": "Apache-2.0",
+  "homepage": "https://ding.ing",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ding-labs/ding.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/ding-labs/ding/issues"
+  },
+  "keywords": [
+    "ding",
+    "hitl",
+    "human-in-the-loop",
+    "ai-agents",
+    "approval-gate",
+    "mcp",
+    "cloudflare-workers"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,10 +36,16 @@
       "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "zod": "^4.5.0"

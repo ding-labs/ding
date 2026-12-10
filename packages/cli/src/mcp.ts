@@ -4,6 +4,7 @@ import { DingClient, parseOptionsFlag } from "@ding-ing/core";
 import { z } from "zod";
 import { resolveRuntimeConfig } from "./config.js";
 import { detectSourceMeta } from "./context.js";
+import { CLI_VERSION } from "./version.js";
 
 export async function runMcpServer(opts?: { url?: string; token?: string; agent?: string }): Promise<void> {
   const cfg = resolveRuntimeConfig(opts);
@@ -17,7 +18,7 @@ export async function runMcpServer(opts?: { url?: string; token?: string; agent?
 
   const server = new McpServer({
     name: "ding",
-    version: "0.16.0",
+    version: CLI_VERSION,
   });
 
   server.registerTool(

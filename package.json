@@ -17,7 +17,8 @@
     "deploy:worker": "npm run deploy --workspace=@ding-ing/worker",
     "deploy:website:preview": "npm run deploy:preview --workspace=@ding-ing/website",
     "types:worker": "npm run types --workspace=@ding-ing/worker",
-    "types:website": "npm run types --workspace=@ding-ing/website"
+    "types:website": "npm run types --workspace=@ding-ing/website",
+    "pack:check": "npm pack --dry-run --workspace=@ding-ing/core && npm pack --dry-run --workspace=@ding-ing/cli"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
